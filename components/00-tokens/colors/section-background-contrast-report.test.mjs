@@ -53,7 +53,10 @@ const FUNCTIONAL_REPORT = path.join(HERE, 'functional-element-contrast.txt');
 
 /**
  * Row shape in section 1, e.g.
- *   one (Old Blues)   one   slot-one hsl(210, 100%, 21%)   content -> slot-eight  12.06:1  PASS
+ *   one (Old Blues)   one   slot-one #00356b   content -> slot-eight  12.19:1  PASS
+ *
+ * The background value is hex since YaleSites-Internal#1633 (authored hex
+ * tokens); hsl() is still accepted for a report built from older tokens.
  *
  * Captured: global theme machine name, section theme, background slot,
  * role, foreground slot, recorded ratio, recorded verdict.
@@ -62,7 +65,7 @@ const ROW = new RegExp(
   [
     '^(\\S+)\\s+\\([^)]*\\)', // global theme + its label
     '\\s+(\\S+)', // section theme
-    '\\s+(slot-\\S+)\\s+hsl\\([^)]*\\)', // background slot + value
+    '\\s+(slot-\\S+)\\s+(?:#[0-9a-fA-F]{3,8}|hsl\\([^)]*\\))', // background slot + value
     '\\s+(\\S+)\\s+->\\s+(slot-\\S+)', // role -> foreground slot
     '\\s+([0-9.]+):1', // recorded ratio
     '\\s+(PASS|FAIL.*?)\\s*$', // recorded verdict

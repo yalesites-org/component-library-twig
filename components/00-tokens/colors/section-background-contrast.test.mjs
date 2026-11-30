@@ -153,13 +153,15 @@ test('the section-driven line colours clear the non-text minimum everywhere', ()
   });
 });
 
-test('the two known --color-layout-border failures are still exactly two', () => {
+test('the known --color-layout-border failure is still exactly seven/three', () => {
   // `--color-layout-border` was deliberately NOT re-pointed by #1613: the CTA
   // atom paints its filled-button background from it, and it resolves to
   // slot-four, a gold/tan brand accent in four of the seven global themes.
   // Re-pointing it would have turned every filled CTA on a dark section white.
   //
-  // So these two failures are outstanding, not fixed. This test pins the
+  // So this failure is outstanding, not fixed. (There were two until
+  // YaleSites-Internal#1633 moved the tokens to authored hex: seven/four rose
+  // from 2.99:1 to 3.06:1.) This test pins the
   // count: it fails if a palette change makes the problem WORSE, and it fails
   // if someone fixes them without updating this comment -- either way the next
   // person finds out rather than inheriting a stale claim.
@@ -179,7 +181,7 @@ test('the two known --color-layout-border failures are still exactly two', () =>
   // `_yds-pull-quote.scss` for why pull-quote specifically is a design call,
   // not an oversight). The active tab's top border no longer reads it on a
   // themed section; see the tabs row below. This test measures that token,
-  // not any fixed consumer, so the count stays two.
+  // not any fixed consumer, so the count stays one.
   const NON_TEXT_MINIMUM = 3;
 
   const failing = sectionBackgrounds()
@@ -192,7 +194,7 @@ test('the two known --color-layout-border failures are still exactly two', () =>
     )
     .map((bg) => `${bg.globalTheme}/${bg.sectionTheme}`);
 
-  assert.deepEqual(failing, ['seven/three', 'seven/four']);
+  assert.deepEqual(failing, ['seven/three']);
 });
 
 /**
@@ -527,7 +529,7 @@ const SECTION_SURFACE_CONSUMERS = [
   // `--color-layout-border` directly as a line with no paired foreground --
   // unlike the CTA fill/border and pull-quote accent, which reach it
   // through `--color-section-accent` and are not touched by this fix (see the pull-quote comment for why that one specifically is
-  // left alone). See the "the two known --color-layout-border failures" test
+  // left alone). See the "the known --color-layout-border failure" test
   // above for why the token itself stays baselined, and
   // `divider-opacity-composited.test.mjs` for why this source-presence check
   // alone does not prove the fix actually clears 3:1 -- this element also
