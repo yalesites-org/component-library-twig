@@ -92,7 +92,7 @@ const SCSS_PATH = new URL(
 );
 
 /**
- * The `default` dial ("Default - No Color" in the editor) paints a white box,
+ * The `default` dial ("Default - White" in the editor) paints a white box,
  * matching the editor's #ffffff swatch, so editors get no visible colour band
  * (yalesites-org/yalesites-project#1634). It used to paint gray-100. The
  * contrast checks below measure against whatever the dial actually paints.
@@ -179,12 +179,12 @@ test('the default dial exists in the SCSS as this file expects', () => {
   );
 });
 
-test('the default dial paints a white box (Default - No Color)', () => {
+test('the default dial paints a white box (Default - White)', () => {
   assert.equal(
     boxBgVar,
     EXPECTED_BOX_BG,
     "&[data-component-theme='default'] must paint var(--color-basic-white): " +
-      'the editor labels it "Default - No Color" with a #ffffff swatch ' +
+      'the editor labels it "Default - White" with a #ffffff swatch ' +
       '(yalesites-org/yalesites-project#1634).',
   );
   assert.ok(BOX_BG, `could not resolve ${boxBgVar} to a token value`);
