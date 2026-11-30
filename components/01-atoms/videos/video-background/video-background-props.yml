@@ -32,7 +32,7 @@ sectionTheme:
     - four
   control: select
   labels:
-    default: 'Default - No Color'
+    default: 'Default - White'
     one: 'One'
     two: 'Two'
     three: 'Three'
