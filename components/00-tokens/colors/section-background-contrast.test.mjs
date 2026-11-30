@@ -30,7 +30,11 @@ import {
   stripComments,
 } from './surface-contract.mjs';
 
-import { contrastRatio, parseHsl, AA_NORMAL_TEXT } from './contrast-ratio.mjs';
+import {
+  contrastRatio,
+  parseColor,
+  AA_NORMAL_TEXT,
+} from './contrast-ratio.mjs';
 import {
   HARDCODED_CANDIDATES,
   SECTION_THEMES,
@@ -107,8 +111,8 @@ test('every section theme foreground clears its own background at AA', () => {
         bg,
         role,
         ratio: contrastRatio(
-          parseHsl(bg.backgroundValue),
-          parseHsl(bg.slots[bg.roles[role]]),
+          parseColor(bg.backgroundValue),
+          parseColor(bg.slots[bg.roles[role]]),
         ),
       })),
     )
@@ -136,8 +140,8 @@ test('the section-driven line colours clear the non-text minimum everywhere', ()
 
   sectionBackgrounds().forEach((bg) => {
     const ratio = contrastRatio(
-      parseHsl(bg.backgroundValue),
-      parseHsl(bg.slots[bg.roles.content]),
+      parseColor(bg.backgroundValue),
+      parseColor(bg.slots[bg.roles.content]),
     );
 
     assert.ok(
@@ -149,13 +153,15 @@ test('the section-driven line colours clear the non-text minimum everywhere', ()
   });
 });
 
-test('the two known --color-layout-border failures are still exactly two', () => {
+test('the known --color-layout-border failure is still exactly seven/three', () => {
   // `--color-layout-border` was deliberately NOT re-pointed by #1613: the CTA
   // atom paints its filled-button background from it, and it resolves to
   // slot-four, a gold/tan brand accent in four of the seven global themes.
   // Re-pointing it would have turned every filled CTA on a dark section white.
   //
-  // So these two failures are outstanding, not fixed. This test pins the
+  // So this failure is outstanding, not fixed. (There were two until
+  // YaleSites-Internal#1633 moved the tokens to authored hex: seven/four rose
+  // from 2.99:1 to 3.06:1.) This test pins the
   // count: it fails if a palette change makes the problem WORSE, and it fails
   // if someone fixes them without updating this comment -- either way the next
   // person finds out rather than inheriting a stale claim.
@@ -175,20 +181,20 @@ test('the two known --color-layout-border failures are still exactly two', () =>
   // `_yds-pull-quote.scss` for why pull-quote specifically is a design call,
   // not an oversight). The active tab's top border no longer reads it on a
   // themed section; see the tabs row below. This test measures that token,
-  // not any fixed consumer, so the count stays two.
+  // not any fixed consumer, so the count stays one.
   const NON_TEXT_MINIMUM = 3;
 
   const failing = sectionBackgrounds()
     .filter(
       (bg) =>
         contrastRatio(
-          parseHsl(bg.backgroundValue),
-          parseHsl(bg.slots[bg.roles.border]),
+          parseColor(bg.backgroundValue),
+          parseColor(bg.slots[bg.roles.border]),
         ) < NON_TEXT_MINIMUM,
     )
     .map((bg) => `${bg.globalTheme}/${bg.sectionTheme}`);
 
-  assert.deepEqual(failing, ['seven/three', 'seven/four']);
+  assert.deepEqual(failing, ['seven/three']);
 });
 
 /**
@@ -523,7 +529,7 @@ const SECTION_SURFACE_CONSUMERS = [
   // `--color-layout-border` directly as a line with no paired foreground --
   // unlike the CTA fill/border and pull-quote accent, which reach it
   // through `--color-section-accent` and are not touched by this fix (see the pull-quote comment for why that one specifically is
-  // left alone). See the "the two known --color-layout-border failures" test
+  // left alone). See the "the known --color-layout-border failure" test
   // above for why the token itself stays baselined, and
   // `divider-opacity-composited.test.mjs` for why this source-presence check
   // alone does not prove the fix actually clears 3:1 -- this element also
@@ -746,10 +752,10 @@ test('meta secondary text: the grays fail and the section foreground passes', ()
   const backgrounds = sectionBackgrounds();
 
   Object.entries(grays).forEach(([name, value]) => {
-    const gray = parseHsl(value);
+    const gray = parseColor(value);
     const failing = backgrounds.filter(
       (background) =>
-        contrastRatio(parseHsl(background.backgroundValue), gray) <
+        contrastRatio(parseColor(background.backgroundValue), gray) <
         AA_NORMAL_TEXT,
     );
 
@@ -763,8 +769,8 @@ test('meta secondary text: the grays fail and the section foreground passes', ()
   const contractFailures = backgrounds.filter(
     (background) =>
       contrastRatio(
-        parseHsl(background.backgroundValue),
-        parseHsl(background.slots[background.roles.content]),
+        parseColor(background.backgroundValue),
+        parseColor(background.slots[background.roles.content]),
       ) < AA_NORMAL_TEXT,
   );
 
@@ -1069,9 +1075,9 @@ test('the published chip pairing clears AA, and the pairing it replaced does not
   // Values come from `HARDCODED_CANDIDATES`, which reads the tokens package, so
   // a revision to gray-100 or gray-700 upstream is measured here rather than
   // silently testing a colour the chip no longer paints.
-  const chip = parseHsl(HARDCODED_CANDIDATES['gray-100']);
+  const chip = parseColor(HARDCODED_CANDIDATES['gray-100']);
   const published = contrastRatio(
-    parseHsl(HARDCODED_CANDIDATES['gray-700']),
+    parseColor(HARDCODED_CANDIDATES['gray-700']),
     chip,
   );
 
@@ -1085,7 +1091,7 @@ test('the published chip pairing clears AA, and the pairing it replaced does not
   // ever clears AA on its own, the conversion has stopped being load-bearing
   // and this whole table should be revisited rather than quietly kept.
   const inherited = contrastRatio(
-    parseHsl(HARDCODED_CANDIDATES['basic-white']),
+    parseColor(HARDCODED_CANDIDATES['basic-white']),
     chip,
   );
 
