@@ -21,7 +21,7 @@ componentTheme:
     - six
   control: select
   labels:
-    default: 'Default - White'
+    default: 'Default - No Color'
     one: 'One'
     two: 'Two'
     three: 'Three'
