@@ -253,6 +253,10 @@ $site-name-as-logo-height-sm: 6.25rem; // 100px
     overflow-y: auto;
     overflow-x: hidden;
     overscroll-behavior-x: none;
+
+    // Stop a scroll that runs past the end of the menu from chaining to the
+    // page behind it (YaleSites-Internal#2296).
+    overscroll-behavior-y: contain;
     touch-action: pan-y;
     border-bottom: var(--site-header-mobile-border-bottom);
     transform: translateY(-100%);
