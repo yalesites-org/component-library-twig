@@ -138,7 +138,7 @@ test('the Wrapped Callout body link gets the section hover colour', () => {
 });
 
 test("an unthemed section re-points the link grid's descender halo", () => {
-  // A section left on "Default - White" paints no background at all, so a
+  // A section left on "Default - No Color" paints no background at all, so a
   // block inside it sits on the page surface. Link grid paints no background
   // of its own either -- but its own colour DIAL does declare
   // `--color-text-shadow: var(--color-background)` on `.link-grid`, from the
