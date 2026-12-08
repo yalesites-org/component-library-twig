@@ -68,6 +68,17 @@ $wrapped-image-offset-max: 1550px;
   margin: 0;
 }
 
+// Posts and Events center their title and body at the content width, so a
+// block pinned left starts left of them on wide screens
+// (YaleSites-Internal#2456). Pages left-align everything, so they keep the
+// zero margin.
+.ys-content-type-post,
+.ys-content-type-event {
+  .wrapped-image__content-wrapper {
+    margin-inline: auto;
+  }
+}
+
 .wrapped-image__image {
   margin-bottom: var(--size-spacing-7);
 
