@@ -68,6 +68,17 @@ $wrapped-image-offset-max: 1550px;
   margin: 0;
 }
 
+// On posts and events the page title and the other blocks are centered in the
+// section, so a capped wrapper flush left sits left of them once the section
+// is wider than the cap (YaleSites-Internal#2456). Center it there. Pages
+// left-align their title, so they keep the flush-left wrapper.
+.ys-content-type-post,
+.ys-content-type-event {
+  .wrapped-image__content-wrapper {
+    margin-inline: auto;
+  }
+}
+
 .wrapped-image__image {
   margin-bottom: var(--size-spacing-7);
 
