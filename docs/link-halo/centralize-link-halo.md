@@ -95,6 +95,11 @@ The proposed row is pixel-identical to the opted-in row. Hover animation and
 contrast are unchanged because only the shadow color source changes; the
 underline, offsets and link color rules are untouched.
 
+The underline offset in the prototype (`1.03em`, Arial) is tuned so the line
+crosses the tails, as in the reference. The real link uses the
+`underline-slide-start` offset with the site fonts, so the gap positions in
+Storybook will differ slightly. Only the halo color is under test.
+
 **Limits of this evidence:** the page uses the halo stack and the surface
 colors, not the real Storybook stories. Proving it on each component is what
 the follow-up checks below are for. Contrast was not re-measured here.
