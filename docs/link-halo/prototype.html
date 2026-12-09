@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<meta charset="utf-8" />
+<title>Link halo prototype (YaleSites-Internal#2460)</title>
+<style>
+  :root {
+    --color-basic-white: #fff;
+    --color-background: #fff;
+    --color-text-shadow: var(--color-background);
+  }
+  body {
+    font: 16px/1.4 sans-serif;
+    margin: 1rem;
+  }
+  .row {
+    display: grid;
+    grid-template-columns: 9rem repeat(4, 1fr);
+    gap: 0.5rem;
+    align-items: stretch;
+    margin-bottom: 0.5rem;
+  }
+  .row > div {
+    padding: 1rem;
+  }
+  /* the halo stack, as in _yds-text-link.scss */
+  a {
+    color: #00356b;
+    text-decoration: none;
+    font-weight: 600;
+  }
+  .shadow-var a,
+  .today a,
+  .proposed-off a {
+    --h: var(--color-text-shadow, var(--color-basic-white));
+  }
+  .today a,
+  .forgot a {
+    --h: var(--color-text-shadow, var(--color-basic-white));
+    text-shadow: 0.03em 0 var(--h), -0.03em 0 var(--h), 0 0.03em var(--h),
+      0 -0.03em var(--h), 0.06em 0 var(--h), -0.06em 0 var(--h),
+      0.09em 0 var(--h), -0.09em 0 var(--h), 0.12em 0 var(--h),
+      -0.12em 0 var(--h), 0.15em 0 var(--h), -0.15em 0 var(--h);
+  }
+  /* proposed: the link reads the surface at the point of use */
+  .proposed a {
+    --h: var(--color-surface, var(--color-basic-white));
+    text-shadow: 0.03em 0 var(--h), -0.03em 0 var(--h), 0 0.03em var(--h),
+      0 -0.03em var(--h), 0.06em 0 var(--h), -0.06em 0 var(--h),
+      0.09em 0 var(--h), -0.09em 0 var(--h), 0.12em 0 var(--h),
+      -0.12em 0 var(--h), 0.15em 0 var(--h), -0.15em 0 var(--h);
+  }
+  a {
+    background-image: linear-gradient(currentColor, currentColor);
+    background-size: 100% 2px;
+    background-repeat: no-repeat;
+    background-position: 0 1.15em;
+    padding-bottom: 0.3em;
+  }
+  .s-white {
+    background: #fff;
+  }
+  .s-gray {
+    background: #e6e6e6;
+  }
+  .s-dark {
+    background: #00356b;
+  }
+  .s-color {
+    background: #f2c94c;
+  }
+  .s-dark a {
+    color: #fff;
+  }
+  /* surfaces as they exist today: set --color-background, may forget the alias */
+  .forgot .s-gray {
+    --color-background: #e6e6e6;
+  }
+  .forgot .s-dark {
+    --color-background: #00356b;
+  }
+  .forgot .s-color {
+    --color-background: #f2c94c;
+  }
+  /* opted in: today's per-surface override */
+  .today .s-gray {
+    --color-background: #e6e6e6;
+    --color-text-shadow: #e6e6e6;
+  }
+  .today .s-dark {
+    --color-background: #00356b;
+    --color-text-shadow: #00356b;
+  }
+  .today .s-color {
+    --color-background: #f2c94c;
+    --color-text-shadow: #f2c94c;
+  }
+  /* proposed: the one surface mixin sets background and --color-surface together */
+  .proposed .s-gray {
+    --color-surface: #e6e6e6;
+  }
+  .proposed .s-dark {
+    --color-surface: #00356b;
+  }
+  .proposed .s-color {
+    --color-surface: #f2c94c;
+  }
+</style>
+<div class="today row">
+  <b>today, opted in</b>
+  <div class="s-white"><a href="#">Gypsy jumping</a></div>
+  <div class="s-gray"><a href="#">Gypsy jumping</a></div>
+  <div class="s-dark"><a href="#">Gypsy jumping</a></div>
+  <div class="s-color"><a href="#">Gypsy jumping</a></div>
+</div>
+<div class="forgot row">
+  <b>today, forgot to opt in</b>
+  <div class="s-white"><a href="#">Gypsy jumping</a></div>
+  <div class="s-gray"><a href="#">Gypsy jumping</a></div>
+  <div class="s-dark"><a href="#">Gypsy jumping</a></div>
+  <div class="s-color"><a href="#">Gypsy jumping</a></div>
+</div>
+<div class="proposed row">
+  <b>proposed</b>
+  <div class="s-white"><a href="#">Gypsy jumping</a></div>
+  <div class="s-gray"><a href="#">Gypsy jumping</a></div>
+  <div class="s-dark"><a href="#">Gypsy jumping</a></div>
+  <div class="s-color"><a href="#">Gypsy jumping</a></div>
+</div>
+<pre id="out"></pre>
+<script>
+  const rows = {};
+  document.querySelectorAll('.row').forEach((r) => {
+    const name = r.firstElementChild.textContent;
+    rows[name] = [...r.querySelectorAll('div')].map((d) => {
+      const a = d.querySelector('a');
+      const halo = getComputedStyle(a).textShadow.match(/rgb\([^)]*\)/)[0];
+      const bg = getComputedStyle(d).backgroundColor;
+      return { halo, bg, match: halo === bg };
+    });
+  });
+  window.__result = rows;
+  document.getElementById('out').textContent = JSON.stringify(rows, null, 1);
+</script>
