@@ -12,7 +12,17 @@ body[data-modal-active='true'] {
   overflow: hidden;
 }
 
-// "Freeze" the body on large screens when the mobile menu is open.
+// "Freeze" the page below the mobile breakpoint while the mobile menu is open.
+// Lock html as well as body. Below the breakpoint both are `overflow-x:
+// hidden` (00-tokens/layout/_layout.scss), so body scrolls the page and its
+// overflow no longer reaches the viewport. The viewport keeps an overflow of
+// its own, because absolutely positioned elements with no positioned ancestor
+// (`.visually-hidden` text, for one) escape body's clip. With only body locked,
+// scrolling past the end of the open menu at 200% or 400% zoom scrolled the
+// viewport instead and slid the menu off screen under the overlay
+// (YaleSites-Internal#2296). Both stay scroll containers, so closing the menu
+// leaves the page where it was.
+html:has(> body[data-body-frozen]),
 body[data-body-frozen] {
   @media (max-width: tokens.$break-mobile-max) {
     overflow: hidden;
