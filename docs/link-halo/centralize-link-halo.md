@@ -70,6 +70,14 @@ color), and a gradient or image behind the text (no single color is correct;
 those surfaces keep an explicit override, which is the `transparent` case
 above or a nearest-solid-color choice made per component).
 
+The look to keep is the first variant in the yale-ui-cl#182 screenshot
+(`screenshots/pr-182/round-1/01-white-page-three-ways.png`): a halo on a white
+page, with the underline breaking around the tails of j, g, p, q and y.
+The halo color is not always white: it must be the rendered background the link
+sits on (gray, dark, colored, or any component, section, or page layer), which
+the prototype rows below show. Options that move or remove the underline (the
+other two variants) are out of scope.
+
 ### Evidence it matches today
 
 [prototype.html](prototype.html) renders the real halo stack on white, gray
