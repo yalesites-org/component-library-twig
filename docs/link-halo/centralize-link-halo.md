@@ -42,11 +42,33 @@ surfaces, so it is the first step of C rather than an alternative.
    `--color-surface: $color` together. Surfaces call it instead of setting a
    background by hand.
 3. `--color-text-shadow` stays as a deliberate override only
-   (`transparent` for theme six and images, and the cases in the transition
-   table below). The per-surface aliases are deleted as each group migrates.
+   (`transparent` for theme six and images). The per-surface aliases are
+   deleted as each group migrates.
 4. A stylelint rule flags `background`/`background-color` on selectors that
    hold links unless set through the mixin. This replaces the browser-based
    CI check with a check that runs in seconds.
+
+### The halo is the true background, whichever layer paints it
+
+The target is the color actually behind the text, which can come from any
+layer: the component, the section, or the page. The design handles this
+because `--color-surface` inherits and only a layer that paints sets it:
+
+- A transparent layer sets nothing, so the link sees the next layer up.
+- A component inside a section picks up the section color; a component that
+  paints its own color (card, callout) overrides it for everything inside.
+- The page layer is the root of the chain. The `:root` default for
+  `--color-surface` is the page background token, not a hard-coded white, so a
+  site with a non-white page color gets the right halo with no opt-in.
+- A layer that paints without the mixin is the only way to get it wrong, which
+  is what the stylelint rule in step 4 catches.
+
+CSS has no way to read the computed backdrop of an element, so a mixin is the
+closest to "always the real background". Known gaps: a translucent layer
+(the halo is one flat color, so the mixin should be given the composited
+color), and a gradient or image behind the text (no single color is correct;
+those surfaces keep an explicit override, which is the `transparent` case
+above or a nearest-solid-color choice made per component).
 
 ### Evidence it matches today
 
@@ -74,7 +96,8 @@ the follow-up checks below are for. Contrast was not re-measured here.
 Each is a component-library-twig change, labeled `design-system`.
 
 1. **Add `--color-surface` and the `surface()` mixin; switch the link to read
-   it.** Touches `_yds-text-link.scss`, a new mixin in `00-tokens`, and the
+   it.** Default `--color-surface` on `:root` to the page background token.
+   Touches `_yds-text-link.scss`, a new mixin in `00-tokens`, and the
    tokens that set `--color-background`
    (`_color-basic-themes.scss`, `_color-component-themes.scss`). Done when the
    Storybook halo check reports no new failures against the current baseline.
