@@ -13,7 +13,8 @@ $global-callout-themes: map.deep-get(tokens.$tokens, 'global-themes');
   );
 
   color: var(--color-text);
-  background-color: var(--color-callouts-background);
+  @include tokens.paint-surface(var(--color-callouts-background));
+
   position: relative;
 
   // Component themes defaults: iterate over each component theme to establish
@@ -22,7 +23,6 @@ $global-callout-themes: map.deep-get(tokens.$tokens, 'global-themes');
     &[data-component-theme='#{$theme}'] {
       // prettier-ignore
       --color-callouts-background: var(--component-themes-#{$theme}-background);
-      --color-text-shadow: var(--component-themes-#{$theme}-background);
       --color-slot-one: var(--component-themes-#{$theme}-slot-one);
       --color-slot-two: var(--component-themes-#{$theme}-slot-two);
       --color-slot-three: var(--component-themes-#{$theme}-slot-three);
@@ -74,7 +74,6 @@ $global-callout-themes: map.deep-get(tokens.$tokens, 'global-themes');
   /// define component name spaced variables and map them to global theme slots.
   &[data-component-theme='one'] {
     --color-callouts-background: var(--color-slot-one);
-    --color-text-shadow: var(--color-slot-one);
     --color-action: var(--color-basic-white);
     --color-action-secondary: var(--color-slot-one);
     --color-text: var(--color-basic-white);
@@ -97,7 +96,6 @@ $global-callout-themes: map.deep-get(tokens.$tokens, 'global-themes');
 
   &[data-component-theme='two'] {
     --color-callouts-background: var(--color-slot-four);
-    --color-text-shadow: var(--color-slot-four);
     --color-action: var(--color-gray-800);
     --color-action-secondary: var(--color-basic-white);
     --color-text: var(--color-gray-800);
@@ -115,7 +113,6 @@ $global-callout-themes: map.deep-get(tokens.$tokens, 'global-themes');
 
   &[data-component-theme='three'] {
     --color-callouts-background: var(--color-slot-five);
-    --color-text-shadow: var(--color-slot-five);
     --color-action: var(--color-basic-white);
     --color-action-secondary: var(--color-slot-one);
     --color-text: var(--color-basic-white);
@@ -127,7 +124,6 @@ $global-callout-themes: map.deep-get(tokens.$tokens, 'global-themes');
 
   &[data-component-theme='four'] {
     --color-callouts-background: var(--color-slot-three);
-    --color-text-shadow: var(--color-slot-three);
     --color-action: var(--color-gray-800);
     --color-action-secondary: var(--color-basic-white);
     --color-text: var(--color-gray-800);
@@ -139,7 +135,6 @@ $global-callout-themes: map.deep-get(tokens.$tokens, 'global-themes');
 
   &[data-component-theme='five'] {
     --color-callouts-background: var(--color-slot-two);
-    --color-text-shadow: var(--color-slot-two);
     --color-action: var(--color-basic-white);
     --color-action-secondary: var(--color-slot-one);
     --color-text: var(--color-basic-white);
@@ -152,7 +147,6 @@ $global-callout-themes: map.deep-get(tokens.$tokens, 'global-themes');
 
   &[data-component-theme='six'] {
     --color-callouts-background: var(--color-slot-nine);
-    --color-text-shadow: var(--color-slot-nine);
     --color-action: var(--color-slot-seven);
     --color-action-secondary: var(--color-slot-eight);
     --color-text: var(--color-slot-seven);
@@ -218,7 +212,7 @@ $global-callout-themes: map.deep-get(tokens.$tokens, 'global-themes');
     &::before {
       position: absolute;
       content: '';
-      background-color: var(--color-text);
+      @include tokens.paint-surface(var(--color-text));
 
       @media (max-width: tokens.$break-mobile-max) {
         top: 0;
@@ -270,8 +264,6 @@ $global-callout-themes: map.deep-get(tokens.$tokens, 'global-themes');
 
 .callout__link {
   @include atoms.link;
-
-  --color-text-shadow: var(--color-callouts-background);
 
   margin-top: var(--size-spacing-4);
 

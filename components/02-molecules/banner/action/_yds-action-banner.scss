@@ -17,9 +17,7 @@ $break-cta-banner-max: $break-cta-banner - 0.05;
     &[data-component-theme='#{$theme}'] {
       // `--color-backgound` until YaleSites-Internal#1631 -- a typo, so this
       // reset had never once applied and `--color-background` inside a banner
-      // still resolved to the enclosing surface's. It feeds
-      // `--color-text-shadow` via the block dial, so the halo behind banner
-      // copy was drawn in the section's background rather than the banner's.
+      // still resolved to the enclosing surface's.
       --color-text: var(--color-banner-text);
       --color-background: var(--color-banner-background);
       --color-heading: var(--color-banner-heading);
@@ -76,7 +74,7 @@ $break-cta-banner-max: $break-cta-banner - 0.05;
   margin-inline-start: auto;
   margin-inline-end: auto;
   padding: 0;
-  background-color: var(--color-banner-background);
+  @include tokens.paint-surface(var(--color-banner-background));
 
   &[data-banner-width='full'] {
     width: 100vw;
@@ -157,11 +155,6 @@ $break-cta-banner-max: $break-cta-banner - 0.05;
 
   &[data-component-theme='six'] {
     --color-banner-background: var(--color-slot-nine);
-
-    // Since YaleSites-Internal#1680 the dial loop above also remaps
-    // `--color-background` for six. The halo is switched off here outright
-    // either way, so that does not change what renders.
-    --color-text-shadow: transparent;
 
     // The loop above publishes for six too now that it is a `component-themes`
     // key (YaleSites-Internal#1680), with the same values. Kept so the
@@ -251,7 +244,12 @@ $break-cta-banner-max: $break-cta-banner - 0.05;
 
   // Override the background to transparent, so we can add an opacity to it via
   // the `::before` element below.
-  background-color: transparent;
+  @include tokens.paint-surface(transparent);
+
+  // That `::before` paints the colour behind the copy, and a pseudo-element
+  // cannot hand it down to the links, so name it here. Over the image it is
+  // at 85%, so this is the nearest solid colour.
+  @include tokens.link-halo(var(--color-banner-background));
 
   > * {
     position: relative;
@@ -315,7 +313,8 @@ $break-cta-banner-max: $break-cta-banner - 0.05;
     height: 100%;
     width: 100%;
     content: '';
-    background-color: var(--color-banner-background);
+    @include tokens.paint-surface(var(--color-banner-background));
+
     z-index: 1;
 
     @media (min-width: $break-cta-banner) {

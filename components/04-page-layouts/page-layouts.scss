@@ -145,7 +145,7 @@ body[data-body-frozen] {
     }
 
     + :is(:not([data-section-theme]), [data-section-theme='default']) {
-      background-color: var(--color-background);
+      @include tokens.paint-surface(var(--color-background));
     }
 
     // Below wide screens the spacer margin is 2.5rem / 2rem, but only when the

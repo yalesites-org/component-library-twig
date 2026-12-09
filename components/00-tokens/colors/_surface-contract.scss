@@ -1,3 +1,5 @@
+@use 'sass:list';
+
 // The surface contract (YaleSites-Internal#1631, Phase 2).
 // -
 // A component that paints a background and says nothing else leaves everything
@@ -98,4 +100,72 @@
   // Drop the outer section's CTA accent swap (YaleSites-Internal#1840); CTAs
   // here fall back to the accent above.
   --cta-section-accent: initial;
+}
+
+// The link halo (YaleSites-Internal#2460).
+// -
+// Links draw a ring of zero-blur text-shadows in `--color-text-shadow` so the
+// animated underline appears to skip descenders. The ring is invisible only
+// while it equals the colour actually painted behind the link, and that colour
+// can come from any layer: the page, a section, a component, or a hover state.
+// -
+// CSS cannot read the backdrop, so the halo colour is bound to the paint
+// instead: every background in this library is painted through
+// `paint-surface`, which sets `--color-text-shadow` in the same declaration
+// block as the background. The two always share a selector, specificity and
+// media query, so they win or lose together, and the halo inherits down to the
+// links inside exactly as far as the paint reaches. A layer that paints
+// nothing sets neither, so its links keep the halo of the layer below.
+// -
+// `link-halo-surface.test.mjs` fails the unit tests on a raw `background` or
+// `background-color`, and on a raw `--color-text-shadow`, anywhere under
+// `components/`. That rule is what keeps this in one place.
+
+// Registered so that a paint whose `var()` is undefined (and so paints
+// nothing) also leaves the halo alone: an invalid registered, inherited
+// property falls back to its parent's value. Unregistered, it would fall back
+// to the link's white default and ring light text in white. The initial value
+// is the browser canvas, for a link nothing has painted behind.
+@property --color-text-shadow {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #fff;
+}
+
+/// Values that paint nothing, so the halo comes from the layer below.
+$-clear-paints: (transparent, none, inherit, initial, unset);
+
+/// Paint a background and set the link halo to match.
+/// -
+/// Use this for every `background` / `background-color`. Clearing a paint
+/// (`transparent`, `none`) sets the halo back to the parent's, so a rule that
+/// cancels another rule's paint also cancels its halo.
+/// -
+/// Pass an opaque colour. The halo is one flat colour drawn over the paint, so
+/// a translucent paint gives a darker ring, and `currentcolor` resolves at the
+/// link to the link's own colour. Neither holds links today.
+/// -
+/// @param {Color} $color - what this block paints. `!important` passes through.
+/// @param {String} $property [background-color] - `background` when the
+///   shorthand is wanted (it also resets background-image).
+@mixin paint-surface($color, $property: background-color) {
+  #{$property}: $color;
+
+  @if list.index($-clear-paints, $color) {
+    --color-text-shadow: inherit;
+  } @else {
+    --color-text-shadow: #{$color};
+  }
+}
+
+/// Set the link halo without painting.
+/// -
+/// Only for a backdrop this block does not paint itself: an image or gradient
+/// behind the text (pass `transparent`: no single colour is right, so the
+/// underline runs through the descenders instead of drawing a wrong ring), or
+/// a colour painted by a sibling or pseudo-element. Say which in a comment.
+/// -
+/// @param {Color} $color - the colour behind the links, or `transparent`.
+@mixin link-halo($color) {
+  --color-text-shadow: #{$color};
 }

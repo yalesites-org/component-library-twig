@@ -19,7 +19,8 @@
   padding-inline: var(--size-spacing-3);
   overflow: hidden;
   color: var(--multi-day-bar-title-color);
-  background-color: var(--multi-day-bar-fill);
+  @include tokens.paint-surface(var(--multi-day-bar-fill));
+
   border: var(--multi-day-bar-border-width) solid
     var(--multi-day-bar-border-color);
   font-size: var(--font-size-14);

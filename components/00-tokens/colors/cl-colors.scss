@@ -32,7 +32,8 @@ $cl-colors-copy-success: #16a34a;
   }
 
   .cl-colors__item {
-    background: var(--color-basic-white);
+    @include tokens.paint-surface(var(--color-basic-white), background);
+
     border: 1px solid var(--color-gray-200);
     box-shadow: 0 1px 3px rgb(0 0 0 / 8%);
     overflow: hidden;
@@ -95,7 +96,8 @@ $cl-colors-copy-success: #16a34a;
     font-family: monospace;
     color: var(--color-gray-700);
     flex: 1 1 auto;
-    background: transparent;
+    @include tokens.paint-surface(transparent, background);
+
     border: none;
     padding: 0;
   }
@@ -119,7 +121,8 @@ $cl-colors-copy-success: #16a34a;
     min-width: 1.5rem;
     min-height: 1.5rem;
     border: none;
-    background: transparent;
+    @include tokens.paint-surface(transparent, background);
+
     cursor: pointer;
     padding: 0.25rem;
     border-radius: 0.25rem;
@@ -129,7 +132,8 @@ $cl-colors-copy-success: #16a34a;
     flex-shrink: 0;
 
     &:hover {
-      background-color: var(--color-gray-100);
+      @include tokens.paint-surface(var(--color-gray-100));
+
       color: var(--color-gray-600);
     }
 
@@ -279,7 +283,8 @@ $cl-colors-copy-success: #16a34a;
     top: 0;
     z-index: 10;
     padding: var(--site-spacing-5);
-    background-color: var(--color-basic-white);
+    @include tokens.paint-surface(var(--color-basic-white));
+
     border-bottom: 0.25rem solid var(--color-gray-700);
     margin-bottom: var(--size-spacing-6);
   }
@@ -290,8 +295,6 @@ $cl-colors-copy-success: #16a34a;
   margin-bottom: var(--size-spacing-6);
 
   .text-field a {
-    --color-text-shadow: var(--color-background);
-
     color: var(--color-text);
 
     &:hover {
@@ -341,7 +344,8 @@ $cl-contrast-fail: #f6dcdc;
   margin-bottom: var(--size-spacing-9);
 
   &__key {
-    background: var(--color-gray-100);
+    @include tokens.paint-surface(var(--color-gray-100), background);
+
     border: 1px solid var(--color-gray-200);
     padding: var(--size-spacing-5);
     margin-bottom: var(--size-spacing-7);
@@ -378,7 +382,7 @@ $cl-contrast-fail: #f6dcdc;
     margin: 0 0 var(--size-spacing-5);
     padding: var(--size-spacing-4);
     border-left: 0.25rem solid var(--color-gray-400);
-    background: var(--color-gray-100);
+    @include tokens.paint-surface(var(--color-gray-100), background);
 
     p {
       margin: 0 0 var(--size-spacing-4);
@@ -391,12 +395,12 @@ $cl-contrast-fail: #f6dcdc;
 
     &--ok {
       border-left-color: $cl-contrast-pass-strong;
-      background: $cl-contrast-pass;
+      @include tokens.paint-surface($cl-contrast-pass, background);
     }
 
     &--warn {
       border-left-color: var(--color-gray-700);
-      background: $cl-contrast-warn;
+      @include tokens.paint-surface($cl-contrast-warn, background);
     }
   }
 
@@ -422,7 +426,7 @@ $cl-contrast-fail: #f6dcdc;
   &__table--key,
   &__table--summary {
     font-size: 0.9rem;
-    background: var(--color-basic-white);
+    @include tokens.paint-surface(var(--color-basic-white), background);
   }
 
   // Per-threshold breakdown above each grid. Sits close to its grid and stays
@@ -442,7 +446,8 @@ $cl-contrast-fail: #f6dcdc;
   }
 
   &__head {
-    background: var(--color-basic-white);
+    @include tokens.paint-surface(var(--color-basic-white), background);
+
     white-space: nowrap;
     font-weight: 700;
   }
@@ -483,26 +488,27 @@ $cl-contrast-fail: #f6dcdc;
 
   &__cell--aaa,
   &__badge--aaa {
-    background: $cl-contrast-pass-strong;
+    @include tokens.paint-surface($cl-contrast-pass-strong, background);
   }
 
   &__cell--aa,
   &__badge--aa {
-    background: $cl-contrast-pass;
+    @include tokens.paint-surface($cl-contrast-pass, background);
   }
 
   &__cell--large,
   &__badge--large {
-    background: $cl-contrast-warn;
+    @include tokens.paint-surface($cl-contrast-warn, background);
   }
 
   &__cell--fail,
   &__badge--fail {
-    background: $cl-contrast-fail;
+    @include tokens.paint-surface($cl-contrast-fail, background);
   }
 
   &__cell--self {
-    background: var(--color-gray-200);
+    @include tokens.paint-surface(var(--color-gray-200), background);
+
     text-align: center;
   }
 
@@ -554,7 +560,8 @@ $cl-contrast-fail: #f6dcdc;
     margin-top: var(--size-spacing-5);
     padding: var(--size-spacing-4) var(--size-spacing-5);
     border: 1px solid var(--color-gray-700);
-    background: var(--color-basic-white);
+    @include tokens.paint-surface(var(--color-basic-white), background);
+
     color: var(--color-gray-900);
     font: inherit;
     cursor: pointer;
@@ -566,7 +573,7 @@ $cl-contrast-fail: #f6dcdc;
     }
 
     &:hover:not(:disabled) {
-      background: var(--color-gray-100);
+      @include tokens.paint-surface(var(--color-gray-100), background);
     }
   }
 
@@ -594,7 +601,8 @@ $cl-contrast-fail: #f6dcdc;
   // look it rather than relying on the attribute alone.
   &__field--static {
     .form-item__textfield {
-      background: var(--color-gray-100);
+      @include tokens.paint-surface(var(--color-gray-100), background);
+
       color: var(--color-gray-700);
       cursor: default;
     }

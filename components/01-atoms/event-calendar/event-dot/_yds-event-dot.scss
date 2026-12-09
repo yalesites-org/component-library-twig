@@ -10,7 +10,7 @@
   width: var(--event-dot-size);
   height: var(--event-dot-size);
   border-radius: 50%;
-  background-color: var(--event-dot-color);
+  @include tokens.paint-surface(var(--event-dot-color));
 
   &[data-event-dot-past='true'] {
     --event-dot-color: var(--color-gray-500);

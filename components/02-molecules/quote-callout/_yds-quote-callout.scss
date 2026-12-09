@@ -52,10 +52,10 @@ blockquote {
       // explicit override below, so those two declarations were dead code and
       // removing them changes nothing -- verified by measuring both properties
       // on all five dials before and after (YaleSites-Internal#1629).
-      background-color: var(--color-quote-callout-background);
+      @include tokens.paint-surface(var(--color-quote-callout-background));
 
-      // Publish the surface this block painted, so the underline halo on a
-      // link reads the callout background rather than the enclosing section's
+      // Publish the surface this block painted, so descendants read the
+      // callout's colours rather than the enclosing section's
       // (YaleSites-Internal#2327). The source properties are set by the
       // per-theme overrides below, on this same element.
       @include tokens.publish-surface(
@@ -66,8 +66,6 @@ blockquote {
 
       .link,
       .quote-callout__quote {
-        --color-text-shadow: var(--color-quote-callout-background);
-
         // Inherited copy colour on hover, declared rather than simulated by a
         // var() cycle (YaleSites-Internal#1629).
         --color-link-hover: currentcolor;
@@ -186,7 +184,7 @@ blockquote {
   &[data-component-theme='six'] {
     --color-quote-callout-background: var(--color-slot-nine);
 
-    background-color: var(--color-quote-callout-background);
+    @include tokens.paint-surface(var(--color-quote-callout-background));
 
     @include tokens.publish-surface(
       var(--color-quote-callout-background),
@@ -224,7 +222,7 @@ blockquote {
       bottom: 0;
       height: var(--quote-callout-border-height);
       width: var(--border-thickness-4);
-      background-color: var(--color-quote-callout-accent);
+      @include tokens.paint-surface(var(--color-quote-callout-accent));
     }
   }
 
@@ -245,7 +243,7 @@ blockquote {
       bottom: 0;
       height: var(--quote-callout-border-height);
       width: var(--border-thickness-4);
-      background-color: var(--color-quote-callout-accent);
+      @include tokens.paint-surface(var(--color-quote-callout-accent));
     }
   }
 

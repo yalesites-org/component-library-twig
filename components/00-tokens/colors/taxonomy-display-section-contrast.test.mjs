@@ -68,6 +68,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 
+import { expandPaintSurface } from './paint-surface.mjs';
 import { stripComments } from './surface-contract.mjs';
 import {
   contrastRatio,
@@ -165,7 +166,9 @@ function paletteValue(varName) {
   return hit ? hit[1] : null;
 }
 
-const source = stripComments(readFileSync(SCSS_PATH, 'utf8'));
+const source = expandPaintSurface(
+  stripComments(readFileSync(SCSS_PATH, 'utf8')),
+);
 const dialBody = defaultDialBody(source);
 const boxBgVar = dialBody?.match(
   /(?:^|[\s;{])background-color:\s*var\(\s*(--color-[\w-]+)\s*\)/,

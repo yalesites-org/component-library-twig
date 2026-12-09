@@ -150,7 +150,8 @@ $menu-sub-max-width: 19rem;
 
     @media (min-width: tokens.$break-mobile) {
       position: absolute;
-      background-color: var(--color-background);
+      @include tokens.paint-surface(var(--color-background));
+
       max-width: $menu-sub-max-width;
 
       // Subtract enough to place it just behind an "open" toggle and hide the
@@ -359,7 +360,7 @@ $menu-sub-max-width: 19rem;
         left: var(--size-spacing-5);
         right: var(--size-spacing-5);
         height: var(--border-thickness-1);
-        background-color: var(--color-gray-200);
+        @include tokens.paint-surface(var(--color-gray-200));
       }
 
       :last-child > & {
@@ -435,7 +436,9 @@ $menu-sub-max-width: 19rem;
     width: 100%;
     height: 100%;
     opacity: var(--color-navigation-active-item-link-opacity);
-    background-color: var(--color-navigation-active-item-link-background);
+    @include tokens.paint-surface(
+      var(--color-navigation-active-item-link-background)
+    );
   }
 
   @media (max-width: tokens.$break-mobile-max) {
