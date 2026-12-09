@@ -50,10 +50,13 @@
   }
   a {
     background-image: linear-gradient(currentColor, currentColor);
-    background-size: 100% 2px;
+    background-size: 100% 0.125rem;
     background-repeat: no-repeat;
     background-position: 0 1.15em;
     padding-bottom: 0.3em;
+    margin-bottom: -0.3em;
+    line-height: normal;
+    font-size: 2rem;
   }
   .s-white {
     background: #fff;
@@ -106,26 +109,26 @@
 </style>
 <div class="today row">
   <b>today, opted in</b>
-  <div class="s-white"><a href="#">Gypsy jumping</a></div>
-  <div class="s-gray"><a href="#">Gypsy jumping</a></div>
-  <div class="s-dark"><a href="#">Gypsy jumping</a></div>
-  <div class="s-color"><a href="#">Gypsy jumping</a></div>
+  <div class="s-white"><a href="#">Gypsy jumping jig</a></div>
+  <div class="s-gray"><a href="#">Gypsy jumping jig</a></div>
+  <div class="s-dark"><a href="#">Gypsy jumping jig</a></div>
+  <div class="s-color"><a href="#">Gypsy jumping jig</a></div>
 </div>
 <div class="forgot row">
   <b>today, forgot to opt in</b>
-  <div class="s-white"><a href="#">Gypsy jumping</a></div>
-  <div class="s-gray"><a href="#">Gypsy jumping</a></div>
-  <div class="s-dark"><a href="#">Gypsy jumping</a></div>
-  <div class="s-color"><a href="#">Gypsy jumping</a></div>
+  <div class="s-white"><a href="#">Gypsy jumping jig</a></div>
+  <div class="s-gray"><a href="#">Gypsy jumping jig</a></div>
+  <div class="s-dark"><a href="#">Gypsy jumping jig</a></div>
+  <div class="s-color"><a href="#">Gypsy jumping jig</a></div>
 </div>
 <div class="proposed row">
   <b>proposed</b>
-  <div class="s-white"><a href="#">Gypsy jumping</a></div>
-  <div class="s-gray"><a href="#">Gypsy jumping</a></div>
-  <div class="s-dark"><a href="#">Gypsy jumping</a></div>
-  <div class="s-color"><a href="#">Gypsy jumping</a></div>
+  <div class="s-white"><a href="#">Gypsy jumping jig</a></div>
+  <div class="s-gray"><a href="#">Gypsy jumping jig</a></div>
+  <div class="s-dark"><a href="#">Gypsy jumping jig</a></div>
+  <div class="s-color"><a href="#">Gypsy jumping jig</a></div>
 </div>
-<pre id="out"></pre>
+<pre id="out" hidden></pre>
 <script>
   const rows = {};
   document.querySelectorAll('.row').forEach((r) => {
