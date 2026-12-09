@@ -38,7 +38,8 @@
     display: block;
     height: 2px;
     width: 100%;
-    background: var(--color-text);
+    @include tokens.paint-surface(var(--color-text), background);
+
     border-radius: var(--radius-4);
 
     &:nth-child(1) {

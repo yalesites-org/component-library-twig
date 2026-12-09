@@ -17,7 +17,8 @@
   min-height: calc(var(--size-spacing-9) + var(--size-spacing-4));
   padding: var(--size-spacing-2) var(--size-spacing-3);
   color: var(--date-badge-color);
-  background-color: var(--date-badge-fill);
+  @include tokens.paint-surface(var(--date-badge-fill));
+
   border: var(--border-thickness-1) solid var(--date-badge-edge);
   line-height: 1;
   text-align: center;

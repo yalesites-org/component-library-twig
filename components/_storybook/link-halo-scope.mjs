@@ -4,7 +4,7 @@
  *
  * The halo check only targets links that draw the descender halo: links
  * styled by the mixins in `01-atoms/controls/text-link/_yds-text-link.scss`
- * (`link`, `descender-halo-defaults`, `clickable-component-heading-link`),
+ * (`link`, `clickable-component-heading-link`),
  * any mixin that wraps one of those, or a `text-shadow` built from
  * `--color-text-shadow` -- and links inside a component that sets
  * `--color-text-shadow` itself, because that component is choosing the halo
@@ -48,7 +48,6 @@ export const HALO_COMPONENTS = [
   '02-molecules/content-spotlight-portrait',
   '02-molecules/inline-message',
   '02-molecules/link-grid',
-  '02-molecules/link-skip',
   '02-molecules/meta',
   '02-molecules/quick-links',
   '02-molecules/quote-callout',
@@ -80,20 +79,35 @@ export const EXCLUDED_TIERS = [
 ];
 
 /** The mixins that draw the halo, defined in `_yds-text-link.scss`. */
-export const HALO_MIXINS = [
-  'link',
-  'descender-halo-defaults',
-  'clickable-component-heading-link',
-];
+export const HALO_MIXINS = ['link', 'clickable-component-heading-link'];
 
 /**
- * A declaration of `--color-text-shadow` itself: the component picks the halo
- * colour for the links it contains.
+ * Setting the halo colour by choice: a `link-halo` call, or a declaration of
+ * `--color-text-shadow` itself. The component picks the halo colour for the
+ * links it contains, so the check must render it.
  */
-const HALO_COLOR_SETTER = /--color-text-shadow\s*:/;
+const HALO_COLOR_SETTER =
+  /--color-text-shadow\s*:|@include\s+(?:[\w-]+\.)?link-halo\s*\(/;
 
-/** How `haloUsers` names a `--color-text-shadow` declaration. */
+/** How `haloUsers` names a halo colour setter. */
 const SETTER_FOUND = '--color-text-shadow: ...';
+
+/**
+ * Painting a background through `paint-surface`, which sets the halo colour
+ * with the paint (YaleSites-Internal#2460). That binding is enforced for every
+ * stylesheet by `00-tokens/colors/link-halo-surface.test.mjs`, so painting
+ * alone does not put a component in scope -- but it does keep a component
+ * that is already listed from going stale, since its links still take their
+ * halo from it.
+ */
+const PAINTER = /@include\s+(?:[\w-]+\.)?paint-surface\s*\(/;
+
+/** How `haloUsers` names a `paint-surface` call. */
+const PAINT_FOUND = '@include paint-surface(...)';
+
+/** Whether a halo user does more than paint. */
+const beyondPainting = ({ found }) =>
+  found.some((what) => what !== PAINT_FOUND);
 
 /** How `haloUsers` names a `text-shadow` that carries the halo colour. */
 const SHADOW_FOUND = 'text-shadow: ... var(--color-text-shadow)';
@@ -375,6 +389,7 @@ export function haloUsers(files) {
       );
       if (drawsHaloShadow(source, carries)) found.add(SHADOW_FOUND);
       if (HALO_COLOR_SETTER.test(source)) found.add(SETTER_FOUND);
+      if (PAINTER.test(source)) found.add(PAINT_FOUND);
       return { path, found: [...found].sort() };
     })
     .filter(({ found }) => found.length > 0);
@@ -486,14 +501,12 @@ export const storyViewports = ({ importPath }) =>
  * A component is listed for one of two reasons:
  *
  * - It only sets the halo colour for links inside it, and none of the links
- *   it renders draws a halo (the skip link, the site header).
+ *   it renders draws a halo (the site header).
  * - It styles a halo link that its template cannot render (quick links, the
  *   secondary nav, In This Section). The template would have to change
  *   before a story could show one.
  */
 export const NO_HALO_LINKS = {
-  '02-molecules/link-skip':
-    'sets the halo colour; the skip link itself draws no halo',
   '02-molecules/quick-links':
     'styles `.quick-links__link`, but the template renders every link as a `.quick-links__cta` button and has no text link option',
   '03-organisms/menu':
@@ -548,19 +561,23 @@ export function auditScope({ scss, stories, components = HALO_COMPONENTS }) {
   const excluded = inside.filter(
     ({ path, found }) =>
       EXCLUDED_TIERS.includes(tierOf(path)) &&
-      found.some((what) => what !== SETTER_FOUND),
+      found.some((what) => what !== SETTER_FOUND && what !== PAINT_FOUND),
   );
 
   return {
-    missing: inside.filter(
-      ({ path }) =>
-        !EXCLUDED_TIERS.includes(tierOf(path)) &&
-        !components.includes(componentOf(path)),
-    ),
+    missing: inside
+      .filter(beyondPainting)
+      .filter(
+        ({ path }) =>
+          !EXCLUDED_TIERS.includes(tierOf(path)) &&
+          !components.includes(componentOf(path)),
+      ),
     noStories: components.filter((component) => !withStories.has(component)),
     stale: components.filter((component) => !usingComponents.has(component)),
     excluded,
-    outside: users.filter(({ path }) => !isComponentPath(path)),
+    outside: users
+      .filter(beyondPainting)
+      .filter(({ path }) => !isComponentPath(path)),
   };
 }
 

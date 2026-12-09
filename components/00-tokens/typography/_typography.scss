@@ -1,5 +1,8 @@
+@use '../colors/surface-contract' as surface;
+
 body {
-  background-color: var(--color-background);
+  @include surface.paint-surface(var(--color-background));
+
   color: var(--color-text);
   font: var(--font-style-body-default);
 
@@ -29,7 +32,7 @@ code {
   border: var(--border-thickness-1) solid var(--color-code-border);
   border-radius: var(--radius-4);
   padding: 0 var(--size-spacing-3);
-  background-color: var(--color-code-background);
+  @include surface.paint-surface(var(--color-code-background));
 
   // Both dials, spelled out. This rule is about the SURFACE being dark, and
   // `<code>` can sit on a dark section or inside a dark-dialled block -- so

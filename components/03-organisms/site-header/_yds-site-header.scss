@@ -33,7 +33,6 @@ $site-name-as-logo-height-sm: 6.25rem; // 100px
 
   // prettier-ignore
   --site-header-mobile-border-bottom: var(--site-header-mobile-border-thickness, var(--site-header-border-thickness)) solid var(--color-site-header-border-color);
-  --color-text-shadow: var(--color-basic-white);
 
   position: relative;
   z-index: 10;
@@ -77,7 +76,8 @@ $site-name-as-logo-height-sm: 6.25rem; // 100px
       --color-background: var(--color-site-header-background);
 
       // set default background and text colors.
-      background-color: var(--color-site-header-background);
+      @include tokens.paint-surface(var(--color-site-header-background));
+
       color: var(--color-site-header-text);
       border-color: var(--color-site-header-border-color);
     }
@@ -201,7 +201,8 @@ $site-name-as-logo-height-sm: 6.25rem; // 100px
   }
 
   &[data-site-header-with-background-image] {
-    background-color: transparent;
+    @include tokens.paint-surface(transparent);
+
     border-bottom: unset;
 
     @media (min-width: tokens.$break-mobile) {
@@ -227,7 +228,8 @@ $site-name-as-logo-height-sm: 6.25rem; // 100px
   justify-content: space-between;
   align-items: center;
   padding: var(--size-spacing-4) var(--size-spacing-site-gutter);
-  background-color: var(--color-background);
+  @include tokens.paint-surface(var(--color-background));
+
   border-bottom: var(--site-header-border-bottom);
   margin-inline-start: calc(var(--size-spacing-site-gutter) * -1);
   margin-inline-end: calc(var(--size-spacing-site-gutter) * -1);
@@ -246,7 +248,8 @@ $site-name-as-logo-height-sm: 6.25rem; // 100px
 
     position: absolute;
     left: 0;
-    background: var(--color-background);
+    @include tokens.paint-surface(var(--color-background), background);
+
     max-height: calc(100vh - var(--header-height-mobile));
     width: 100vw;
     max-width: 100%;
@@ -447,7 +450,8 @@ $site-name-as-logo-height-sm: 6.25rem; // 100px
   top: 0;
   height: 0;
   width: 100vw;
-  background-color: rgb(0 0 0 / 70%);
+  @include tokens.paint-surface(rgb(0 0 0 / 70%));
+
   opacity: 0;
 
   // The animate mixin doesn't support multiple transitions.

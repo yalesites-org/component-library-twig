@@ -35,7 +35,8 @@ $tile-item-component-themes: map.deep-get(tokens.$tokens, 'component-themes');
       --color-link-visited-hover: var(--color-link-visited-light-hover);
       --color-tile-animation-border: var(--color-slot-three);
 
-      background-color: var(--color-tile-item-theme);
+      @include tokens.paint-surface(var(--color-tile-item-theme));
+
       color: var(--color-tile-item-content);
     }
   }
@@ -143,7 +144,8 @@ $tile-item-component-themes: map.deep-get(tokens.$tokens, 'component-themes');
     --color-link-visited-hover: var(--color-slot-seven);
     --color-tile-animation-border: var(--color-slot-three);
 
-    background-color: var(--color-tile-item-theme);
+    @include tokens.paint-surface(var(--color-tile-item-theme));
+
     color: var(--color-tile-item-content);
   }
 
@@ -188,7 +190,8 @@ $tile-item-component-themes: map.deep-get(tokens.$tokens, 'component-themes');
       right: 0;
       height: var(--border-thickness-6);
       width: 0;
-      background-color: var(--color-tile-animation-border);
+      @include tokens.paint-surface(var(--color-tile-animation-border));
+
       z-index: 1;
     }
 
@@ -277,7 +280,8 @@ $tile-item-component-themes: map.deep-get(tokens.$tokens, 'component-themes');
     left: 0;
     height: 100%;
     width: 100%;
-    background-color: var(--color-tile-item-theme);
+    @include tokens.paint-surface(var(--color-tile-item-theme));
+
     opacity: 0.85;
 
     .tile__item[data-component-linked-tile='true']:hover & {

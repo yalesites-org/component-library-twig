@@ -23,6 +23,7 @@ import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 
 import { ctaAccentSwapSet } from './approved-pairings.mjs';
+import { expandPaintSurface } from './paint-surface.mjs';
 import { publishesContract, stripComments } from './surface-contract.mjs';
 
 import {
@@ -396,9 +397,11 @@ test('breadcrumb links underline on hover and focus in a themed section', () => 
 test('book navigation reads the section contract in a themed section', () => {
   // Gated as `section-book-nav` (YaleSites-Internal#1837). Without this the
   // nav paints its own white band inside a colored Page Meta section.
-  const scss = stripComments(
-    readComponent(
-      '03-organisms/site-in-this-section/_site-in-this-section.scss',
+  const scss = expandPaintSurface(
+    stripComments(
+      readComponent(
+        '03-organisms/site-in-this-section/_site-in-this-section.scss',
+      ),
     ),
   );
   const rule = scss.match(

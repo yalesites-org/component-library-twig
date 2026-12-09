@@ -26,26 +26,6 @@ $break-single-card-collection-max: tokens.$break-xl - 0.05;
   @include atoms.clickable-component-heading-link;
   @include atoms.clickable-component-image;
 
-  --color-text-shadow: var(--color-basic-white);
-
-  // In a component-themed section the background is the theme color (e.g.
-  // navy), so the default white heading-link underline-skip shadow shows as a
-  // halo. Match it to the section background, mirroring the single-collection
-  // override below.
-  // The section's *rendered* background is `--color-section-background` (the
-  // section contract, YaleSites-Internal#1628), which is NOT the same token as
-  // `--color-background`: for themes two and three the layout paints
-  // slot-four / slot-five while `--color-background` resolves to a different
-  // value, so a shadow set to `--color-background` still mismatches and the
-  // halo persists. Prefer the actual section background, falling back to
-  // `--color-background` outside a themed section.
-  [data-component-theme] & {
-    --color-text-shadow: var(
-      --color-section-background,
-      var(--color-background)
-    );
-  }
-
   // The heading-link hover color is set to `--color-slot-two` by
   // `clickable-component-heading-link`. On a component-themed section that slot
   // can fail contrast against the section background, and when the background
@@ -112,7 +92,6 @@ $break-single-card-collection-max: tokens.$break-xl - 0.05;
 
   // Single card collection
   [data-collection-type='single'] & {
-    --color-text-shadow: var(--color-card-single-bg);
     --color-card-single-bg: var(--color-blue-yale);
     --color-card-single-text: var(--color-basic-white);
     --color-heading: var(--color-card-single-text);
@@ -150,20 +129,6 @@ $break-single-card-collection-max: tokens.$break-xl - 0.05;
     );
   }
 
-  // Restated directly on the heading link: an enclosing themed .yds-layout
-  // section also sets --color-text-shadow directly on
-  // [class*='__heading-link'], and a value declared directly on an element
-  // always wins over an inherited one, so this card's own --color-text-shadow
-  // above (set on the ancestor, meant to be inherited) isn't enough on its
-  // own to reach it. The repeated attribute selector deliberately bumps
-  // specificity above .yds-layout[data-section-theme] [class*='__heading-link']
-  // (3 selector components), so this card's own background always wins.
-  [data-collection-type='single'][data-collection-type='single']
-    &
-    [class*='__heading-link'] {
-    --color-text-shadow: var(--color-card-single-bg);
-  }
-
   // Condensed card collection
   [data-collection-type='condensed'] & {
     padding-bottom: var(--size-spacing-6);
@@ -191,7 +156,8 @@ $break-single-card-collection-max: tokens.$break-xl - 0.05;
   [data-collection-type='single'][data-collection-featured='false'] & {
     position: relative;
     display: flex;
-    background-color: var(--color-card-single-bg);
+    @include tokens.paint-surface(var(--color-card-single-bg));
+
     border-bottom: var(--border-thickness-8) solid var(--color-blue-light);
     padding-bottom: var(--size-spacing-8);
 
@@ -217,7 +183,8 @@ $break-single-card-collection-max: tokens.$break-xl - 0.05;
 .reference-card__overlay {
   @include tokens.body-oldstyle-nums;
 
-  background-color: var(--color-overlay-background);
+  @include tokens.paint-surface(var(--color-overlay-background));
+
   color: var(--color-basic-white);
   padding-left: var(--size-spacing-3);
   margin-bottom: var(--size-spacing-3);
@@ -551,7 +518,7 @@ $break-single-card-collection-max: tokens.$break-xl - 0.05;
   [data-collection-type='single'][data-collection-featured='true'] & {
     padding: var(--size-spacing-8);
     position: relative;
-    background-color: var(--color-card-single-bg);
+    @include tokens.paint-surface(var(--color-card-single-bg));
 
     @media (max-width: $break-single-card-collection-max) {
       margin: calc(var(--size-spacing-13) * -1) auto 0;
@@ -830,19 +797,13 @@ $break-single-card-collection-max: tokens.$break-xl - 0.05;
 
     // On a themed Layout Builder section (which carries data-section-theme,
     // not the data-component-theme the card rules above key on):
-    // - the mixin pins hover to `--color-slot-two`, which fails contrast on
-    //   most themes and matches theme four's background outright, so hover in
-    //   the section's on-theme foreground; the underline slide stays the cue;
-    // - the descender halo would fall back to white and smear white link text,
-    //   so paint it in the section background, as the card does above.
+    // the mixin pins hover to `--color-slot-two`, which fails contrast on
+    // most themes and matches theme four's background outright, so hover in
+    // the section's on-theme foreground; the underline slide stays the cue.
     [data-section-theme] & {
       --color-link-hover: var(
         --color-section-foreground,
         var(--color-slot-two)
-      );
-      --color-text-shadow: var(
-        --color-section-background,
-        var(--color-background)
       );
     }
   }

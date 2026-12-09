@@ -14,15 +14,12 @@ $component-taxonomy-display-port-themes: map.deep-get(
 
 // Taxonomy Display
 .taxonomy-display {
-  // used by a element for animated hover underline
-  --color-text-shadow: var(--color-basic-white);
-
   // No component theme ("Default - White" in the editor): a plain white
   // box, matching the editor's #ffffff swatch (yalesites-org/yalesites-project#1634). It
   // stays white inside a themed section so the pinned colours below hold.
   &[data-component-theme='default'] {
     padding-block: var(--size-spacing-6);
-    background-color: var(--color-basic-white);
+    @include tokens.paint-surface(var(--color-basic-white));
 
     // This variant paints its own white box but sets no foreground, so
     // `.taxonomy-display__link` below falls through to `--color-link-base`
@@ -58,7 +55,8 @@ $component-taxonomy-display-port-themes: map.deep-get(
   // If we're using a component theme, add padding and set background-color and color;
   &:not([data-component-theme='default']) {
     padding-block: var(--size-spacing-6);
-    background-color: var(--color-background);
+    @include tokens.paint-surface(var(--color-background));
+
     color: var(--color-text);
   }
 
@@ -74,12 +72,8 @@ $component-taxonomy-display-port-themes: map.deep-get(
       --color-slot-six: var(--component-themes-#{$theme}-slot-six);
       --color-slot-seven: var(--component-themes-#{$theme}-slot-seven);
       --color-slot-eight: var(--component-themes-#{$theme}-slot-eight);
-      --color-spotlight-text-shadow: var(--color-background);
 
-      // override text-shadow color for links in component themes
       .taxonomy-display__link {
-        --color-text-shadow: var(--color-spotlight-text-shadow);
-
         // Inherited copy colour on hover, declared rather than simulated by a
         // var() cycle (YaleSites-Internal#1629).
         --color-link-hover: currentcolor;
@@ -172,7 +166,6 @@ $component-taxonomy-display-port-themes: map.deep-get(
 
   &[data-component-theme='six'] {
     --color-background: var(--color-slot-nine);
-    --color-spotlight-text-shadow: transparent;
     --color-link-visited-base: var(--color-slot-seven);
     --color-link-visited-hover: var(--color-slot-seven);
   }
