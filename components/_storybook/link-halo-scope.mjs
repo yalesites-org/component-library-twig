@@ -500,8 +500,8 @@ export const storyViewports = ({ importPath }) =>
  *
  * A component is listed for one of two reasons:
  *
- * - It only sets the halo colour for links inside it, and none of the links
- *   it renders draws a halo (the site header).
+ * - It paints or sets the halo colour for links inside it, and none of the
+ *   links it renders draws a halo (the site header).
  * - It styles a halo link that its template cannot render (quick links, the
  *   secondary nav, In This Section). The template would have to change
  *   before a story could show one.

@@ -126,6 +126,29 @@ test('every solid paint in the compiled bundle carries a matching halo', () => {
   // Guards the walk itself: the library paints well over a hundred surfaces.
   assert.ok(paints > 100, `only ${paints} paints found -- is the walk broken?`);
   assert.deepEqual(missing, [], missing.join('\n'));
+
+  // A halo is one flat colour. An image or gradient paint has no single
+  // colour, so it must not be handed to the halo (use `link-halo` instead).
+  const notAColour = [];
+  root.walkDecls('--color-text-shadow', (node) => {
+    if (/url\(|gradient\(/.test(node.value)) {
+      notAColour.push(`${node.parent.selector} { ${node.value} }`);
+    }
+  });
+  assert.deepEqual(notAColour, [], notAColour.join('\n'));
+
+  // Registered, so an undefined `var()` in a paint leaves the halo inherited
+  // rather than resetting it to the white fallback.
+  let registered = null;
+  root.walkAtRules('property', (rule) => {
+    if (rule.params === '--color-text-shadow') registered = rule.toString();
+  });
+  assert.ok(
+    registered,
+    '--color-text-shadow must be registered with @property',
+  );
+  assert.match(registered, /inherits:\s*true/);
+  assert.match(registered, /syntax:\s*['"]<color>['"]/);
 });
 
 test('paint-surface paints and sets the same halo; a clear hands it back', () => {

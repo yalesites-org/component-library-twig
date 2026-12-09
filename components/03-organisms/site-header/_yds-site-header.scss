@@ -203,6 +203,9 @@ $site-name-as-logo-height-sm: 6.25rem; // 100px
   &[data-site-header-with-background-image] {
     @include tokens.paint-surface(transparent);
 
+    // The header sits on an image here, so no single halo colour is right.
+    @include tokens.link-halo(transparent);
+
     border-bottom: unset;
 
     @media (min-width: tokens.$break-mobile) {

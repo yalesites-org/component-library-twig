@@ -54,8 +54,8 @@ blockquote {
       // on all five dials before and after (YaleSites-Internal#1629).
       @include tokens.paint-surface(var(--color-quote-callout-background));
 
-      // Publish the surface this block painted, so the underline halo on a
-      // link reads the callout background rather than the enclosing section's
+      // Publish the surface this block painted, so descendants read the
+      // callout's colours rather than the enclosing section's
       // (YaleSites-Internal#2327). The source properties are set by the
       // per-theme overrides below, on this same element.
       @include tokens.publish-surface(
