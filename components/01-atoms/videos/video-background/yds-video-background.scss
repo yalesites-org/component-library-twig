@@ -119,6 +119,8 @@ $break-video-banner-max: $break-video-banner - 0.05;
     left: 0;
     height: 100%;
     width: 100%;
+
+    /* link-halo: none needed - an icon-only button; it holds an svg, no link text */
     @include tokens.paint-surface(var(--color-video-background));
 
     opacity: 0.85;
