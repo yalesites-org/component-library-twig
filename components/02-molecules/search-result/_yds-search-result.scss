@@ -4,7 +4,7 @@
 
 .search-results--summary {
   font-style: italic;
-  color: var(--color-gray-600);
+  color: var(--color-section-foreground, var(--color-gray-600));
   margin-bottom: var(--spacing-page-inner);
 }
 
@@ -79,7 +79,7 @@
 .search-result__heading {
   @include tokens.heading(h4);
 
-  color: var(--color-gray-800);
+  color: var(--color-section-foreground, var(--color-gray-800));
 
   &:has(.heading__prefix-icon) {
     display: flex;
@@ -100,12 +100,12 @@
 
 .search-result__highlighted {
   strong {
-    color: var(--color-gray-800);
+    color: var(--color-section-foreground, var(--color-gray-800));
   }
 }
 
 .search-result__teaser {
-  color: var(--color-gray-600);
+  color: var(--color-section-foreground, var(--color-gray-600));
 
   p:last-of-type {
     margin-bottom: 0;
@@ -115,7 +115,7 @@
 .search-result__content-type {
   @include tokens.body-s;
 
-  color: var(--color-blue-yale);
+  color: var(--color-section-foreground, var(--color-blue-yale));
   font-size: 1rem;
   font-weight: var(--font-weights-mallory-medium);
   text-transform: capitalize;
