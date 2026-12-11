@@ -43,7 +43,8 @@ $cta-section-accent-swap: (
   // prettier-ignore
   border: var(--border-thickness-cta, var(--border-thickness-2)) solid var(--color-cta-border);
   border-radius: var(--border-radius-cta, var(--radius-0));
-  background-color: var(--color-cta-bg);
+  @include tokens.paint-surface(var(--color-cta-bg));
+
   color: var(--color-cta-text);
   fill: var(--color-cta-text);
   font-weight: var(--font-weights-mallory-medium);
@@ -54,7 +55,8 @@ $cta-section-accent-swap: (
   cursor: pointer;
 
   &:hover {
-    background-color: var(--color-cta-bg-hover);
+    @include tokens.paint-surface(var(--color-cta-bg-hover));
+
     color: var(--color-cta-text-hover);
     fill: var(--color-cta-text-hover);
   }
@@ -303,7 +305,8 @@ $cta-section-accent-swap: (
     &:hover {
       transform: translateY(-0.25em);
       color: var(--color-cta-text);
-      background-color: var(--color-cta-bg);
+      @include tokens.paint-surface(var(--color-cta-bg));
+
       box-shadow: var(--drop-shadow-level-1);
     }
   }
@@ -339,7 +342,8 @@ $cta-section-accent-swap: (
     // "naturally" override the nested data attributes above... but that seemed
     // more hacky than adding a few !importants. In this case we want the active
     // state to take precedence over the hover state in any/all situations.
-    background-color: var(--color-cta-bg-active) !important;
+    @include tokens.paint-surface(var(--color-cta-bg-active) !important);
+
     border-color: var(--color-cta-border-active);
     color: var(--color-cta-text-active) !important;
     box-shadow: var(--cta-box-shadow-active) !important;

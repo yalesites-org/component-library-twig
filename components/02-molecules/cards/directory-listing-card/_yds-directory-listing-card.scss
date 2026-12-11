@@ -6,8 +6,6 @@ $break-directory-card-collection-max: tokens.$break-m - 0.05;
 $break-directory-card-collection-list-image-max: tokens.$break-s - 0.05;
 
 .directory-listing-card {
-  --color-text-shadow: var(--color-basic-white);
-
   display: flex;
   flex-flow: column-reverse;
   gap: var(--size-spacing-4);

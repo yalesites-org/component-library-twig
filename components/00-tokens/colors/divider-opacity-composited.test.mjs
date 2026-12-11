@@ -33,7 +33,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 
-import { contrastRatio, parseHsl, formatRatio } from './contrast-ratio.mjs';
+import { contrastRatio, parseColor, formatRatio } from './contrast-ratio.mjs';
+import { expandPaintSurface } from './paint-surface.mjs';
 import { sectionBackgrounds } from './section-background-contrast.mjs';
 
 // Non-text minimum, WCAG 1.4.11 -- matches the constant name and value
@@ -65,7 +66,7 @@ const ROLE_BY_PROPERTY = {
  * back what it actually declares.
  */
 function readDividerDeclarations() {
-  const source = readFileSync(LAYOUT_SCSS, 'utf8');
+  const source = expandPaintSurface(readFileSync(LAYOUT_SCSS, 'utf8'));
   const block = source.match(
     /\.yds-layout__divider \{([\s\S]*?)\n {2}(?:\[|@media)/,
   );
@@ -126,8 +127,8 @@ test('.yds-layout__divider clears 3:1, after compositing, in every section theme
 
   const failures = sectionBackgrounds()
     .map((bg) => {
-      const backgroundRgb = parseHsl(bg.backgroundValue);
-      const foregroundRgb = parseHsl(bg.slots[bg.roles[role]]);
+      const backgroundRgb = parseColor(bg.backgroundValue);
+      const foregroundRgb = parseColor(bg.slots[bg.roles[role]]);
       const painted = compositeOver(foregroundRgb, backgroundRgb, opacity);
 
       return {

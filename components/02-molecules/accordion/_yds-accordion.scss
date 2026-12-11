@@ -9,8 +9,6 @@ $accordion-component-themes: map.deep-get(tokens.$tokens, 'component-themes');
 .accordion {
   @include tokens.spacing-page-section;
 
-  --color-text-shadow: var(--color-basic-white);
-
   // Component themes defaults: iterate over each component theme to establish
   // default variables.
   @each $theme, $value in $accordion-component-themes {
@@ -155,14 +153,14 @@ $accordion-component-themes: map.deep-get(tokens.$tokens, 'component-themes');
     --color-heading: var(--color-gray-700);
 
     border-bottom: none;
-    background-color: var(--color-gray-100);
+    @include tokens.paint-surface(var(--color-gray-100));
+
     padding: var(--size-spacing-3) var(--size-spacing-4);
     border-left: var(--border-thickness-6) solid var(--color-accordion-accent);
     margin-bottom: var(--size-spacing-5);
     color: var(--color-gray-700);
 
     .text-field a {
-      --color-text-shadow: var(--color-gray-100);
       --color-link-hover: var(--color-gray-700);
       --color-link-base: var(--color-gray-700);
     }
@@ -170,7 +168,7 @@ $accordion-component-themes: map.deep-get(tokens.$tokens, 'component-themes');
 
   [data-global-theme='one'] [data-section-theme='two'] .accordion &,
   [data-global-theme='five'] [data-section-theme='two'] .accordion & {
-    background-color: var(--color-basic-white);
+    @include tokens.paint-surface(var(--color-basic-white));
   }
 }
 

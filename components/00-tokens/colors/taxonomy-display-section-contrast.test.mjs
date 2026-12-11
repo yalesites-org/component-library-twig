@@ -68,10 +68,11 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 
+import { expandPaintSurface } from './paint-surface.mjs';
 import { stripComments } from './surface-contract.mjs';
 import {
   contrastRatio,
-  parseHsl,
+  parseColor,
   formatRatio,
   AA_NORMAL_TEXT,
 } from './contrast-ratio.mjs';
@@ -92,7 +93,7 @@ const SCSS_PATH = new URL(
 );
 
 /**
- * The `default` dial ("Default - No Color" in the editor) paints a white box,
+ * The `default` dial ("Default - White" in the editor) paints a white box,
  * matching the editor's #ffffff swatch, so editors get no visible colour band
  * (yalesites-org/yalesites-project#1634). It used to paint gray-100. The
  * contrast checks below measure against whatever the dial actually paints.
@@ -165,7 +166,9 @@ function paletteValue(varName) {
   return hit ? hit[1] : null;
 }
 
-const source = stripComments(readFileSync(SCSS_PATH, 'utf8'));
+const source = expandPaintSurface(
+  stripComments(readFileSync(SCSS_PATH, 'utf8')),
+);
 const dialBody = defaultDialBody(source);
 const boxBgVar = dialBody?.match(
   /(?:^|[\s;{])background-color:\s*var\(\s*(--color-[\w-]+)\s*\)/,
@@ -179,12 +182,12 @@ test('the default dial exists in the SCSS as this file expects', () => {
   );
 });
 
-test('the default dial paints a white box (Default - No Color)', () => {
+test('the default dial paints a white box (Default - White)', () => {
   assert.equal(
     boxBgVar,
     EXPECTED_BOX_BG,
     "&[data-component-theme='default'] must paint var(--color-basic-white): " +
-      'the editor labels it "Default - No Color" with a #ffffff swatch ' +
+      'the editor labels it "Default - White" with a #ffffff swatch ' +
       '(yalesites-org/yalesites-project#1634).',
   );
   assert.ok(BOX_BG, `could not resolve ${boxBgVar} to a token value`);
@@ -228,7 +231,7 @@ test('every pinned link state clears 4.5:1 (AA normal text) on the box backgroun
     const value = pin && paletteValue(pin);
     assert.ok(value, `could not resolve ${pin} to a token value`);
 
-    const ratio = contrastRatio(parseHsl(BOX_BG), parseHsl(value));
+    const ratio = contrastRatio(parseColor(BOX_BG), parseColor(value));
     assert.ok(
       ratio >= AA_NORMAL_TEXT,
       `${property} (${pin} = ${value}) on the box background measures ${formatRatio(
@@ -266,7 +269,7 @@ test('resting link colour clears 4.5:1 in every section theme x global theme pai
     .flatMap((sectionTheme) =>
       globalThemes.map((globalTheme) => {
         const value = resolveRestingLinkColor(sectionTheme, globalTheme, pin);
-        const ratio = contrastRatio(parseHsl(BOX_BG), parseHsl(value));
+        const ratio = contrastRatio(parseColor(BOX_BG), parseColor(value));
 
         return { sectionTheme, globalTheme, value, ratio };
       }),
@@ -336,7 +339,7 @@ test('resting label text clears 4.5:1 in every section theme x global theme pair
         const value = pinned
           ? tokens['basic-themes'].white.text
           : slots[SECTION_THEMES[sectionTheme].content];
-        const ratio = contrastRatio(parseHsl(BOX_BG), parseHsl(value));
+        const ratio = contrastRatio(parseColor(BOX_BG), parseColor(value));
         return { sectionTheme, globalTheme, value, ratio };
       }),
     )

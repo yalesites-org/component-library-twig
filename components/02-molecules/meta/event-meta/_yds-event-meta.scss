@@ -18,7 +18,7 @@ $event-meta-borders-max: tokens.$break-l - 0.5;
 // a rule that paints its own background pairing its own foreground. This is
 // that same idea, published so the anchors inside can read it.
 @mixin chip-surface {
-  background-color: var(--color-gray-100);
+  @include tokens.paint-surface(var(--color-gray-100));
 
   @include tokens.publish-surface(var(--color-gray-100), var(--color-gray-700));
 
@@ -247,6 +247,13 @@ $event-meta-borders-max: tokens.$break-l - 0.5;
   color: var(--color-section-foreground, var(--color-gray-800));
 }
 
+// Location details is a WYSIWYG value, so Drupal wraps it in a <p> whose
+// default top margin pushes it ~25px below the label. Drop it so the value
+// sits as close as the other fields (YaleSites-Internal#2209).
+.event-meta__location-details > p:first-child {
+  margin-top: 0;
+}
+
 // event types
 .event-meta__event-types {
   @include atoms.list-reset;
@@ -302,7 +309,8 @@ $event-meta-borders-max: tokens.$break-l - 0.5;
   display: flex;
   flex-direction: column;
   gap: var(--size-spacing-6);
-  background-color: var(--color-gray-100);
+  @include tokens.paint-surface(var(--color-gray-100));
+
   padding: var(--size-spacing-3);
   color: var(--color-gray-800);
   margin-top: var(--size-spacing-3);

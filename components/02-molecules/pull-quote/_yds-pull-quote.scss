@@ -178,7 +178,7 @@ blockquote {
       bottom: 0;
       height: var(--pull-quote-border-height);
       width: var(--border-thickness-4);
-      background-color: var(--color-pull-quote-accent);
+      @include tokens.paint-surface(var(--color-pull-quote-accent));
     }
   }
 
@@ -204,7 +204,7 @@ blockquote {
       bottom: 0;
       height: var(--pull-quote-border-height);
       width: var(--border-thickness-4);
-      background-color: var(--color-pull-quote-accent);
+      @include tokens.paint-surface(var(--color-pull-quote-accent));
     }
   }
 
@@ -262,7 +262,8 @@ blockquote {
 }
 
 .pull-quote__quote {
-  font: var(--font-style-body-xl);
+  @include tokens.body-xl;
+
   color: var(--color-pull-quote-quote);
 
   > *:last-child {
@@ -271,7 +272,8 @@ blockquote {
 }
 
 .pull-quote__attribution {
-  font: var(--font-style-body-default);
+  @include tokens.body-default;
+
   color: var(--color-pull-quote-attribution);
   margin-top: 0.4em;
 }

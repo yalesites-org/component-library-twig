@@ -33,7 +33,8 @@ $filter-panel-search-height: 3.5rem;
   border: var(--border-thickness-button, var(--border-thickness-2)) solid
     var(--color-button-border);
   border-radius: var(--border-radius-button, var(--radius-0));
-  background-color: var(--color-button-bg);
+  @include tokens.paint-surface(var(--color-button-bg));
+
   color: var(--color-button-text);
   font-weight: var(--font-weights-mallory-medium);
   padding: var(--size-spacing-3) var(--size-spacing-6);
@@ -43,7 +44,8 @@ $filter-panel-search-height: 3.5rem;
   width: auto;
 
   &:hover {
-    background-color: var(--color-button-bg-hover);
+    @include tokens.paint-surface(var(--color-button-bg-hover));
+
     color: var(--color-button-text-hover);
   }
 }
@@ -261,7 +263,8 @@ $filter-panel-search-height: 3.5rem;
     --color-dropdown-icon: var(--color-gray-400);
     --color-dropdown-icon-hover: var(--color-blue-horizon);
 
-    background-color: var(--color-basic-white);
+    @include tokens.paint-surface(var(--color-basic-white));
+
     border: var(--border-thickness-1) solid var(--color-dropdown-border);
     width: 100% !important;
 
@@ -343,7 +346,8 @@ $filter-panel-search-height: 3.5rem;
     white-space: nowrap;
 
     li.search-choice {
-      background: hsl(210deg 100% 21% / 10%);
+      @include tokens.paint-surface(hsl(210deg 100% 21% / 10%), background);
+
       flex: none;
       min-width: 0;
       max-width: min(12rem, 100%);
@@ -363,6 +367,9 @@ $filter-panel-search-height: 3.5rem;
       // tall for the box. The closed single-line "+N more" state is
       // unchanged. (#1299 QA)
       font: var(--font-style-body-xs);
+
+      // The shorthand resets numerals, so restore the Body numeral setting.
+      @include tokens.body-oldstyle-nums;
 
       // Pill per the #1897 spec: Yale Blue Mallory Medium 14px on a 2rem
       // pill, with the remove control laid out inline after the label.
@@ -402,7 +409,8 @@ $filter-panel-search-height: 3.5rem;
         width: 1.25rem;
         height: 1.25rem;
         border-radius: 50%;
-        background: none;
+        @include tokens.paint-surface(none, background);
+
         color: var(--color-section-accent);
         cursor: pointer;
 
@@ -411,14 +419,16 @@ $filter-panel-search-height: 3.5rem;
           display: block;
           width: 100%;
           height: 100%;
-          background-color: currentcolor;
+          @include tokens.paint-surface(currentcolor);
+
           mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M1 1l8 8M9 1L1 9' stroke='%23000' stroke-width='1.6'/%3E%3C/svg%3E")
             center / 0.625rem no-repeat;
         }
 
         &:hover,
         &:focus-visible {
-          background-color: var(--color-blue-yale);
+          @include tokens.paint-surface(var(--color-blue-yale));
+
           color: var(--color-section-background);
         }
 
@@ -474,6 +484,8 @@ $filter-panel-search-height: 3.5rem;
     // which the token above shrank. Declared before font-weight so the
     // shorthand does not reset the medium weight below. (#1299 QA)
     font: var(--font-style-body-xs);
+    @include tokens.body-oldstyle-nums;
+
     color: var(--color-section-accent);
     font-size: var(--font-size-14);
     font-weight: var(--font-weights-mallory-medium);
@@ -491,9 +503,11 @@ $filter-panel-search-height: 3.5rem;
     justify-content: space-between;
     padding: var(--size-spacing-4);
     border-top: var(--border-thickness-1) solid var(--color-gray-300);
-    background-color: var(--color-basic-white);
+    @include tokens.paint-surface(var(--color-basic-white));
+
     color: var(--color-section-foreground);
     font: var(--font-style-body-xs);
+    @include tokens.body-oldstyle-nums;
 
     .chosen-container:not(.chosen-with-drop) & {
       visibility: hidden;
@@ -513,7 +527,8 @@ $filter-panel-search-height: 3.5rem;
     min-height: var(--size-click-target-minimum);
     padding: 0 var(--size-spacing-2);
     border: 0;
-    background: none;
+    @include tokens.paint-surface(none, background);
+
     color: var(--color-section-accent);
     font: inherit;
     font-weight: var(--font-weights-mallory-medium);
@@ -532,7 +547,8 @@ $filter-panel-search-height: 3.5rem;
   .ys-select-clear {
     padding: 0;
     border: 0;
-    background: none;
+    @include tokens.paint-surface(none, background);
+
     color: var(--color-section-accent);
     font: inherit;
     font-weight: var(--font-weights-mallory-medium);
@@ -590,7 +606,7 @@ $filter-panel-search-height: 3.5rem;
       z-index: 1012; // Above .chosen-drop (Chosen: 1011).
       height: $filter-panel-search-height;
       padding: var(--size-spacing-2) var(--size-spacing-4);
-      background-color: var(--color-basic-white);
+      @include tokens.paint-surface(var(--color-basic-white));
 
       // Chosen pins an inline width on the input to fit its text.
       input[type='text'] {
@@ -665,7 +681,7 @@ $filter-panel-search-height: 3.5rem;
       }
 
       .highlighted {
-        background-color: var(--color-blue-yale);
+        @include tokens.paint-surface(var(--color-blue-yale));
       }
 
       .active-result {
@@ -679,7 +695,8 @@ $filter-panel-search-height: 3.5rem;
         cursor: pointer;
 
         &::before {
-          background-color: var(--color-blue-yale);
+          @include tokens.paint-surface(var(--color-blue-yale));
+
           border-color: var(--color-blue-yale);
         }
 
@@ -711,7 +728,7 @@ $filter-panel-search-height: 3.5rem;
   .chosen-container.chosen-disabled {
     --color-dropdown-border-hover: var(--color-dropdown-border);
 
-    background-color: var(--color-gray-100);
+    @include tokens.paint-surface(var(--color-gray-100));
 
     // A different paint, so publish it; the text stays gray-700.
     @include tokens.publish-surface(
@@ -730,7 +747,8 @@ $filter-panel-search-height: 3.5rem;
     // width on the input to fit it, so override that and truncate instead.
     // No arrow here, so drop the room .chosen-choices keeps for it.
     .chosen-choices {
-      background: transparent;
+      @include tokens.paint-surface(transparent, background);
+
       min-width: 0;
       padding-right: 0;
     }
@@ -742,7 +760,8 @@ $filter-panel-search-height: 3.5rem;
 
     .chosen-choices li.search-field input[type='text'] {
       -webkit-text-fill-color: var(--color-section-foreground);
-      background: transparent;
+      @include tokens.paint-surface(transparent, background);
+
       color: var(--color-section-foreground);
       cursor: not-allowed;
       font-size: inherit;

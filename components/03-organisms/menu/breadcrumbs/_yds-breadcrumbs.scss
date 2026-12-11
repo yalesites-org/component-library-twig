@@ -56,7 +56,8 @@
   justify-content: center;
   height: var(--size-click-target-minimum);
   width: var(--size-click-target-minimum);
-  background-color: var(--color-background);
+  @include tokens.paint-surface(var(--color-background));
+
   opacity: 0;
   cursor: pointer;
 

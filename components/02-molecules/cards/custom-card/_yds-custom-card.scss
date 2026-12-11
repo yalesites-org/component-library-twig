@@ -15,7 +15,6 @@ $global-card-themes: map.deep-get(tokens.$tokens, 'global-themes');
 
   --card-border: 1px solid
     var(--color-section-foreground, var(--color-gray-200));
-  --color-text-shadow: var(--color-basic-white);
   --color-card-bar-long: var(--color-blue-shale);
   --color-card-bar-short: var(--color-blue-horizon);
 
@@ -118,14 +117,16 @@ $global-card-themes: map.deep-get(tokens.$tokens, 'global-themes');
   // If a global theme is active, the --color-card-bar-long and --color-card-bar-short
   // will change from default colors to color slots.
   [data-card-size='small'] [data-with-image='false'] & {
-    background-color: var(--color-card-bar-long);
+    @include tokens.paint-surface(var(--color-card-bar-long));
+
     position: relative;
 
     &::before {
       @include tokens.animate(width);
 
       content: '';
-      background-color: var(--color-card-bar-short);
+      @include tokens.paint-surface(var(--color-card-bar-short));
+
       height: 100%;
       width: 25%;
       position: absolute;
@@ -145,7 +146,7 @@ $global-card-themes: map.deep-get(tokens.$tokens, 'global-themes');
 
   @media (min-width: tokens.$break-s) {
     [data-with-image='true'] & {
-      background: none;
+      @include tokens.paint-surface(none, background);
     }
   }
 }
