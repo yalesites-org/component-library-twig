@@ -155,4 +155,22 @@ $facts-and-figures-component-themes: map.deep-get(
   @include tokens.body-default;
 
   width: 100%;
+
+  // Lists take their markers, numbering and indents from the Basic HTML list
+  // styles in 01-atoms/lists/_yds-list.scss, which already include this class.
+  // Centering each line of a list would leave its markers at the list's left
+  // edge, away from the text, so a centered fact centers the list as a whole
+  // and keeps its items aligned to the start, as they are in Basic HTML.
+  // Top-level lists only: a nested list stays indented under its parent item.
+  // Scoped to the fact's own attribute so an outer centered ancestor cannot
+  // center the lists of a left-aligned fact (YaleSites-Internal#1801).
+  .facts-and-figures[data-component-alignment='center'] & {
+    > ul,
+    > ol {
+      width: fit-content;
+      max-width: 100%;
+      margin-inline: auto;
+      text-align: start;
+    }
+  }
 }
