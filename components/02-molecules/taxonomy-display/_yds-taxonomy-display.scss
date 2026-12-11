@@ -50,6 +50,18 @@ $component-taxonomy-display-port-themes: map.deep-get(
     --color-text: var(--basic-themes-white-text);
 
     color: var(--color-text);
+
+    // Links no longer set their own hover colour (YaleSites-Internal#2464), so
+    // the gray pinned above would now reach them. Hover is the global theme's
+    // accent, as it was before. Read from the global theme token, since the
+    // box's own `--color-slot-two` is swapped in theme four.
+    @each $globalTheme, $value in $global-taxonomy-display-port-themes {
+      [data-global-theme='#{$globalTheme}'] & {
+        --color-link-hover: var(
+          --global-themes-#{$globalTheme}-colors-slot-two
+        );
+      }
+    }
   }
 
   // If we're using a component theme, add padding and set background-color and color;
