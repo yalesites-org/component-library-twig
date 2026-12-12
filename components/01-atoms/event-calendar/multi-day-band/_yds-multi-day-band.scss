@@ -16,7 +16,7 @@
   margin-inline: var(--multi-day-band-inset-start)
     var(--multi-day-band-inset-end);
   border-radius: 0;
-  background-color: var(--multi-day-band-color);
+  @include tokens.paint-surface(var(--multi-day-band-color));
 
   &[data-multi-day-band-segment='start'] {
     --multi-day-band-inset-start: var(--size-spacing-3);

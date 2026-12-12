@@ -19,7 +19,7 @@ $break-image-banner: tokens.$break-m;
   width: 100%;
   max-width: tokens.$break-max-width;
   margin: 0 auto;
-  background-color: var(--color-image-banner-background);
+  @include tokens.paint-surface(var(--color-image-banner-background));
 
   &[data-image-banner-width='full'] {
     width: 100vw;
@@ -218,7 +218,8 @@ $break-image-banner: tokens.$break-m;
     bottom: 0;
     left: 0;
     width: 100%;
-    background-color: var(--color-basic-white);
+    @include tokens.paint-surface(var(--color-basic-white));
+
     padding: var(--size-spacing-2);
     text-align: center;
 

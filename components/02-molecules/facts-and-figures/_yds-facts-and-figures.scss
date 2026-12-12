@@ -32,7 +32,8 @@ $facts-and-figures-component-themes: map.deep-get(
       --color-facts-and-figures-theme: var(--color-slot-one);
       --color-facts-and-figures-content: var(--color-slot-eight);
 
-      background-color: var(--color-facts-and-figures-theme);
+      @include tokens.paint-surface(var(--color-facts-and-figures-theme));
+
       color: var(--color-facts-and-figures-content);
     }
   }

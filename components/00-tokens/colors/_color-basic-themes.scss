@@ -1,5 +1,6 @@
 @use '@yalesites-org/tokens/build/scss/tokens';
 @use '../functions/map';
+@use 'surface-contract' as surface;
 
 $basic-themes: map.deep-get(tokens.$tokens, 'basic-themes');
 
@@ -8,9 +9,9 @@ $basic-themes: map.deep-get(tokens.$tokens, 'basic-themes');
     --color-background: var(--basic-themes-#{$basicTheme}-background);
     --color-text: var(--basic-themes-#{$basicTheme}-text);
     --color-heading: var(--basic-themes-#{$basicTheme}-heading);
-    --color-text-shadow: var(--basic-themes-#{$basicTheme}-background);
 
-    background-color: var(--color-background);
+    @include surface.paint-surface(var(--color-background));
+
     color: var(--color-text);
   }
 }

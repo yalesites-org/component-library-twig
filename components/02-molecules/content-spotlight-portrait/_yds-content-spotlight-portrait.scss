@@ -14,9 +14,6 @@ $component-content-spotlight-port-themes: map.deep-get(
 
 // Content Spotlight
 .content-spotlight-portrait {
-  // used by a element for animated hover underline
-  --color-text-shadow: var(--color-basic-white);
-
   // if we're not using a component theme, add top and bottom margin
   // Or if the spotlight is the only spotlight on the page
   &[data-component-theme='default'] {
@@ -34,7 +31,8 @@ $component-content-spotlight-port-themes: map.deep-get(
     // out.
     @include tokens.publish-surface(var(--color-background), var(--color-text));
 
-    background-color: var(--color-background);
+    @include tokens.paint-surface(var(--color-background));
+
     color: var(--color-text);
   }
 
@@ -50,13 +48,9 @@ $component-content-spotlight-port-themes: map.deep-get(
       --color-slot-six: var(--component-themes-#{$theme}-slot-six);
       --color-slot-seven: var(--component-themes-#{$theme}-slot-seven);
       --color-slot-eight: var(--component-themes-#{$theme}-slot-eight);
-      --color-spotlight-text-shadow: var(--color-background);
 
-      // override text-shadow color for links in component themes
       .link,
       .content-spotlight-portrait__text {
-        --color-text-shadow: var(--color-spotlight-text-shadow);
-
         // Inherited copy colour on hover, declared rather than simulated by a
         // var() cycle (YaleSites-Internal#1629).
         --color-link-hover: currentcolor;
@@ -154,7 +148,6 @@ $component-content-spotlight-port-themes: map.deep-get(
 
   &[data-component-theme='six'] {
     --color-background: var(--color-slot-nine);
-    --color-spotlight-text-shadow: transparent;
 
     // Theme six uses dark link tokens for consistent readable contrast.
     --color-link-visited-base: var(--color-slot-seven);

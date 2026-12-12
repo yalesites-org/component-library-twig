@@ -147,7 +147,6 @@ test('the shared themed-section rule declares the derived colour set', () => {
   [
     ['--color-background', '--color-layout-theme'],
     ['--color-text', '--color-layout-content'],
-    ['--color-text-shadow', '--color-background'],
   ].forEach(([property, source]) => {
     assert.match(
       body,

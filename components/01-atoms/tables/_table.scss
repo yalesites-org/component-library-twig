@@ -59,7 +59,8 @@
     }
 
     tbody th {
-      background-color: var(--header-row-bg);
+      @include tokens.paint-surface(var(--header-row-bg));
+
       color: var(--color-gray-700);
       font-weight: var(--font-weights-mallory-medium);
       border-right: var(--size-thickness-2) solid var(--header-cell-border);
@@ -67,7 +68,8 @@
     }
 
     thead tr {
-      background-color: var(--header-row-bg);
+      @include tokens.paint-surface(var(--header-row-bg));
+
       color: var(--color-gray-700);
       font-weight: var(--font-weights-mallory-medium);
       border-bottom: var(--size-thickness-2) solid var(--header-cell-border);
@@ -82,12 +84,14 @@
     }
 
     tr:nth-child(odd) td {
-      background-color: var(--color-gray-100);
+      @include tokens.paint-surface(var(--color-gray-100));
+
       color: var(--color-gray-700);
     }
 
     tr:nth-child(even) td {
-      background-color: var(--color-basic-white);
+      @include tokens.paint-surface(var(--color-basic-white));
+
       color: var(--color-basic-black);
     }
 

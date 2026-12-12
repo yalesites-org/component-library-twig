@@ -27,8 +27,6 @@ figure {
     @include link.link;
     @include link.plain-link;
 
-    --color-text-shadow: var(--color-background);
-
     cursor: pointer;
 
     // Override hover variable, it shouldn't use global-theme slots.
@@ -76,8 +74,6 @@ figure {
   )
   .caption
   a {
-  --color-text-shadow: var(--color-background);
-
   color: var(--color-link-base);
 }
 
@@ -85,7 +81,6 @@ figure {
   color: var(--color-slot-seven);
 
   a {
-    --color-text-shadow: transparent;
     --color-link-base: var(--color-slot-seven);
     --color-link-hover: var(--color-slot-seven);
     --color-link-visited-base: var(--color-slot-seven);
