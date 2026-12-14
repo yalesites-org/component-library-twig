@@ -311,8 +311,10 @@ body[data-heading-font='mallory'] {
 
     // Footer elements with a dark background can't have white shadows
     // so this overrides it to match the current background color of the footer.
+    // The footer paints that background, not this link rule, so the halo is
+    // set here without painting (YaleSites-Internal#2460).
     .site-footer__secondary & {
-      --color-text-shadow: var(--color-site-footer-background-color);
+      @include tokens.link-halo(var(--color-site-footer-background-color));
     }
   }
 
