@@ -69,7 +69,7 @@ $secondary-menu-sub-max-width: 19rem;
   );
 
   max-width: 100%;
-  background-color: var(--color-basic-white);
+  @include tokens.paint-surface(var(--color-basic-white));
 
   // Component themes defaults: iterate over each component theme to establish
   // default variables.
@@ -85,12 +85,10 @@ $secondary-menu-sub-max-width: 19rem;
       --color-slot-seven: var(--component-themes-#{$theme}-slot-seven);
       --color-slot-eight: var(--component-themes-#{$theme}-slot-eight);
 
-      background-color: var(--color-background);
+      @include tokens.paint-surface(var(--color-background));
 
       .link,
       a {
-        --color-text-shadow: var(--color-background);
-
         // Inherited copy colour on hover, declared rather than simulated by a
         // var() cycle (YaleSites-Internal#1629).
         --color-link-hover: currentcolor;
@@ -176,7 +174,8 @@ $secondary-menu-sub-max-width: 19rem;
         border-bottom: var(--border-thickness-4) solid
           var(--color-navigation-border);
         padding-bottom: var(--size-spacing-4);
-        background-color: var(--color-gray-100);
+        @include tokens.paint-surface(var(--color-gray-100));
+
         display: flex;
       }
 
@@ -245,7 +244,8 @@ $secondary-menu-sub-max-width: 19rem;
 
     @media (min-width: tokens.$break-mobile) {
       position: absolute;
-      background-color: var(--color-background);
+      @include tokens.paint-surface(var(--color-background));
+
       max-width: $secondary-menu-sub-max-width;
       z-index: 1;
       /* stylelint-disable scss/operator-no-newline-after */
@@ -324,7 +324,7 @@ $secondary-menu-sub-max-width: 19rem;
       &[aria-expanded='true'] {
         // prettier-ignore
         border-color: var(--color-navigation-border);
-        background-color: var(--color-basic-white);
+        @include tokens.paint-surface(var(--color-basic-white));
 
         &::before {
           content: '';
@@ -334,7 +334,7 @@ $secondary-menu-sub-max-width: 19rem;
           left: 0;
           right: 0;
           height: var(--border-thickness-1);
-          background-color: var(--color-background);
+          @include tokens.paint-surface(var(--color-background));
         }
       }
     }
@@ -467,7 +467,8 @@ $secondary-menu-sub-max-width: 19rem;
     @include secondary-nav-item-level-0;
 
     &:hover {
-      background-color: var(--secondary-nav-hover-bg);
+      @include tokens.paint-surface(var(--secondary-nav-hover-bg));
+
       color: var(--secondary-nav-hover-color);
     }
 
@@ -487,6 +488,11 @@ $secondary-menu-sub-max-width: 19rem;
 
   &--level-1 {
     font: var(--font-style-nav-secondary-1);
+
+    // Nav links are body text, so they follow the Body numeral setting. Every
+    // include of this sits after a `font` shorthand, which resets numerals.
+    @include tokens.body-oldstyle-nums;
+
     color: var(--color-heading);
     margin-bottom: var(--size-spacing-3);
 
@@ -508,7 +514,7 @@ $secondary-menu-sub-max-width: 19rem;
         left: var(--size-spacing-5);
         right: var(--size-spacing-5);
         height: var(--border-thickness-1);
-        background-color: var(--color-gray-200);
+        @include tokens.paint-surface(var(--color-gray-200));
       }
 
       &:last-child > & {
@@ -528,6 +534,8 @@ $secondary-menu-sub-max-width: 19rem;
 
   &--level-2 {
     font: var(--font-style-nav-primary-2);
+    @include tokens.body-oldstyle-nums;
+
     color: var(--color-muted);
     padding: var(--size-spacing-2) var(--size-spacing-5) var(--size-spacing-2)
       calc(var(--size-spacing-2) + var(--size-spacing-1));
@@ -537,6 +545,8 @@ $secondary-menu-sub-max-width: 19rem;
   &--with-icon.secondary-nav__link--explore-bar {
     [data-menu-variation='mega'] & {
       font: var(--font-style-nav-primary-1);
+      @include tokens.body-oldstyle-nums;
+
       color: var(--color-heading);
       margin-bottom: var(--size-spacing-3);
       padding: var(--size-spacing-2) var(--size-spacing-5) var(--size-spacing-2)
@@ -564,7 +574,8 @@ $secondary-menu-sub-max-width: 19rem;
 
   // Level 0 active links should use hover custom properties for consistency
   &.secondary-nav__link--level-0:hover {
-    background-color: var(--secondary-nav-hover-bg);
+    @include tokens.paint-surface(var(--secondary-nav-hover-bg));
+
     color: var(--secondary-nav-hover-color);
   }
 }
@@ -585,7 +596,9 @@ $secondary-menu-sub-max-width: 19rem;
     width: 100%;
     height: 100%;
     opacity: var(--color-navigation-active-item-link-opacity);
-    background-color: var(--color-navigation-active-item-link-background);
+    @include tokens.paint-surface(
+      var(--color-navigation-active-item-link-background)
+    );
   }
 
   @media (max-width: tokens.$break-mobile-max) {
@@ -615,7 +628,8 @@ $secondary-menu-sub-max-width: 19rem;
     @include secondary-nav-item-level-0;
 
     &:hover {
-      background-color: var(--secondary-nav-hover-bg);
+      @include tokens.paint-surface(var(--secondary-nav-hover-bg));
+
       color: var(--secondary-nav-hover-color);
     }
   }

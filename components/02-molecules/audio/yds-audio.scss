@@ -9,7 +9,8 @@
 // sizes. Defining the appearance once keeps them identical.
 @mixin range-slider {
   appearance: none;
-  background: transparent;
+  @include tokens.paint-surface(transparent, background);
+
   cursor: pointer;
   height: var(--size-spacing-4);
 
@@ -22,7 +23,7 @@
     width: 100%;
     height: var(--border-thickness-4);
     cursor: pointer;
-    background: var(--color-text);
+    @include tokens.paint-surface(var(--color-text), background);
 
     @media (max-width: tokens.$break-mobile-max) {
       height: var(--border-thickness-6);
@@ -33,7 +34,7 @@
     width: 100%;
     height: var(--border-thickness-4);
     cursor: pointer;
-    background: var(--color-text);
+    @include tokens.paint-surface(var(--color-text), background);
 
     @media (max-width: tokens.$break-mobile-max) {
       height: var(--border-thickness-6);
@@ -50,7 +51,8 @@
     appearance: none;
     width: var(--size-spacing-4);
     height: var(--size-spacing-4);
-    background: var(--color-link-base);
+    @include tokens.paint-surface(var(--color-link-base), background);
+
     cursor: pointer;
     border: var(--border-thickness-2) solid var(--color-background);
     border-radius: 100%;
@@ -67,7 +69,8 @@
   &::-moz-range-thumb {
     width: var(--size-spacing-4);
     height: var(--size-spacing-4);
-    background: var(--color-link-base);
+    @include tokens.paint-surface(var(--color-link-base), background);
+
     cursor: pointer;
     border: var(--border-thickness-2) solid var(--color-background);
     border-radius: 100%;
@@ -98,7 +101,8 @@
   // keeps the player reading as a contained surface even when its background
   // matches the page background.
   color: var(--color-text);
-  background-color: var(--color-background);
+  @include tokens.paint-surface(var(--color-background));
+
   border: var(--border-thickness-1) solid var(--color-text);
   padding: var(--size-spacing-4) var(--size-spacing-5);
 

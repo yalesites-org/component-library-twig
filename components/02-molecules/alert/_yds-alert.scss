@@ -14,7 +14,8 @@ $alert-fade-speed: var(--animation-speed-slow);
 
   position: relative;
   z-index: 3;
-  background-color: var(--color-alert-background);
+  @include tokens.paint-surface(var(--color-alert-background));
+
   color: var(--color-alert-text);
   max-height: 25rem; // we need to set a max-height to animate the alert close state.
   opacity: 1;
@@ -25,7 +26,6 @@ $alert-fade-speed: var(--animation-speed-slow);
       --color-alert-background: var(--color-alert-#{$theme}-background-color);
       --color-alert-text: var(--color-alert-#{$theme}-text);
       --color-alert-border: var(--color-alert-#{$theme}-border-color);
-      --color-text-shadow: var(--color-alert-#{$theme}-background-color);
     }
   }
 

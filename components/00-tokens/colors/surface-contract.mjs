@@ -61,6 +61,7 @@ import {
   readAllScss,
   stripComments,
 } from './foreground-purity.mjs';
+import { expandPaintSurface } from './paint-surface.mjs';
 
 const require = createRequire(import.meta.url);
 
@@ -127,7 +128,7 @@ export { stripComments };
 export function readComponentScss() {
   return readAllScss()
     .filter(([path]) => !EXEMPT.some((exempt) => path.startsWith(exempt)))
-    .map(([path, source]) => [path, stripComments(source)]);
+    .map(([path, source]) => [path, expandPaintSurface(stripComments(source))]);
 }
 
 /** Values that set no colour, so declaring one is not painting a surface. */

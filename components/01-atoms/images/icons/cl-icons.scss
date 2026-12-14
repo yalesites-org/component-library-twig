@@ -1,3 +1,5 @@
+@use '../../../00-tokens/colors/surface-contract' as surface;
+
 .icons-demo {
   display: flex;
   flex-wrap: wrap;
@@ -12,7 +14,8 @@
   pre {
     margin: 0;
     padding: var(--size-spacing-3);
-    background-color: var(--color-text);
+    @include surface.paint-surface(var(--color-text));
+
     color: var(--color-background);
   }
 }

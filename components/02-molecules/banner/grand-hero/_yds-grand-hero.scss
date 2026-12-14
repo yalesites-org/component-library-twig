@@ -16,7 +16,7 @@ $break-grand-hero-banner: tokens.$break-m;
   width: 100%;
   max-width: tokens.$break-max-width;
   margin: 0 auto;
-  background-color: var(--color-grand-hero-background);
+  @include tokens.paint-surface(var(--color-grand-hero-background));
 
   &[data-grand-hero-width='full'] {
     width: 100vw;
@@ -248,7 +248,13 @@ $break-grand-hero-banner: tokens.$break-m;
 .grand-hero-banner__content {
   position: relative;
   padding: var(--size-spacing-6) var(--size-spacing-site-gutter);
-  background: transparent;
+  @include tokens.paint-surface(transparent, background);
+
+  // The colour behind the copy is painted by `::before` below, which a
+  // pseudo-element cannot hand down to the links, so name it here. It sits
+  // over the image at 85%, so this is the nearest solid colour.
+  @include tokens.link-halo(var(--color-grand-hero-background));
+
   color: var(--color-text);
 
   [data-grand-hero-overlay-variation='contained'] & {
@@ -296,7 +302,8 @@ $break-grand-hero-banner: tokens.$break-m;
     left: 0;
     height: 100%;
     width: 100%;
-    background-color: var(--color-grand-hero-background);
+    @include tokens.paint-surface(var(--color-grand-hero-background));
+
     opacity: 0.85;
   }
 }

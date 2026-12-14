@@ -4,9 +4,6 @@
 .text-field {
   @include tokens.spacing-page-inner;
 
-  // used by a element for animated hover underline
-  --color-text-shadow: var(--color-basic-white);
-
   &[data-component-alignment='left'] {
     .text {
       max-width: var(--size-component-layout-width-content);

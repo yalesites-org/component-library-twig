@@ -32,7 +32,7 @@ import { fileURLToPath } from 'node:url';
 
 import {
   contrastRatio,
-  parseHsl,
+  parseColor,
   AA_NORMAL_TEXT,
 } from '../../../00-tokens/colors/contrast-ratio.mjs';
 import {
@@ -147,7 +147,6 @@ test('the shared themed-section rule declares the derived colour set', () => {
   [
     ['--color-background', '--color-layout-theme'],
     ['--color-text', '--color-layout-content'],
-    ['--color-text-shadow', '--color-background'],
   ].forEach(([property, source]) => {
     assert.match(
       body,
@@ -266,8 +265,8 @@ test('inherited --color-text clears every section background at AA', () => {
     .map((bg) => ({
       bg,
       ratio: contrastRatio(
-        parseHsl(bg.backgroundValue),
-        parseHsl(bg.slots[bg.roles[role]]),
+        parseColor(bg.backgroundValue),
+        parseColor(bg.slots[bg.roles[role]]),
       ),
     }))
     .filter(({ ratio }) => ratio < AA_NORMAL_TEXT)

@@ -43,7 +43,7 @@
 
   [data-media-grid-variation='interactive'] & {
     position: relative;
-    background-color: var(--color-basic-black);
+    @include tokens.paint-surface(var(--color-basic-black));
 
     &:hover > * {
       cursor: pointer;
@@ -82,7 +82,8 @@ button.media-grid__image {
   position: absolute;
   right: var(--size-spacing-4);
   bottom: var(--size-spacing-4);
-  background: var(--color-basic-white);
+  @include tokens.paint-surface(var(--color-basic-white), background);
+
   width: clamp(1rem, 7.69%, 3rem);
   aspect-ratio: 1 / 1;
   border-radius: 100%;
@@ -97,6 +98,9 @@ button.media-grid__image {
   }
 
   svg {
+    // The badge is always white, so pin the icon dark. Inheriting the section
+    // text color made it white-on-white in dark section themes.
+    fill: var(--color-gray-800);
     height: var(--size-icon);
     aspect-ratio: 1 / 1;
 

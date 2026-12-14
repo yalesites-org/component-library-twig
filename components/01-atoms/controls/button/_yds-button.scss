@@ -4,7 +4,8 @@
 // elements that shouldn't look like a traditional "button".
 @mixin reset {
   border: 0;
-  background: transparent;
+  @include tokens.paint-surface(transparent, background);
+
   padding: 0;
   color: inherit;
 }

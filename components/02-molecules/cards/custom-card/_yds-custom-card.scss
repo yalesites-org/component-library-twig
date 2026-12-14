@@ -15,7 +15,6 @@ $global-card-themes: map.deep-get(tokens.$tokens, 'global-themes');
 
   --card-border: 1px solid
     var(--color-section-foreground, var(--color-gray-200));
-  --color-text-shadow: var(--color-basic-white);
   --color-card-bar-long: var(--color-blue-shale);
   --color-card-bar-short: var(--color-blue-horizon);
 
@@ -103,7 +102,7 @@ $global-card-themes: map.deep-get(tokens.$tokens, 'global-themes');
 .custom-card__image {
   grid-area: image;
 
-  [data-collection-featured='false'] & {
+  [data-card-size='small'] & {
     min-height: 0.25rem;
 
     @media (min-width: tokens.$break-m) {
@@ -112,20 +111,22 @@ $global-card-themes: map.deep-get(tokens.$tokens, 'global-themes');
     }
   }
 
-  // if the custom card is not part of a featured card collection
+  // if the custom card is in a small card collection
   // and it doesn't have images
   // show a top bar and animate it.
   // If a global theme is active, the --color-card-bar-long and --color-card-bar-short
   // will change from default colors to color slots.
-  [data-collection-featured='false'] [data-with-image='false'] & {
-    background-color: var(--color-card-bar-long);
+  [data-card-size='small'] [data-with-image='false'] & {
+    @include tokens.paint-surface(var(--color-card-bar-long));
+
     position: relative;
 
     &::before {
       @include tokens.animate(width);
 
       content: '';
-      background-color: var(--color-card-bar-short);
+      @include tokens.paint-surface(var(--color-card-bar-short));
+
       height: 100%;
       width: 25%;
       position: absolute;
@@ -136,7 +137,7 @@ $global-card-themes: map.deep-get(tokens.$tokens, 'global-themes');
 
   // change hover background gradient and animate it.
   .custom-card:hover & {
-    [data-collection-featured='false'] & {
+    [data-card-size='small'] & {
       &::before {
         width: 0%;
       }
@@ -145,7 +146,7 @@ $global-card-themes: map.deep-get(tokens.$tokens, 'global-themes');
 
   @media (min-width: tokens.$break-s) {
     [data-with-image='true'] & {
-      background: none;
+      @include tokens.paint-surface(none, background);
     }
   }
 }

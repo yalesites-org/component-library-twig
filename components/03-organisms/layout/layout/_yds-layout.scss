@@ -50,21 +50,12 @@ $break-layout-layout-max: $break-layout-layout - 0.05;
       // which left link icons rendering black on the dark section themes.
       // Unthemed sections and section theme six were unaffected -- neither is
       // in this loop.
-      background-color: var(--color-layout-theme);
-      color: var(--color-layout-content);
+      @include tokens.paint-surface(var(--color-layout-theme));
 
-      // override text-shadow color for links in component themes
-      .link,
-      .text-field a,
-      .wrapped-callout__content a,
-      .caption a,
-      [class*='__heading-link'] {
-        --color-text-shadow: var(--color-layout-theme);
-      }
+      color: var(--color-layout-content);
 
       // Link grid: match section copy (no default purple :visited from link mixin).
       .link-grid__link {
-        --color-text-shadow: var(--color-layout-theme);
         --color-link-visited-base: var(--color-layout-content);
 
         // Left as-is: this is a reference to a DIFFERENT property, not a self
@@ -197,7 +188,6 @@ $break-layout-layout-max: $break-layout-layout - 0.05;
   &[data-section-theme='six'] {
     --color-layout-theme: var(--color-slot-three);
     --color-layout-content: var(--color-slot-seven);
-    --color-text-shadow: var(--color-slot-three);
     --color-link-base: var(--color-slot-seven);
     --color-link-hover: var(--color-slot-seven);
     --color-link-visited-base: var(--color-slot-seven);
@@ -206,59 +196,17 @@ $break-layout-layout-max: $break-layout-layout - 0.05;
     --color-layout-border: var(--color-slot-seven);
     --color-link-grid-action: var(--color-slot-seven);
 
-    background-color: var(--color-layout-theme);
+    @include tokens.paint-surface(var(--color-layout-theme));
+
     color: var(--color-layout-content);
 
-    // The `@each` loop above emits these two link-scoped blocks for every
+    // The `@each` loop above emits this link-grid block for every
     // `component-themes` key, which includes six once the installed tokens
     // have it (YaleSites-Internal#1680). This copy is kept so an older tokens
-    // release still gets them -- and the root-level `--color-text-shadow`
-    // declared above is NOT enough on its own:
-    // `_yds-text-field.scss` declares `--color-text-shadow` white on
-    // `.text-field` itself, and that intermediate element's own declaration
-    // beats the value inherited from this section, so `.text-field a` and
-    // heading links rendered the light descender halo on the slot-three
-    // background. Scoping to the link element wins because the declaration
-    // then lands on the element that reads it (component-library-twig#707).
-    .link,
-    .text-field a,
-    .caption a,
-    [class*='__heading-link'] {
-      --color-text-shadow: var(--color-layout-theme);
-    }
-
-    // Same reasoning for link-grid's own link, which the `@each` loop also
-    // covers.
+    // release still gets it.
     .link-grid__link {
-      --color-text-shadow: var(--color-layout-theme);
       --color-link-visited-base: var(--color-layout-content);
       --color-link-visited-hover: var(--color-link-hover);
-    }
-  }
-
-  // An UNTHEMED section paints no background at all, so a block inside it sits
-  // on the page surface -- and link grid paints no background of its own
-  // either, so its links' descender halo has to match that page surface.
-  // -
-  // It did not. A link grid carries its own colour dial, and the generic
-  // `[data-component-theme]` rule in
-  // `00-tokens/colors/_color-component-themes.scss` declares
-  // `--color-text-shadow: var(--color-background)` on any element holding that
-  // attribute -- so a dialled `.link-grid` handed its links a halo in the
-  // DIAL's background colour, a colour the grid never paints. On an unthemed
-  // section that drew a dark halo around every link on the white page.
-  // -
-  // Themes one-five get this re-point from the `@each` loop above and theme
-  // six from both the loop and its hand-written copy; `default` is not a
-  // `component-themes` key, so it needs its own. `--color-basic-white` is the
-  // page surface as the rest of the library states it
-  // (`02-molecules/text/_yds-text-field.scss` declares exactly this for the
-  // same halo, on the same grounds), so no new value is introduced. Scoped to the link element because a declaration on the
-  // element beats one inherited from an ancestor, which is what the dial's is
-  // (component-library-twig#707, extended by #714).
-  &[data-section-theme='default'] {
-    .link-grid__link {
-      --color-text-shadow: var(--color-basic-white);
     }
   }
 
@@ -314,8 +262,8 @@ $break-layout-layout-max: $break-layout-layout - 0.05;
   //    the section's own foreground. One declaration replaces a per-component
   //    override per section theme.
   // -
-  // 3. The derived colour set -- `--color-background`, `--color-text` and
-  //    `--color-text-shadow` -- which the section now has to supply itself
+  // 3. The derived colour set -- `--color-background` and `--color-text` --
+  //    which the section now has to supply itself
   //    (YaleSites-Internal#1630). `--color-heading` is the one member of the
   //    group it does not; see the note in the rule body for why.
   // -
@@ -388,11 +336,6 @@ $break-layout-layout-max: $break-layout-layout - 0.05;
     // that theme's `--color-layout-content`. Repeating it here would be a
     // redundant declaration that also outranks them, hiding any future
     // divergence rather than surfacing it.
-    // -
-    // Mirrors the block dial's own `--color-text-shadow: var(--color-background)`
-    // -- referencing the property rather than the raw slot, so a component that
-    // remaps `--color-background` for its own panel gets a matching halo.
-    --color-text-shadow: var(--color-background);
 
     // 4. Link HOVER. A themed section already declares its own
     //    `--color-link-hover` at the section root (`slot-eight` on the dark
@@ -511,6 +454,92 @@ $break-layout-layout-max: $break-layout-layout - 0.05;
     gap: var(--spacing-page-inner);
   }
 
+  // A 70/30 spaces its columns with the narrow column's own margin and
+  // padding (below), carried over from the pre-migration yds-two-column
+  // organism. A row gap on top of that took another 32px out of the narrow
+  // column and left it 288px wide instead of 320px at 1440px and wider
+  // (YaleSites-Internal#2100).
+  // A 30/70 is the same row flipped and spaces its columns the same way
+  // (margin and padding on the narrow column), so it drops the gap too.
+  // Otherwise its narrow column is 32px narrower than a 70/30 sidebar.
+  [data-component-layout='seventy-thirty'] > &,
+  [data-component-layout='thirty-seventy'] > & {
+    @media (min-width: $break-layout-layout) {
+      gap: 0;
+    }
+  }
+
+  // An uncolored 70/30 has no inner padding, as on the pre-migration
+  // yds-two-column, which had neither padding nor a section margin. The
+  // padding stacked on the page title's own spacing and put the first block
+  // 96px under the title instead of 64px (YaleSites-Internal#2100). The old
+  // organism's top margin stays (40px below 992px, 64px from 992px up), so the
+  // first block sits 64px under the title on desktop (the margins
+  // collapse), a profile header keeps its 128px gap to Contact Info, and two uncolored sections in a row do not touch. A themed
+  // one keeps the padding to hold its color band.
+  [data-section-theme='default'][data-component-layout='seventy-thirty'] > & {
+    padding-block: 0;
+
+    // 40px below 992px and 64px from 992px up, as the old yds-two-column did
+    // through this token.
+    margin-block-start: var(--spacing-page-section);
+  }
+
+  // Section Padding still applies to an uncolored 70/30: the zeroed padding
+  // and the top margin above must not swallow the editor's choice.
+  [data-section-theme='default'][data-component-layout='seventy-thirty'][data-component-padding='no-top']
+    > &,
+  [data-section-theme='default'][data-component-layout='seventy-thirty'][data-component-padding='no-padding']
+    > & {
+    margin-block-start: 0;
+  }
+
+  // The first uncolored 70/30 directly under the page title area has no top
+  // gap, so the page starts at the same height as live, where the old
+  // yds-two-column had none there. Stacked 70/30 sections keep their 64px
+  // Only under an uncolored page meta: under a colored title area the 70/30
+  // keeps its 64px so it does not sit flush against the color band
+  // (YaleSites-Internal#2192).
+  .page-meta:not([data-section-theme]:not([data-section-theme='default']))
+    + [data-section-theme='default'][data-component-layout='seventy-thirty']
+    > & {
+    margin-block-start: 0;
+  }
+
+  // With the columns side by side, a 30/70 keeps its own 64px bottom padding,
+  // so an uncolored 70/30 right after it must not add its 64px top margin on
+  // top (128px). One 64px gap is kept, as between two stacked 70/30 sections.
+  // A 30/70 with no bottom padding leaves the margin alone. Only an uncolored
+  // 30/70 qualifies: a themed one paints its background on the section root,
+  // so its padding sits inside the color band and the next section would touch
+  // the band edge (YaleSites-Internal#2192).
+  [data-section-theme='default'][data-component-layout='thirty-seventy']:not(
+      [data-component-padding='no-bottom'],
+      [data-component-padding='no-padding']
+    )
+    + [data-section-theme='default'][data-component-layout='seventy-thirty']
+    > & {
+    @media (min-width: $break-layout-layout) {
+      margin-block-start: 0;
+    }
+  }
+
+  // Stacked, the 70/30 keeps its own top margin (40px below 992px, 64px from
+  // 992px up), the same gap as between two stacked 70/30 sections, so the
+  // 30/70 above it drops its 64px bottom padding instead of adding it on top
+  // (82px at 1000px and 81px at 375px otherwise).
+  [data-section-theme='default'][data-component-layout='thirty-seventy']:not(
+      [data-component-padding='no-bottom'],
+      [data-component-padding='no-padding']
+    ):has(
+      + [data-section-theme='default'][data-component-layout='seventy-thirty']
+    )
+    > & {
+    @media (max-width: $break-layout-layout-max) {
+      padding-block-end: 0;
+    }
+  }
+
   // Flex sets `min-width` of children to `auto` by default... but this breaks
   // some of our base layout styles (causes horizontal scrolling), so we need to
   // reset it to `0`.
@@ -556,7 +585,10 @@ $break-layout-layout-max: $break-layout-layout - 0.05;
   // itself, which is unchanged and still fails 3:1 on Whitney section themes
   // three and four in the abstract -- they track the shared brand-accent
   // token, not this one consumer.
-  background-color: var(--color-section-foreground, var(--color-layout-border));
+  @include tokens.paint-surface(
+    var(--color-section-foreground, var(--color-layout-border))
+  );
+
   width: var(--border-thickness-2);
 
   // No `opacity` here. It was added in component-library-twig commit
@@ -748,9 +780,13 @@ $break-layout-layout-max: $break-layout-layout - 0.05;
   }
 }
 
-// Update font-size for headings based on layout
+// Update font-size for headings based on layout. A 70/30 is left out on
+// purpose: on the pre-migration yds-two-column its headings were never
+// stepped down, and doing it now made block titles (Video, for one) jump from
+// 19.5px sans to 39.3px serif on every existing 70/30 section
+// (YaleSites-Internal#2100). Heading levels in the markup are unchanged, so
+// the reading order for screen readers is too.
 h2 {
-  [data-component-layout='seventy-thirty'] &,
   [data-component-layout='thirty-seventy'] &,
   [data-component-layout='thirty-thirty-thirty'] & {
     @include tokens.heading(h3);
@@ -758,7 +794,6 @@ h2 {
 }
 
 h3 {
-  [data-component-layout='seventy-thirty'] &,
   [data-component-layout='thirty-seventy'] &,
   [data-component-layout='thirty-thirty-thirty'] & {
     @include tokens.heading(h4);
@@ -766,7 +801,6 @@ h3 {
 }
 
 h4 {
-  [data-component-layout='seventy-thirty'] &,
   [data-component-layout='thirty-seventy'] &,
   [data-component-layout='thirty-thirty-thirty'] & {
     @include tokens.heading(h5);

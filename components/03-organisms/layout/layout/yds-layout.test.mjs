@@ -6,14 +6,12 @@
  * says what we think it says" invariants, and every one of them has already
  * been broken once by a change that looked local.
  *
- *  1. The link-scoped `--color-text-shadow` block. Themes one-five receive it
+ *  1. A themed section paints through `paint-surface`, which sets the link
+ *     halo with the paint (YaleSites-Internal#2460). Themes one-five get it
  *     from the `@each $theme` loop because they are keys in the
  *     `component-themes` token map. Theme six became a key in
  *     YaleSites-Internal#1680, but its block stays hand-written so it holds
- *     against an older tokens release -- and a root-only declaration does NOT
- *     beat the link atom's own value for `.text-field a` and heading links.
- *     `default` is not a key, and a block's own colour dial leaks a halo in
- *     a colour nothing paints when the section re-point is missing.
+ *     against an older tokens release.
  *  2. One signature for every layout. `yds-layout.twig` is the single place
  *     that emits `class="yds-layout layout"` plus the `data-component-*`
  *     attributes, so a new section type is a new `component__layout` value and
@@ -29,23 +27,13 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 
+import { expandPaintSurface } from '../../../00-tokens/colors/paint-surface.mjs';
+
 const LAYOUT_SCSS = new URL('./_yds-layout.scss', import.meta.url);
 const LAYOUT_TWIG = new URL('./yds-layout.twig', import.meta.url);
 
 const scss = () => readFileSync(LAYOUT_SCSS, 'utf8');
 const twig = () => readFileSync(LAYOUT_TWIG, 'utf8');
-
-/**
- * The four selectors themes one-five scope `--color-text-shadow` to. Hard-coded
- * rather than derived, so that dropping one from the SCSS is a test failure
- * instead of a silently smaller expectation.
- */
-const LINK_SELECTORS = [
-  '.link',
-  '.text-field a',
-  '.caption a',
-  "[class*='__heading-link']",
-];
 
 /**
  * Body of the `&[data-section-theme='<theme>'] { … }` block.
@@ -71,50 +59,37 @@ function eachThemeLoop() {
 }
 
 /**
- * Does this rule body scope `--color-text-shadow` to the link selectors,
- * rather than only declaring it at the section root?
- *
- * The @each loop also lists `.wrapped-callout__content a` (YaleSites-Internal#1403);
- * section theme six does not, so it is optional here.
+ * Does this rule body paint the section colour through `paint-surface`, and
+ * leave the halo to it rather than setting `--color-text-shadow` by hand?
  */
-function hasLinkScopedTextShadow(body) {
-  const linkRule = body.match(
-    /\.link,\s*\.text-field a,\s*(?:\.wrapped-callout__content a,\s*)?\.caption a,\s*\[class\*='__heading-link'\]\s*\{([\s\S]*?)\}/,
+function paintsThroughSurface(body) {
+  return (
+    /@include tokens\.paint-surface\(var\(--color-layout-theme\)\)/.test(
+      body,
+    ) && !/--color-text-shadow\s*:/.test(body)
   );
-  return Boolean(linkRule) && /--color-text-shadow:\s*var\(/.test(linkRule[1]);
 }
 
-test('themes one-five get their link-scoped text-shadow from the @each loop', () => {
+test('themes one-five paint through paint-surface in the @each loop', () => {
   const loop = eachThemeLoop();
 
   assert.ok(loop, 'the @each $layout-component-themes loop is gone');
-  [...LINK_SELECTORS, '.wrapped-callout__content a'].forEach((selector) => {
-    assert.ok(
-      loop.includes(selector),
-      `the @each loop no longer scopes to ${selector}`,
-    );
-  });
   assert.ok(
-    hasLinkScopedTextShadow(loop),
-    'the @each loop must scope --color-text-shadow to the link selectors',
+    paintsThroughSurface(loop),
+    'the @each loop must paint the section with paint-surface, which sets ' +
+      'the link halo with it, and set no --color-text-shadow of its own',
   );
 });
 
-test('section theme six scopes --color-text-shadow to links, not just the root', () => {
-  // The @each loop emits a link block for six only when the installed tokens
-  // include the key (YaleSites-Internal#1680), so the hand-written copy is
-  // what guarantees it. Declaring --color-text-shadow only
-  // on the section root loses to the link atom's own value for `.text-field a`
-  // and heading links, which renders the light descender halo on the
-  // slot-three background. Reported on component-library-twig#707.
+test('section theme six paints through paint-surface too', () => {
+  // The @each loop covers six only when the installed tokens include the key
+  // (YaleSites-Internal#1680), so the hand-written copy is what guarantees it.
   const body = themeBlock('six');
 
   assert.ok(body, "the &[data-section-theme='six'] block is gone");
   assert.ok(
-    hasLinkScopedTextShadow(body),
-    'section theme six needs the same link-scoped --color-text-shadow block ' +
-      'that the @each loop gives themes one-five -- a root-only declaration ' +
-      'does not beat the link atom for .text-field a and heading links',
+    paintsThroughSurface(body),
+    'section theme six must paint with paint-surface, like themes one-five',
   );
 });
 
@@ -134,48 +109,6 @@ test('the Wrapped Callout body link gets the section hover colour', () => {
   assert.ok(
     hoverRule[1].includes('.wrapped-callout__content a'),
     'the colored-section hover list no longer covers .wrapped-callout__content a',
-  );
-});
-
-test("an unthemed section re-points the link grid's descender halo", () => {
-  // A section left on "Default - No Color" paints no background at all, so a
-  // block inside it sits on the page surface. Link grid paints no background
-  // of its own either -- but its own colour DIAL does declare
-  // `--color-text-shadow: var(--color-background)` on `.link-grid`, from the
-  // generic `[data-component-theme]` rule in
-  // `00-tokens/colors/_color-component-themes.scss`. That is a dial background
-  // the grid never paints, so a dialled link grid on an unthemed section drew
-  // its descender halo in the dial's colour on the white page.
-  // -
-  // Themed sections one-five get the re-point from the `@each` loop and theme
-  // six from its hand-written copy, both asserted above. `default` is absent
-  // from the `component-themes` token map for the same reason theme six is, so
-  // it needs its own copy too. Reported on component-library-twig#714.
-  const body = themeBlock('default');
-
-  assert.ok(body, "the &[data-section-theme='default'] block is gone");
-
-  const linkGrid = body.match(/\.link-grid__link \{([\s\S]*?)\}/);
-
-  assert.ok(
-    linkGrid,
-    'an unthemed section needs a .link-grid__link block, the same way the ' +
-      '@each loop and theme six have one',
-  );
-  assert.match(
-    linkGrid[1],
-    /--color-text-shadow:\s*var\(/,
-    "the unthemed section must re-point the link grid link's halo",
-  );
-  // The meaning, not a literal colour: the halo must stop following
-  // `--color-background`, which on a dialled grid IS the dial colour the grid
-  // never paints. Asserting the property it must NOT read survives a later
-  // change of which page-surface token the library uses.
-  assert.doesNotMatch(
-    linkGrid[1],
-    /--color-text-shadow:\s*var\(\s*--color-background/,
-    'the halo must not follow --color-background: on a dialled link grid that ' +
-      'is the dial colour, which the grid never paints',
   );
 });
 
@@ -567,9 +500,11 @@ test('a themed section contains its children margins', () => {
 test('a themed Page Meta without breadcrumbs paints its top spacing', () => {
   // flow-root stops the top margin collapsing with the first child's, so the
   // margin must become padding inside the band (YaleSites-Internal#1837).
-  const source = readFileSync(
-    new URL('../../../04-page-layouts/page-layouts.scss', import.meta.url),
-    'utf8',
+  const source = expandPaintSurface(
+    readFileSync(
+      new URL('../../../04-page-layouts/page-layouts.scss', import.meta.url),
+      'utf8',
+    ),
   ).replace(/\/\/.*$/gm, '');
   const block = source.match(
     /\.page-meta:not\(:has\(\.breadcrumbs__wrapper\)\)\[data-section-theme\]:not\(\s*\[data-section-theme='default'\]\s*\) \{([\s\S]*?)\n\}/,
@@ -586,9 +521,11 @@ test('a themed Page Meta moves its last margin onto the band', () => {
   // the breadcrumbs), so the next section's first top margin stops collapsing
   // into it and content below drops 17-20px (YaleSites-Internal#1837). The
   // margin must sit on the band, painted by a shadow of the same size.
-  const source = readFileSync(
-    new URL('../../../04-page-layouts/page-layouts.scss', import.meta.url),
-    'utf8',
+  const source = expandPaintSurface(
+    readFileSync(
+      new URL('../../../04-page-layouts/page-layouts.scss', import.meta.url),
+      'utf8',
+    ),
   ).replace(/\/\/.*$/gm, '');
   const block = source.match(
     /\.page-meta\[data-section-theme\]:not\(\[data-section-theme='default'\]\):has\(\s*\.page-title:not\(\.visually-hidden\),\s*\.breadcrumbs__wrapper\s*\) \{([\s\S]*?)\n\}/,
@@ -636,5 +573,94 @@ test('a themed Page Meta moves its last margin onto the band', () => {
   assert.match(
     block[1],
     /\+ :is\(:not\(\[data-section-theme\]\), \[data-section-theme='default'\]\) \{\s*background-color: var\(--color-background\);/,
+  );
+});
+
+// YaleSites-Internal#2100: a 70/30 must look like the pre-migration
+// yds-two-column on pages that already exist.
+test('a region marked empty is not drawn', () => {
+  const src = twig();
+  // `|default(true)` returns true for an explicit false, so it must not be used.
+  assert.doesNotMatch(src, /layout__has_(primary|secondary)\|default/);
+  assert.match(
+    src,
+    /\{% if layout__has_primary \?\? true %\}\s*<div \{\{ bem\('primary'/,
+  );
+  assert.match(
+    src,
+    /\{% if layout__has_secondary \?\? true %\}\s*<div \{\{ bem\('secondary'/,
+  );
+});
+
+test('a 70/30 and a 30/70 row have no gap on top of the narrow column margin', () => {
+  assert.match(
+    scss(),
+    /\[data-component-layout='seventy-thirty'\] > &,\s*\[data-component-layout='thirty-seventy'\] > & \{\s*@media \(min-width: \$break-layout-layout\) \{\s*gap: 0;/,
+  );
+});
+
+test('No top and No padding drop the top margin of an uncolored 70/30', () => {
+  const src = scss();
+  assert.match(
+    src,
+    /\[data-component-layout='seventy-thirty'\]\[data-component-padding='no-top'\]\s*> &,\s*\[data-section-theme='default'\]\[data-component-layout='seventy-thirty'\]\[data-component-padding='no-padding'\]\s*> & \{\s*margin-block-start: 0;/,
+  );
+});
+
+test('a 70/30 does not step its headings down', () => {
+  const src = scss();
+  ['h2', 'h3', 'h4'].forEach((tag) => {
+    const block = src.match(new RegExp(`\\n${tag} \\{([^}]*)\\}`));
+    assert.ok(block, `${tag} heading block exists`);
+    assert.doesNotMatch(block[1], /seventy-thirty/);
+    assert.match(block[1], /thirty-seventy/);
+  });
+});
+
+test('an uncolored 70/30 has no inner padding, as before the migration', () => {
+  assert.match(
+    scss(),
+    /\[data-section-theme='default'\]\[data-component-layout='seventy-thirty'\] > & \{\s*padding-block: 0;/,
+  );
+});
+
+test('an uncolored 70/30 top margin switches at 992px through the page-section token', () => {
+  const block = scss().match(
+    /\[data-section-theme='default'\]\[data-component-layout='seventy-thirty'\] > & \{([\s\S]*?)\n {2}\}/,
+  );
+  assert.ok(block, 'uncolored 70/30 rule not found');
+  assert.match(block[1], /margin-block-start: var\(--spacing-page-section\);/);
+  assert.doesNotMatch(block[1], /break-m/);
+});
+
+test('the first uncolored 70/30 right after an uncolored page meta has no top margin', () => {
+  assert.match(
+    scss(),
+    /\.page-meta:not\(\[data-section-theme\]:not\(\[data-section-theme='default'\]\)\)\s*\+ \[data-section-theme='default'\]\[data-component-layout='seventy-thirty'\]\s*> & \{\s*margin-block-start: 0;/,
+  );
+});
+
+test('an uncolored 70/30 right after a padded 30/70 adds no top margin', () => {
+  assert.match(
+    scss(),
+    /\[data-section-theme='default'\]\[data-component-layout='thirty-seventy'\]:not\(\s*\[data-component-padding='no-bottom'\],\s*\[data-component-padding='no-padding'\]\s*\)\s*\+ \[data-section-theme='default'\]\[data-component-layout='seventy-thirty'\]\s*> & \{\s*@media \(min-width: \$break-layout-layout\) \{\s*margin-block-start: 0;/,
+  );
+});
+
+test('a padded 30/70 before an uncolored 70/30 drops its bottom padding when stacked', () => {
+  assert.match(
+    scss(),
+    /\[data-component-layout='thirty-seventy'\]:not\(\s*\[data-component-padding='no-bottom'\],\s*\[data-component-padding='no-padding'\]\s*\):has\(\s*\+ \[data-section-theme='default'\]\[data-component-layout='seventy-thirty'\]\s*\)\s*> & \{\s*@media \(max-width: \$break-layout-layout-max\) \{\s*padding-block-end: 0;/,
+  );
+});
+
+test('the page title bottom margin is dropped above a first uncolored 70/30', () => {
+  const css = readFileSync(
+    new URL('../../../04-page-layouts/page-layouts.scss', import.meta.url),
+    'utf8',
+  );
+  assert.match(
+    css,
+    /\.page-meta:not\(\[data-section-theme\]:not\(\[data-section-theme='default'\]\)\):has\(\s*\+ \[data-section-theme='default'\]\[data-component-layout='seventy-thirty'\]\s*\)\s*\.page-title \{\s*margin-bottom: 0;/,
   );
 });

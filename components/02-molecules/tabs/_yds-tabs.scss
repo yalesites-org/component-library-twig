@@ -137,6 +137,13 @@ $component-tab-themes: map.deep-get(tokens.$tokens, 'component-themes');
     // `--color-action: var(--color-tabs-action)` on `.tabs` itself, which would
     // beat the section-level value inherited from `.yds-layout`.
     --color-action: var(--color-section-accent);
+
+    // The tab dial's gray-700 heading is 3.61:1 on the light slot-three panel
+    // of Section Six (YaleSites-Internal#2115) and 1.2:1 to 1.9:1 on the dark
+    // Section One, Three and Four surfaces (#2120). The panel paints nothing of
+    // its own, so follow the section foreground, which is approved for that
+    // surface. An unthemed page keeps the dial's gray-700.
+    --color-heading: var(--color-section-foreground);
   }
 }
 
@@ -168,7 +175,8 @@ $component-tab-themes: map.deep-get(tokens.$tokens, 'component-themes');
   justify-content: center;
   width: calc(var(--size-tabs-control) - var(--size-thickness-2));
   height: calc(var(--size-tabs-control) - var(--size-thickness-2));
-  background-color: var(--color-background);
+  @include tokens.paint-surface(var(--color-background));
+
   opacity: 0;
   border: var(--size-thickness-1) solid var(--color-border);
   color: inherit;
@@ -255,7 +263,8 @@ $component-tab-themes: map.deep-get(tokens.$tokens, 'component-themes');
   padding: var(--size-spacing-3) var(--size-spacing-7) var(--size-spacing-5);
   color: inherit;
   border-top: var(--size-thickness-6) solid transparent;
-  background-color: var(--color-background);
+  @include tokens.paint-surface(var(--color-background));
+
   height: 100%;
 
   &:hover {
@@ -272,7 +281,7 @@ $component-tab-themes: map.deep-get(tokens.$tokens, 'component-themes');
   // takes the section foreground instead (YaleSites-Internal#1641).
   &[aria-selected='true'] {
     border-color: var(--color-section-foreground, var(--color-action));
-    background-color: var(--color-selected);
+    @include tokens.paint-surface(var(--color-selected));
 
     &::before {
       content: '';
