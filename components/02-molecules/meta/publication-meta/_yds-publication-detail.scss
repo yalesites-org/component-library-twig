@@ -215,7 +215,7 @@
    * Mirrors `.event-meta__event-types__type`, which paints the same fixed
    * chip background; the two files are deliberately kept in step. */
   &__taxonomy-list__item {
-    background-color: var(--color-gray-100);
+    @include tokens.paint-surface(var(--color-gray-100));
 
     // This chip paints its own surface, so it must pair its own foreground
     // rather than let one inherit (YaleSites-Internal#1662). Not every item is

@@ -7,14 +7,16 @@
   left: 0;
   right: 0;
   bottom: 0;
-  background: rgb(0 0 0 / 25%);
+  @include tokens.paint-surface(rgb(0 0 0 / 25%), background);
+
   display: flex;
   justify-content: center;
   align-items: center;
 }
 
 .modal__container {
-  background-color: var(--color-basic-white);
+  @include tokens.paint-surface(var(--color-basic-white));
+
   box-shadow: var(--drop-shadow-level-1);
   padding: var(--size-spacing-7);
   width: 100%;

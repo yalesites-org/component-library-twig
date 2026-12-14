@@ -70,7 +70,8 @@ $break-video-banner-max: $break-video-banner - 0.05;
   bottom: var(--size-spacing-4);
   right: var(--size-spacing-4);
   border: 0;
-  background: transparent;
+  @include tokens.paint-surface(transparent, background);
+
   padding: var(--size-spacing-3);
   color: inherit;
   z-index: 1;
@@ -118,7 +119,8 @@ $break-video-banner-max: $break-video-banner - 0.05;
     left: 0;
     height: 100%;
     width: 100%;
-    background-color: var(--color-video-background);
+    @include tokens.paint-surface(var(--color-video-background));
+
     opacity: 0.85;
     z-index: -1;
   }

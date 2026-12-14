@@ -11,8 +11,11 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
+import { expandPaintSurface } from '../../../00-tokens/colors/paint-surface.mjs';
+
 const componentDir = path.dirname(fileURLToPath(import.meta.url));
-const read = (file) => fs.readFileSync(path.join(componentDir, file), 'utf8');
+const read = (file) =>
+  expandPaintSurface(fs.readFileSync(path.join(componentDir, file), 'utf8'));
 
 test('the panel footer holds a real Done button', () => {
   const source = read('yds-select.js');

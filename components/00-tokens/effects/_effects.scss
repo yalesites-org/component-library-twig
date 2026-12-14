@@ -1,4 +1,5 @@
 @use '@yalesites-org/tokens/build/scss/tokens';
+@use '../colors/surface-contract' as surface;
 
 @mixin animate(
   $property: all,
@@ -109,7 +110,7 @@
     &:hover {
       transform: translateY($amount);
       color: var(--color-cta-text);
-      background-color: var(--color-cta-bg);
+      @include surface.paint-surface(var(--color-cta-bg));
     }
   }
 }

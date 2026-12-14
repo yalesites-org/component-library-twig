@@ -50,7 +50,11 @@ $divider-positions: left, center;
   // `--color-section-*` trio and not `--color-divider`), so a `.divider`
   // nested inside one of those blocks would otherwise read the OUTER
   // section's colour instead of the block's own.
-  background: var(--color-section-foreground, var(--color-divider));
+  @include tokens.paint-surface(
+    var(--color-section-foreground, var(--color-divider)),
+    background
+  );
+
   width: var(--width-divider);
   height: var(--thickness-divider);
 

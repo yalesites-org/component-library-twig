@@ -1,3 +1,5 @@
+@use '../00-tokens/colors/surface-contract' as surface;
+
 /**
  * Storybook-Specific Styles
  *
@@ -128,7 +130,8 @@
  */
 .sb-section__subheading {
   color: #222;
-  background: #f5f5f5;
+  @include surface.paint-surface(#f5f5f5, background);
+
   padding: 0.5rem 1rem;
   margin: 1rem 0 0.5rem;
   font-size: 1rem;

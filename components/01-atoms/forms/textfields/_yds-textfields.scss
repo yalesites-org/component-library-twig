@@ -86,7 +86,7 @@ $form-item-icon-size: 1.7rem;
   max-width: 100%;
 
   &:not([type='submit']) {
-    background-color: var(--color-basic-white);
+    @include tokens.paint-surface(var(--color-basic-white));
   }
 
   .form--inline & {

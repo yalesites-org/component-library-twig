@@ -43,7 +43,7 @@
 
   [data-media-grid-variation='interactive'] & {
     position: relative;
-    background-color: var(--color-basic-black);
+    @include tokens.paint-surface(var(--color-basic-black));
 
     &:hover > * {
       cursor: pointer;
@@ -82,7 +82,8 @@ button.media-grid__image {
   position: absolute;
   right: var(--size-spacing-4);
   bottom: var(--size-spacing-4);
-  background: var(--color-basic-white);
+  @include tokens.paint-surface(var(--color-basic-white), background);
+
   width: clamp(1rem, 7.69%, 3rem);
   aspect-ratio: 1 / 1;
   border-radius: 100%;

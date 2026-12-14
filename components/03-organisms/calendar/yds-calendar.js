@@ -375,9 +375,12 @@ Drupal.behaviors.eventsCalendar = {
           });
         }
 
-        // Execute AJAX request.
+        // Execute AJAX request. The path sits under a reserved prefix so a
+        // page alias cannot shadow it. The wrapper gives core's insert
+        // command a target even if a response arrives with no selector.
         Drupal.ajax({
-          url: '/events-calendar',
+          url: '/ys-views-basic/ajax/events-calendar',
+          wrapper: wrapper.id,
           submit: submitData,
           progress: { type: 'fullscreen' },
         }).execute();

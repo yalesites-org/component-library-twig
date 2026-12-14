@@ -17,7 +17,8 @@
   height: var(--day-number-size);
   padding: 0 var(--size-spacing-2);
   color: var(--day-number-color);
-  background-color: var(--day-number-fill);
+  @include tokens.paint-surface(var(--day-number-fill));
+
   box-shadow: inset 0 0 0 var(--size-thickness-2) var(--day-number-ring);
   font-size: var(--font-size-16);
   font-weight: var(--day-number-weight);

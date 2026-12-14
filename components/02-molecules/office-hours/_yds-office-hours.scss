@@ -226,7 +226,7 @@ $office-hours-component-themes: map.deep-get(
     0px,
     (100% - var(--size-component-layout-width-site)) / 2
   );
-  background-color: var(--office-hours-bg);
+  @include tokens.paint-surface(var(--office-hours-bg));
 
   @media (max-width: tokens.$break-mobile-max) {
     padding: var(--size-spacing-6);
@@ -268,7 +268,8 @@ $office-hours-component-themes: map.deep-get(
   gap: var(--size-spacing-3);
   padding: 0.375rem var(--size-spacing-4);
   border-radius: 4px;
-  background-color: var(--office-hours-fg);
+  @include tokens.paint-surface(var(--office-hours-fg));
+
   color: var(--office-hours-bg);
   font: var(--font-weights-mallory-medium) 0.9375rem/1.4
     var(--font-families-mallory-compact);
@@ -322,7 +323,8 @@ $office-hours-component-themes: map.deep-get(
   .office-hours__head tr,
   .office-hours__row {
     border: 0;
-    background: transparent;
+    @include tokens.paint-surface(transparent, background);
+
     color: inherit;
   }
 
@@ -332,7 +334,8 @@ $office-hours-component-themes: map.deep-get(
     min-width: 0;
     padding: var(--size-spacing-3) var(--size-spacing-5);
     border: 0;
-    background: transparent;
+    @include tokens.paint-surface(transparent, background);
+
     color: inherit;
     text-align: left;
     vertical-align: top;
@@ -368,7 +371,7 @@ $office-hours-component-themes: map.deep-get(
   }
 
   .office-hours__row--today > * {
-    background-color: var(--office-hours-today);
+    @include tokens.paint-surface(var(--office-hours-today));
   }
 }
 
@@ -397,7 +400,8 @@ $office-hours-component-themes: map.deep-get(
   margin-right: 0.375rem;
   padding: 0 0.375rem;
   border-radius: 4px;
-  background-color: var(--office-hours-fg);
+  @include tokens.paint-surface(var(--office-hours-fg));
+
   color: var(--office-hours-bg);
   font: var(--font-weights-mallory-medium) 0.75rem/1.6
     var(--font-families-mallory-compact);
@@ -431,7 +435,7 @@ $office-hours-component-themes: map.deep-get(
     .office-hours__day,
     .office-hours__hours {
       border: 0;
-      background: transparent;
+      @include tokens.paint-surface(transparent, background);
     }
 
     .office-hours__day {
@@ -446,7 +450,7 @@ $office-hours-component-themes: map.deep-get(
 
     .office-hours__row--today {
       border-left-color: var(--office-hours-fg);
-      background-color: var(--office-hours-today);
+      @include tokens.paint-surface(var(--office-hours-today));
     }
   }
 }
