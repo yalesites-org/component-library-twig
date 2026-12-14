@@ -1,3 +1,5 @@
+@use '../../../00-tokens/colors/surface-contract' as surface;
+
 // Code highlighting color variables
 
 :root {
@@ -34,7 +36,8 @@ p {
     */
 
     &.hljs {
-      background: var(--color-hljs-background);
+      @include surface.paint-surface(var(--color-hljs-background), background);
+
       color: var(--color-hljs-text);
       overflow-x: auto;
     }

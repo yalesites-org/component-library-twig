@@ -42,14 +42,13 @@ $facts-and-figures-group-component-themes: map.deep-get(
         var(--color-facts-and-figures-content)
       );
 
-      background-color: var(--color-facts-and-figures-theme);
+      @include tokens.paint-surface(var(--color-facts-and-figures-theme));
+
       color: var(--color-facts-and-figures-content);
 
       .link,
       a,
       facts-and-figures__group_content {
-        --color-text-shadow: var(--color-facts-and-figures-theme);
-
         // Inherited copy colour on hover, declared rather than simulated by a
         // var() cycle (YaleSites-Internal#1629).
         --color-link-hover: currentcolor;
@@ -156,7 +155,8 @@ $facts-and-figures-group-component-themes: map.deep-get(
       var(--color-facts-and-figures-content)
     );
 
-    background-color: var(--color-facts-and-figures-theme);
+    @include tokens.paint-surface(var(--color-facts-and-figures-theme));
+
     color: var(--color-facts-and-figures-content);
   }
 }
@@ -236,7 +236,8 @@ $facts-and-figures-group-component-themes: map.deep-get(
   height: 100%;
   width: 100%;
   background-blend-mode: multiply;
-  background-color: var(--color-facts-and-figures-theme);
+  @include tokens.paint-surface(var(--color-facts-and-figures-theme));
+
   opacity: 0.15;
 
   img {

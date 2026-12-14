@@ -185,9 +185,15 @@ animated underline appears to skip descenders. The halo is only invisible while 
 the surface behind the link. When a global theme, section theme, component dial or a component's
 own surface changes the background without resetting `--color-text-shadow`, the link looks bold
 and smeared. That has regressed repeatedly (yalesites-org/YaleSites-Internal#1614, the Link Grid in
-yalesites-org/YaleSites-Internal#1938), and the token tests in `00-tokens/colors/` cannot see it:
-the tokens are fine, a selector just forgot one. `npm run test:link-halo`
-(yalesites-org/YaleSites-Internal#1939) checks the rendered output instead.
+yalesites-org/YaleSites-Internal#1938). `npm run test:link-halo`
+(yalesites-org/YaleSites-Internal#1939) checks the rendered output.
+
+Since yalesites-org/YaleSites-Internal#2460 the halo colour is set in one place: the
+`paint-surface` mixin in `00-tokens/colors/_surface-contract.scss` paints every background and sets
+`--color-text-shadow` with it, so links inherit the colour of the nearest painted layer.
+`00-tokens/colors/link-halo-surface.test.mjs` fails the unit tests on a hand-written background or
+halo colour, and on any compiled paint without a matching halo. `link-halo` is the one escape
+hatch, for a colour painted by a pseudo-element or over an image.
 
 **Non-blocking for now.** The CI step uses `continue-on-error: true`, so it prints its report on
 every PR but a failure does not fail the required `test` check
@@ -327,16 +333,20 @@ key differ between two runs of one build.
 
 Only components whose links draw the halo, or that pick its colour for the links inside them:
 
-- a stylesheet that includes `link`, `descender-halo-defaults` or `clickable-component-heading-link`
+- a stylesheet that includes `link` or `clickable-component-heading-link`
   from `01-atoms/controls/text-link/_yds-text-link.scss`: bare, namespaced (`atoms.link`), through
   any mixin that wraps one (resolved transitively), or under a prefix a module is forwarded with
   (`@forward './button/yds-button' as button-*` makes `atoms.button-<mixin>` count);
 - a `text-shadow` that carries `--color-text-shadow`, directly or through an SCSS variable or custom
   property that does (`$halo: 0.03em 0 var(--color-text-shadow)` then `text-shadow: $halo`),
   resolved across files by name;
-- a stylesheet that sets `--color-text-shadow` itself. The footer, header, accordion, skip link and
-  gallery modal do this for links that another component styles, so a link can be wrong there even
-  though its own SCSS is fine.
+- a stylesheet that sets the halo colour by choice, with `link-halo` or `--color-text-shadow`.
+
+A stylesheet that only paints through `paint-surface` sets the halo for the links inside it too,
+but that pairing is held for every stylesheet by `link-halo-surface.test.mjs`, so painting alone
+does not put a component in scope. It does keep a listed component (the footer, header, accordion,
+gallery modal, layout) from counting as stale, because links another component styles still take
+their halo from its paint.
 
 Comments are ignored. They are listed in `HALO_COMPONENTS` in
 `components/_storybook/link-halo-scope.mjs`, as `<tier>/<component>`; the check plans only stories
@@ -347,7 +357,7 @@ is counted and left alone, contrast included.
 
 `NO_HALO_LINKS` in the same file lists the in-scope components whose stories have no halo link to
 judge, each with its reason, and the run fails if that list is wrong in either direction (see "When
-the run fails"). Two kinds are on it today. Page chrome (header, skip link) sets the halo colour, but
+the run fails"). Two kinds are on it today. Page chrome (the header) sets the halo colour, but
 every link it renders is a nav, branding or CTA link with no halo. The rest style a halo link the check cannot
 judge. Quick links, the secondary nav (`menu`) and In This Section have no way to render one: quick
 links renders every link as a CTA button, and the two navs render only menu items, which carry
@@ -378,7 +388,7 @@ every story), and fails if:
 - a listed component no longer draws the halo or sets its colour. Fix: remove it from
   `HALO_COMPONENTS`;
 - a halo user sits in an excluded tier. Fix: move the styles into a component. The token tier
-  defining each theme's `--color-text-shadow` is expected and allowed.
+  painting a theme's background through `paint-surface` is expected and allowed.
 
 ### The matrix
 

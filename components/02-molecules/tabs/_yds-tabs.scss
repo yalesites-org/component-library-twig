@@ -175,7 +175,8 @@ $component-tab-themes: map.deep-get(tokens.$tokens, 'component-themes');
   justify-content: center;
   width: calc(var(--size-tabs-control) - var(--size-thickness-2));
   height: calc(var(--size-tabs-control) - var(--size-thickness-2));
-  background-color: var(--color-background);
+  @include tokens.paint-surface(var(--color-background));
+
   opacity: 0;
   border: var(--size-thickness-1) solid var(--color-border);
   color: inherit;
@@ -262,7 +263,8 @@ $component-tab-themes: map.deep-get(tokens.$tokens, 'component-themes');
   padding: var(--size-spacing-3) var(--size-spacing-7) var(--size-spacing-5);
   color: inherit;
   border-top: var(--size-thickness-6) solid transparent;
-  background-color: var(--color-background);
+  @include tokens.paint-surface(var(--color-background));
+
   height: 100%;
 
   &:hover {
@@ -279,7 +281,7 @@ $component-tab-themes: map.deep-get(tokens.$tokens, 'component-themes');
   // takes the section foreground instead (YaleSites-Internal#1641).
   &[aria-selected='true'] {
     border-color: var(--color-section-foreground, var(--color-action));
-    background-color: var(--color-selected);
+    @include tokens.paint-surface(var(--color-selected));
 
     &::before {
       content: '';

@@ -17,7 +17,7 @@ $section-nav-component-themes: map.deep-get(tokens.$tokens, 'component-themes');
   --in-this-section-control-width: 3rem;
 
   position: relative;
-  background-color: var(--color-basic-white);
+  @include tokens.paint-surface(var(--color-basic-white));
 
   @media (max-width: tokens.$break-mobile-max) {
     margin-inline-start: calc(var(--size-spacing-site-gutter) * -1);
@@ -38,12 +38,10 @@ $section-nav-component-themes: map.deep-get(tokens.$tokens, 'component-themes');
       --color-slot-seven: var(--component-themes-#{$theme}-slot-seven);
       --color-slot-eight: var(--component-themes-#{$theme}-slot-eight);
 
-      background-color: var(--color-background);
+      @include tokens.paint-surface(var(--color-background));
 
       .link,
       a {
-        --color-text-shadow: var(--color-background);
-
         // Inherited copy colour on hover, declared rather than simulated by a
         // var() cycle (YaleSites-Internal#1629).
         --color-link-hover: currentcolor;
@@ -140,11 +138,12 @@ $section-nav-component-themes: map.deep-get(tokens.$tokens, 'component-themes');
     @media (max-width: tokens.$break-mobile-max) {
       display: flex;
       position: relative;
-      background-color: var(--color-basic-white);
+      @include tokens.paint-surface(var(--color-basic-white));
+
       z-index: 1;
 
       &[aria-expanded='true'] {
-        background-color: var(--color-gray-100);
+        @include tokens.paint-surface(var(--color-gray-100));
       }
     }
   }
@@ -175,7 +174,7 @@ $section-nav-component-themes: map.deep-get(tokens.$tokens, 'component-themes');
   &,
   .secondary-nav,
   .secondary-menu-toggle {
-    background-color: var(--color-section-background);
+    @include tokens.paint-surface(var(--color-section-background));
   }
 }
 
@@ -229,7 +228,8 @@ $section-nav-component-themes: map.deep-get(tokens.$tokens, 'component-themes');
   justify-content: center;
   height: var(--in-this-section-control-vertical-offset);
   width: var(--in-this-section-control-width);
-  background-color: var(--color-background);
+  @include tokens.paint-surface(var(--color-background));
+
   opacity: 0;
   cursor: pointer;
 
