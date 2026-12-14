@@ -298,6 +298,10 @@ test('the surface contract is published in exactly the expected places', () => {
     // what lets those read the contract instead of raw palette colors
     // (YaleSites-Internal#1632).
     'components/01-atoms/forms/_yds-form.scss',
+    // 11 -> 12 with Site Alert (YaleSites-Internal#2467): each alert type
+    // publishes its own background and text colour, so links and text inside
+    // keep a readable pair in a dark section.
+    'components/02-molecules/alert/_yds-alert.scss',
     'components/02-molecules/banner/action/_yds-action-banner.scss',
     'components/02-molecules/callout/_yds-callout.scss',
     'components/02-molecules/cards/reference-card/_yds-reference-card.scss',

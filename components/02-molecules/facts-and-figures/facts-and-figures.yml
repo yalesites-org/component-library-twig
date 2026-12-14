@@ -1,2 +1,7 @@
 facts_and_figures__stat: $52,000
 facts_and_figures__content: Annual grant of Undergraduate students
+# Content with lists, as an editor can write it in the "Restricted HTML with
+# lists" format: bulleted and numbered lists, nested with the Tab key
+# (YaleSites-Internal#1801).
+facts_and_figures__content__bulleted_list: '<p>Annual grant for undergraduate students, covering:</p><ul><li>Tuition</li><li>Housing and meals<ul><li>A room in a residential college</li><li>A full meal plan</li></ul></li><li>Books, supplies and a personal allowance for the academic year</li></ul>'
+facts_and_figures__content__numbered_list: '<p>Steps to apply for financial aid:</p><ol><li>Submit the CSS Profile</li><li>File the FAFSA by the priority deadline for first-year applicants</li><li>Send parent tax documents</li></ol>'

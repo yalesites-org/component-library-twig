@@ -63,3 +63,30 @@ export const FactsAndFigures = ({ stat }) => `
     })}
   </ul>
 `;
+
+// A fact's content can hold bulleted and numbered lists. They match Basic
+// HTML lists; in a centered fact the list is centered as a block and its
+// items stay aligned to the start (YaleSites-Internal#1801).
+export const WithLists = ({ stat }) => `
+  <ul class='facts-and-figures__group__wrap' data-facts-and-figures-collection-type="single">
+    ${[
+      ['bulleted_list', 'left'],
+      ['bulleted_list', 'center'],
+      ['numbered_list', 'left'],
+      ['numbered_list', 'center'],
+    ]
+      .map(([list, alignment]) =>
+        factsAndFiguresTwig({
+          facts_and_figures__stat: stat,
+          facts_and_figures__content:
+            factsAndFiguresData[`facts_and_figures__content__${list}`],
+          facts_and_figures__presentation_style: 'basic',
+          facts_and_figures__has_icon: 'false',
+          facts_and_figures__alignment: alignment,
+        }),
+      )
+      .join('')}
+  </ul>
+`;
+
+WithLists.storyName = 'With Lists';

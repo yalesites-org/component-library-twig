@@ -216,6 +216,7 @@ blockquote {
     }
 
     &::before {
+      /* link-halo: none needed - a thin accent bar; no text sits over it */
       content: '';
       position: absolute;
       left: calc(var(--border-thickness-4) * -1);
@@ -237,6 +238,7 @@ blockquote {
     }
 
     &::before {
+      /* link-halo: none needed - a thin accent bar; no text sits over it */
       content: '';
       position: absolute;
       right: calc(var(--border-thickness-4) * -1);
