@@ -14,7 +14,7 @@ $component-taxonomy-display-port-themes: map.deep-get(
 
 // Taxonomy Display
 .taxonomy-display {
-  // No component theme ("Default - No Color" in the editor): a plain white
+  // No component theme ("Default - White" in the editor): a plain white
   // box, matching the editor's #ffffff swatch (yalesites-org/yalesites-project#1634). It
   // stays white inside a themed section so the pinned colours below hold.
   &[data-component-theme='default'] {
