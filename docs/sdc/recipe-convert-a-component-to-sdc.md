@@ -156,6 +156,12 @@ and handed in, and another SDC (`atomic:reference-card`) embeds it.
   Then an empty `cards` slot omits the whole collection and leaves no empty `<ul>`.
 - **Name slots differently from the CLT blocks** (`cards` vs `card_collection__cards`) and thread
   `directory` through every level.
+- **An embed does not apply schema defaults.** When one SDC embeds another, the outer shim must
+  pass every non-nullable prop of the inner SDC explicitly, even one with a `default:` in its
+  `*.component.yml`. A prop left out reaches validation as `NULL` and the whole block throws at
+  render time (`[card_collection__card_size] NULL value found`). Pass the value the CLT template
+  would have defaulted to (`'large'` for the card size) so the markup stays the same. A unit test
+  that checks the outer shim passes each non-nullable inner prop catches this before it ships.
 
 ## Verify (do not skip)
 
