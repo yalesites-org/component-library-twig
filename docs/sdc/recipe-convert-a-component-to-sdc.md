@@ -139,6 +139,30 @@ actually reaches the prop is the **view-display formatter** output
 The split is ~35 `list_default` / ~44 `list_key` platform-wide, so codegen reads the formatter; the
 `*-props.yml` `options` and the override keys are cross-checks that warn on drift, not the source.
 
+## Composing SDCs inside SDCs (nested slots)
+
+Card Collection (`atomic:card-collection`) is the nested case: its cards are rendered elsewhere
+and handed in, and another SDC (`atomic:reference-card`) embeds it.
+
+- **Rendered cards pass through a slot as captured markup.** The outer shim captures its own slot
+  with `{% set rc_cards %}{{ block('cards')|raw }}{% endset %}`, then re-injects that string into
+  the inner SDC's slot block: `{% embed 'atomic:card-collection' with { rc_cards: rc_cards } only %}
+{% block cards %}{{ rc_cards|raw }}{% endblock %}{% endembed %}`. Pass the captured string in
+  through `with`, because an `only` embed cannot see the outer variables.
+- **Declare the outer slot block with the `{% if false %}` trick** at the bottom of each shim, so
+  `block('cards')` resolves when nothing overrides it.
+- **Empty-slot guard.** Never wrap the slot in your own markup. Inject the captured string straight
+  into the CLT block and let the CLT template test the _rendered_ output (`|trim is not empty`).
+  Then an empty `cards` slot omits the whole collection and leaves no empty `<ul>`.
+- **Name slots differently from the CLT blocks** (`cards` vs `card_collection__cards`) and thread
+  `directory` through every level.
+- **An embed does not apply schema defaults.** When one SDC embeds another, the outer shim must
+  pass every non-nullable prop of the inner SDC explicitly, even one with a `default:` in its
+  `*.component.yml`. A prop left out reaches validation as `NULL` and the whole block throws at
+  render time (`[card_collection__card_size] NULL value found`). Pass the value the CLT template
+  would have defaulted to (`'large'` for the card size) so the markup stays the same. A unit test
+  that checks the outer shim passes each non-nullable inner prop catches this before it ships.
+
 ## Verify (do not skip)
 
 ### Confirm the block resolves through the SDC (not a pre-SDC fallback)
