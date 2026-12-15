@@ -43,13 +43,13 @@
       "ratio": "2.45",
       "minimum": 4.5,
       "reason": "button-cta-themes.three publishes its own background/text pair and that pair fails AA normal text. Fixing it is a palette decision for a designer, not something this gate should make unilaterally, so it lands baselined and flagged rather than silently unchecked.",
-      "ticket": "yalesites-org/YaleSites-Internal#1634"
+      "ticket": "yalesites-org/YaleSites-Internal#1658"
     },
     "cta/any/four/text": {
       "ratio": "1.73",
       "minimum": 4.5,
       "reason": "Same as cta/any/three/text and considerably worse -- 1.73:1 is close to invisible. Needs a designer to re-pick either the background or the text colour for button-cta-themes.four.",
-      "ticket": "yalesites-org/YaleSites-Internal#1634"
+      "ticket": "yalesites-org/YaleSites-Internal#1658"
     },
     "safe-slot/two/slot-three/slot-one": {
       "ratio": "3.17",
