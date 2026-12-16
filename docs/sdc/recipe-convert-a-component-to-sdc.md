@@ -114,6 +114,29 @@ The SDC render element attaches the component's auto-library, whose dependency p
 JS/CSS. (`include`/`embed` bypass `#attached`, so relying on the inner template to attach assets
 does **not** work — this is why the dependency goes on the SDC.)
 
+**ES-module scripts.** If the component's built script has a top-level `import` (check the first
+line of `dist/js/.../<name>.js`; Rollup hoists a dependency shared by two entries into
+`dist/assets/`), the library entry must load it as a module, or the script is a parse-time
+`SyntaxError` and its `Drupal.behaviors` never register:
+
+```yaml
+modal:
+  js:
+    node_modules/@yalesites-org/component-library-twig/dist/js/components/02-molecules/modal/yds-modal.js:
+      attributes:
+        type: module
+      preprocess: false
+  dependencies:
+    - core/drupal
+    - core/once
+```
+
+`scripts/dist-module-format.test.mjs` lists every such file; keep it in step. Modal is the worked
+example (`atomic/components/modal`, library `atomic/modal`). Its `content` slot is captured as
+Markup (`{% set x %}{{ block('content')|raw }}{% endset %}`) because the template prints a bare
+`{{ content }}`, and it is a plain `include ... only` rather than an `embed` since the CLT template
+has no blocks to override. The consumer supplies the trigger (`data-micromodal-trigger="<id>"`).
+
 ### 5. Point the Layout Builder block template at the SDC
 
 In `atomic/templates/block/layout-builder/block--inline-block--<name>.html.twig`:
