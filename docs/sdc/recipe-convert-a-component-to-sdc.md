@@ -251,6 +251,14 @@ definitive first:
   `atomic/components/<comp>/`) or a **structured data prop** (pass an items array and let the
   component loop internally). Applies to interactive components (tabs/modal/menu) and nested
   collections. Flag for a per-component decision rather than shipping broken markup.
+- **A props-only SDC with icons still needs `directory`.** The Alert shim has no slots, but its
+  CLT template renders icons, and the icon atom builds the sprite path from `directory`. A caller
+  that uses `include('atomic:<name>', {...}, with_context = false)` must pass `directory: directory`
+  in the hash, and the shim must forward it. Without it the markup still renders but the icon
+  `<use xlink:href>` falls back to a bare `icons.svg`. The before/after diff catches it.
+- **Library entries can carry story-only files.** `atomic/alert` lists `reset-alerts.js` next to
+  `yds-alert.js` so the JS travels together, but `reset-alerts.js` only defines a story helper
+  (`window.resetAlerts`) and does nothing on a Drupal page.
 - **Don't drop "unused"-looking `{% set %}` vars from a block template.** The pre-SDC `{% include %}`
   (no `only`) passed block-template variables like `<comp>__width`/`<comp>__alignment` via context
   inheritance even when they weren't in the `with {…}`. Under SDC they must be explicit props the
