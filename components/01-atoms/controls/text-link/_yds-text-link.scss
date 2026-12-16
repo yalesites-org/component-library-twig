@@ -15,6 +15,17 @@ $global-link-themes: map.deep-get(tokens.$tokens, 'global-themes');
   }
 }
 
+// The default hover colour is set once per global theme, here, and never on a
+// link. A value declared on the link itself beats the one a section or block
+// sets on its own surface, so links on coloured backgrounds could not use the
+// hover colour that surface picked (YaleSites-Internal#2464). Read the slot
+// from the global theme token: `--color-slot-two` is only set inside rules.
+@each $globalTheme, $value in $global-link-themes {
+  [data-global-theme='#{$globalTheme}'] {
+    --color-link-hover: var(--global-themes-#{$globalTheme}-colors-slot-two);
+  }
+}
+
 // The halo colour is never set on a link. It is set wherever a background is
 // painted, by `paint-surface` in `00-tokens/colors/_surface-contract.scss`,
 // and links inherit it from the nearest painted layer (YaleSites-Internal#2460).
@@ -52,7 +63,6 @@ $global-link-themes: map.deep-get(tokens.$tokens, 'global-themes');
       );
       --color-slot-four: var(--global-themes-#{$globalTheme}-colors-slot-four);
       --color-slot-five: var(--global-themes-#{$globalTheme}-colors-slot-five);
-      --color-link-hover: var(--color-slot-two);
     }
   }
 
@@ -141,7 +151,6 @@ $global-link-themes: map.deep-get(tokens.$tokens, 'global-themes');
       );
       --color-slot-four: var(--global-themes-#{$globalTheme}-colors-slot-four);
       --color-slot-five: var(--global-themes-#{$globalTheme}-colors-slot-five);
-      --color-link-hover: var(--color-slot-two);
     }
   }
 
@@ -202,7 +211,6 @@ $global-link-themes: map.deep-get(tokens.$tokens, 'global-themes');
         --color-slot-five: var(
           --global-themes-#{$globalTheme}-colors-slot-five
         );
-        --color-link-hover: var(--color-slot-two);
       }
     }
 
