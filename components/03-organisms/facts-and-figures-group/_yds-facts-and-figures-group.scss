@@ -137,6 +137,8 @@ $facts-and-figures-group-component-themes: map.deep-get(
   &[data-component-theme='five'] {
     --color-facts-and-figures-theme: var(--color-slot-three);
     --color-facts-and-figures-content: var(--color-slot-seven);
+    --color-link-base: var(--color-slot-seven);
+    --color-link-hover: var(--color-slot-seven);
   }
 
   &[data-component-theme='six'] {
