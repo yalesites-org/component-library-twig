@@ -55,16 +55,20 @@
                   />
                 {% endif %}
               </div>
-              {% if item.media_grid__modal__heading or item.media_grid__modal__text %}
-                <figcaption {{ bem('caption', [], media_slideshow__base_class) }}>
-                  {% if item.media_grid__modal__heading %}
-                    <p {{ bem('caption-heading', [], media_slideshow__base_class) }}>{{ item.media_grid__modal__heading }}</p>
-                  {% endif %}
-                  {% if item.media_grid__modal__text %}
-                    <div {{ bem('caption-text', [], media_slideshow__base_class) }}>{{ item.media_grid__modal__text|raw }}</div>
-                  {% endif %}
-                </figcaption>
-              {% endif %}
+              {# Count first, so it leads when the row stacks and sits on the right when it does not. #}
+              <figcaption {{ bem('text', [], media_slideshow__base_class) }}>
+                <p {{ bem('count', [], media_slideshow__base_class) }}>{{ loop.index }} of {{ media_slideshow__total }}</p>
+                {% if item.media_grid__modal__heading or item.media_grid__modal__text %}
+                  <div {{ bem('caption', [], media_slideshow__base_class) }}>
+                    {% if item.media_grid__modal__heading %}
+                      <p {{ bem('caption-heading', [], media_slideshow__base_class) }}>{{ item.media_grid__modal__heading }}</p>
+                    {% endif %}
+                    {% if item.media_grid__modal__text %}
+                      <div {{ bem('caption-text', [], media_slideshow__base_class) }}>{{ item.media_grid__modal__text|raw }}</div>
+                    {% endif %}
+                  </div>
+                {% endif %}
+              </figcaption>
             </figure>
           </div>
         {% endfor %}
@@ -87,6 +91,5 @@
         </button>
       </div>
     </div>
-    <p {{ bem('count', [], media_slideshow__base_class) }}>{{ media_slideshow__current }} of {{ media_slideshow__total }}</p>
   </div>
 </section>

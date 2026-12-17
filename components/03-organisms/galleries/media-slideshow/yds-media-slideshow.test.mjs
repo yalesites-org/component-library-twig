@@ -56,6 +56,30 @@ test('the position is visible text', () => {
   );
 });
 
+test('each slide carries its own count in the row with its text', () => {
+  const out = render(3);
+  assert.equal(out.match(/media-slideshow__count/g).length, 8);
+  const slide = out
+    .split('data-media-slideshow-slide="3"')[1]
+    .split('data-media-slideshow-slide="4"')[0];
+  // Count first, then heading, then caption: the order the row stacks in
+  // under 600px, and the row that puts the count on the right above it.
+  assert.match(
+    slide,
+    /<\/div>\s*<figcaption[^>]*media-slideshow__text[^>]*>\s*<p[^>]*media-slideshow__count[^>]*>\s*3 of 8\s*<\/p>[\s\S]*Heading 3[\s\S]*Caption 3/,
+  );
+});
+
+test('a slide with no heading or caption still shows its count', () => {
+  const out = Twig.twig({
+    data: `{% include "${TEMPLATE}" with {media_grid__items: [{ image__src: 'a.jpg', image__alt: 'A' }]} %}`,
+    namespaces,
+    async: false,
+  }).render({});
+  assert.match(out, /media-slideshow__count[^>]*>\s*1 of 1\s*</);
+  assert.doesNotMatch(out, /media-slideshow__caption/);
+});
+
 test('the controls are named Previous image and Next image', () => {
   const out = render(3);
   assert.match(out, /<button[^>]*aria-label="Previous image"/);
