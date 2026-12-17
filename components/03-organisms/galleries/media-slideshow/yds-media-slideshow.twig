@@ -1,0 +1,92 @@
+{#
+ # Gallery Slideshow: one large image at a time, moved by the visitor.
+ # This slice is static markup. The buttons are labeled but do nothing until
+ # the behavior slice (YaleSites-Internal#2015) adds JavaScript.
+ #
+ # Available Variables:
+ # - media_slideshow__heading (optional): also names the carousel region
+ # - media_slideshow__current: 1-based index of the shown slide (default 1)
+ # - media_grid__items: same item shape as the Gallery grid
+ #   (image__src, image__srcset, image__sizes, image__alt, image__width,
+ #   image__height, image__focal_x, image__focal_y as percentages,
+ #   media_grid__modal__heading, media_grid__modal__text)
+ #
+ # There is no autoplay and no autoplay variable. Images change only when the
+ # visitor acts.
+ #}
+
+{% set media_slideshow__base_class = 'media-slideshow' %}
+{% set media_slideshow__items = media_grid__items|default([]) %}
+{% set media_slideshow__total = media_slideshow__items|length %}
+{% set media_slideshow__current = media_slideshow__current|default(1) %}
+{% set media_slideshow__label = media_slideshow__heading is not empty ? (media_slideshow__heading is iterable ? media_slideshow__heading|first : media_slideshow__heading) : 'Gallery' %}
+
+<section {{ add_attributes({
+  'class': bem(media_slideshow__base_class),
+  'data-component-width': media_slideshow__width|default('site'),
+  'aria-roledescription': 'carousel',
+  'aria-label': media_slideshow__label,
+}) }}>
+  <div {{ bem('inner', [], media_slideshow__base_class) }}>
+    {% if media_slideshow__heading is not empty %}
+      {% include "@atoms/typography/headings/yds-heading.twig" with {
+        heading__level: '2',
+        heading__blockname: media_slideshow__base_class,
+        heading: media_slideshow__heading,
+      } %}
+    {% endif %}
+    <div {{ bem('viewport', [], media_slideshow__base_class) }}>
+      <div {{ bem('slides', [], media_slideshow__base_class) }} aria-live="polite">
+        {% for item in media_slideshow__items %}
+          {% set is_current = loop.index == media_slideshow__current %}
+          <div {{ bem('slide', [], media_slideshow__base_class) }} role="group" aria-roledescription="slide" aria-label="{{ loop.index }} of {{ media_slideshow__total }}" data-media-slideshow-slide="{{ loop.index }}" data-media-slideshow-state="{{ is_current ? 'active' : 'inactive' }}"{% if not is_current %} aria-hidden="true"{% endif %}>
+            <figure {{ bem('figure', [], media_slideshow__base_class) }}>
+              <div {{ bem('frame', [], media_slideshow__base_class) }}>
+                {% if item.image__src is not empty %}
+                  <img {{ bem('image', [], media_slideshow__base_class) }}
+                    src="{{ item.image__src }}"
+                    {% if item.image__srcset %}srcset="{{ item.image__srcset }}"{% endif %}
+                    sizes="{{ item.image__sizes|default('100vw') }}"
+                    alt="{{ item.image__alt }}"
+                    {% if item.image__width %}width="{{ item.image__width }}"{% endif %}
+                    {% if item.image__height %}height="{{ item.image__height }}"{% endif %}
+                    {% if not is_current %}loading="lazy"{% endif %}
+                    style="object-position: {{ item.image__focal_x|default(50) }}% {{ item.image__focal_y|default(50) }}%;"
+                  />
+                {% endif %}
+              </div>
+              {% if item.media_grid__modal__heading or item.media_grid__modal__text %}
+                <figcaption {{ bem('caption', [], media_slideshow__base_class) }}>
+                  {% if item.media_grid__modal__heading %}
+                    <p {{ bem('caption-heading', [], media_slideshow__base_class) }}>{{ item.media_grid__modal__heading }}</p>
+                  {% endif %}
+                  {% if item.media_grid__modal__text %}
+                    <div {{ bem('caption-text', [], media_slideshow__base_class) }}>{{ item.media_grid__modal__text|raw }}</div>
+                  {% endif %}
+                </figcaption>
+              {% endif %}
+            </figure>
+          </div>
+        {% endfor %}
+      </div>
+      {# The controls sit over the image area only, never over the captions. #}
+      <div {{ bem('controls', [], media_slideshow__base_class) }}>
+        <button type="button" {{ bem('control', ['previous'], media_slideshow__base_class) }} aria-label="Previous image"{% if media_slideshow__current <= 1 %} aria-disabled="true"{% endif %}>
+          {% include "@atoms/images/icons/_yds-icon.twig" with {
+            icon__name: 'angle-down',
+            icon__blockname: media_slideshow__base_class,
+            icon__decorative: true,
+          } %}
+        </button>
+        <button type="button" {{ bem('control', ['next'], media_slideshow__base_class) }} aria-label="Next image"{% if media_slideshow__current >= media_slideshow__total %} aria-disabled="true"{% endif %}>
+          {% include "@atoms/images/icons/_yds-icon.twig" with {
+            icon__name: 'angle-down',
+            icon__blockname: media_slideshow__base_class,
+            icon__decorative: true,
+          } %}
+        </button>
+      </div>
+    </div>
+    <p {{ bem('count', [], media_slideshow__base_class) }}>{{ media_slideshow__current }} of {{ media_slideshow__total }}</p>
+  </div>
+</section>
