@@ -2,12 +2,37 @@ name: Create Release
 on:
   push:
     branches: ['main']
+
+# One release at a time. A second push to `main` while a release is running (a hotfix
+# right behind a promotion) waits instead of cancelling, and instead of racing the first
+# run to the tags, which leaves one of them skipped with "behind remote".
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+env:
+  # The org build token, not GITHUB_TOKEN: a push or pull request made with GITHUB_TOKEN
+  # does not start other workflows, so the backmerge conflict PR would never get the
+  # required `test` check.
+  GH_TOKEN: ${{ secrets.YALESITES_BUILD_TOKEN }}
+
 jobs:
   release:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+        with:
+          # The latest `main`, not the commit that triggered this run. When two pushes
+          # queue behind the concurrency group, the second run must release everything
+          # on `main`, not stop at its own commit and then fail as "behind remote".
+          ref: main
+          # semantic-release only pushes tags, which do not start this workflow. The
+          # token also pushes `develop` below. Nothing here pushes a commit to `main`,
+          # so this cannot re-trigger the release.
+          token: ${{ secrets.YALESITES_BUILD_TOKEN }}
+          # The backmerge needs the history of both branches.
+          fetch-depth: 0
       - name: Install Node.js
         uses: actions/setup-node@v4
         with:
@@ -23,3 +48,52 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           YALESITES_BUILD_TOKEN: ${{ secrets.YALESITES_BUILD_TOKEN }}
         run: npx semantic-release
+
+      # Same step as yalesites-project's release.yml ("Backmerge master to develop"), so
+      # a hotfix cut from `main` reaches `develop`. See docs/hotfix.md.
+      - name: Backmerge main to develop
+        run: |
+          set -euo pipefail
+
+          git config user.name github-actions
+          git config user.email github-actions@github.com
+
+          git fetch origin --no-tags
+          git checkout --track origin/develop
+
+          # 1. Fast-forward. If `develop` moved while this release ran, the push is
+          #    rejected and we fall through to a merge commit on the fresh `develop`.
+          if git merge --ff-only origin/main && git push origin develop; then
+            echo "Backmerge: completed by fast-forward."
+            exit 0
+          fi
+
+          # 2. Merge commit on the latest `develop`.
+          git fetch origin --no-tags
+          git reset --hard origin/develop
+          if git merge --no-ff --no-edit origin/main && git push origin develop; then
+            echo "Backmerge: completed by merge commit."
+            exit 0
+          fi
+
+          # 3. Conflict (or a second push race): never resolve with -X ours or -X theirs.
+          #    Open a pull request from a branch cut from `main` and let a person resolve it.
+          git merge --abort || true
+          SHORT_SHA=$(git rev-parse --short origin/main)
+          BRANCH="backmerge/main-into-develop-${SHORT_SHA}"
+          git checkout -B "$BRANCH" origin/main
+          git push -u origin "$BRANCH"
+
+          if [ -n "$(gh pr list --head "$BRANCH" --base develop --state open --json number --jq '.[].number')" ]; then
+            echo "Backmerge: pull request for $BRANCH already open."
+            exit 0
+          fi
+
+          gh pr create \
+            --title "Backmerge main to develop" \
+            --body "Automatic backmerge of main into develop failed due to conflicts. Please review, resolve, and merge. See docs/hotfix.md." \
+            --base develop \
+            --head "$BRANCH" \
+            --repo "${GITHUB_REPOSITORY}"
+
+          echo "Backmerge: opened pull request from $BRANCH to develop for manual resolution."

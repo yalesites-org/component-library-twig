@@ -19,6 +19,11 @@ name: Chromatic
 #
 # So `develop` is where visual review actually happens.
 #
+# Hotfixes are the exception. A hotfix PR is branched from `main` and merged to `main`
+# without passing through `develop`, so the auto-accept above applies to state nobody
+# reviewed. Its visual changes are reviewed in the Chromatic build on the hotfix PR itself
+# (see docs/hotfix.md), before the merge.
+#
 # `exitZeroOnChanges` is on to start with (also in chromatic.config.json), so an
 # unreviewed visual diff reports without failing the build while the team calibrates on
 # its first few review cycles. It comes off once baselines exist on `develop` and `main`,
