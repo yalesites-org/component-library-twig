@@ -37,10 +37,10 @@
       } %}
     {% endif %}
     <div {{ bem('viewport', [], media_slideshow__base_class) }}>
-      <div {{ bem('slides', [], media_slideshow__base_class) }} aria-live="polite">
+      <div {{ bem('slides', [], media_slideshow__base_class) }} aria-live="polite" style="--media-slideshow-current: {{ media_slideshow__current }};">
         {% for item in media_slideshow__items %}
           {% set is_current = loop.index == media_slideshow__current %}
-          <div {{ bem('slide', [], media_slideshow__base_class) }} role="group" aria-roledescription="slide" aria-label="{{ loop.index }} of {{ media_slideshow__total }}" data-media-slideshow-slide="{{ loop.index }}" data-media-slideshow-state="{{ is_current ? 'active' : 'inactive' }}"{% if not is_current %} aria-hidden="true"{% endif %}>
+          <div {{ bem('slide', [], media_slideshow__base_class) }} role="group" aria-roledescription="slide" aria-label="{{ loop.index }} of {{ media_slideshow__total }}" data-media-slideshow-slide="{{ loop.index }}" style="--media-slideshow-index: {{ loop.index }};" data-media-slideshow-state="{{ is_current ? 'active' : 'inactive' }}"{% if not is_current %} aria-hidden="true"{% endif %}>
             <figure {{ bem('figure', [], media_slideshow__base_class) }}>
               <div {{ bem('frame', [], media_slideshow__base_class) }}>
                 {% if item.image__src is not empty %}

@@ -1,4 +1,5 @@
 import createGalleryViewer from '../gallery-viewer/gallery-viewer.mjs';
+import setUpCaptions from '../gallery-viewer/viewer-captions.mjs';
 
 /**
  * Gallery Slideshow behavior (YaleSites-Internal#2260).
@@ -7,9 +8,9 @@ import createGalleryViewer from '../gallery-viewer/gallery-viewer.mjs';
  * swipes, stops at both ends (it never wraps), and hosts the Gallery's
  * full-screen viewer (../gallery-viewer). Image indexes are 1-BASED.
  *
- * There is no animation here: a slide change is a state change on the slide
- * attributes, so it is instant, and the reduced-motion rule in the SCSS keeps
- * it that way.
+ * The slide itself is CSS: the behavior sets which image is current (the
+ * state attributes and `--media-slideshow-current`) and the stylesheet moves
+ * the slides over 250ms, or not at all under reduced motion.
  */
 
 const SLIDE = '[data-media-slideshow-slide]';
@@ -33,6 +34,7 @@ Drupal.behaviors.mediaSlideshow = {
       );
       const nextButton = root.querySelector('.media-slideshow__control--next');
       const viewport = root.querySelector('.media-slideshow__viewport');
+      const track = root.querySelector('.media-slideshow__slides');
       const modal = root.querySelector('.media-grid__modal');
       const slideAt = (index) => slides[index - 1];
       const openerAt = (index) => slideAt(index)?.querySelector(OPEN_BUTTON);
@@ -59,6 +61,7 @@ Drupal.behaviors.mediaSlideshow = {
           }
         });
         current = target;
+        track.style.setProperty('--media-slideshow-current', target);
         setDisabled(previousButton, current <= 1);
         setDisabled(nextButton, current >= total);
       };
@@ -99,9 +102,15 @@ Drupal.behaviors.mediaSlideshow = {
         ),
       );
 
+      // The viewer's long captions collapse behind the + toggle, as they do
+      // when the Grid opens it.
+      const { expandCaption, measureCollapsed } = setUpCaptions(root);
+
       const viewer = createGalleryViewer({
         root,
         itemCount: total,
+        afterActivate: measureCollapsed,
+        onHashTarget: expandCaption,
         // A slide with no image has no button, so closing the viewer lands on
         // the slide itself rather than dropping focus to the page.
         openerFor: (index) => {

@@ -388,3 +388,69 @@ test('closing the viewer on an image-less slide still lands focus on that slide'
 
   assert.equal(document.activeElement, slide(2));
 });
+
+test('a slide change moves the track: the current image is set for the CSS', () => {
+  const { root, next, previous } = setup({ current: 3 });
+  const track = root.querySelector('.media-slideshow__slides');
+
+  assert.equal(track.style.getPropertyValue('--media-slideshow-current'), '3');
+  next().click();
+  assert.equal(track.style.getPropertyValue('--media-slideshow-current'), '4');
+  previous().click();
+  previous().click();
+  assert.equal(track.style.getPropertyValue('--media-slideshow-current'), '2');
+});
+
+test('slides slide over 250ms, hide after sliding out, and are instant under reduced motion', () => {
+  assert.match(
+    scss,
+    /\.media-slideshow__slide\s*{[^}]*transform: translateX\([^}]*transition: transform 250ms/s,
+  );
+  assert.match(
+    scss,
+    /state='inactive'\]\s*{[^}]*visibility: hidden;[^}]*transition: transform 250ms ease, visibility 0s linear 250ms/s,
+  );
+  assert.match(
+    scss,
+    /@media \(prefers-reduced-motion: reduce\)\s*{[^}]*\.media-slideshow__slide\[data-media-slideshow-state\][^}]*transition: none/s,
+    'the inactive-state rule is more specific, so it needs its own reset',
+  );
+});
+
+test('the image area allows vertical scrolling while swiping sideways', () => {
+  assert.match(scss, /\.media-slideshow__frame\s*{[^}]*touch-action: pan-y/s);
+});
+
+test('the image button focus ring is drawn above the image', () => {
+  assert.match(
+    scss,
+    /\.media-slideshow__open\s*{[^}]*position: relative[^]*&:focus-visible\s*{[^}]*&::after\s*{[^}]*position: absolute;[^}]*inset: 0;[^}]*box-shadow: inset/s,
+  );
+  assert.doesNotMatch(
+    scss,
+    /\.media-slideshow__open\s*{[^}]*&:focus-visible\s*{[^}]*\n\s{4}box-shadow/s,
+    'no ring on the button itself, where the image would cover it',
+  );
+});
+
+test('the viewer opened from the slideshow collapses its captions like the Grid', () => {
+  const { root, opener, document } = setup({
+    prepare: (doc) => {
+      const text = doc.querySelector('.media-grid-modal__text p');
+
+      text.textContent = 'Long. '.repeat(40);
+    },
+  });
+  const content = root.querySelector('.media-grid-modal__content');
+  const toggle = content.querySelector('.media-grid-modal__toggle-caption');
+
+  opener(1).click();
+
+  assert.equal(content.getAttribute('is-expanded'), 'false');
+  assert.equal(toggle.getAttribute('aria-expanded'), 'false');
+  assert.equal(toggle.style.display, 'inline', 'the + toggle is shown');
+
+  toggle.click();
+  assert.equal(content.getAttribute('is-expanded'), 'true');
+  assert.ok(document.body);
+});
