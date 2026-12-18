@@ -1,0 +1,169 @@
+@use '../../../00-tokens/tokens';
+@use '../../../01-atoms/atoms';
+
+// One crop shape for every image. The frame reserves the space, so the page
+// does not jump when an image loads.
+.media-slideshow {
+  --media-slideshow-ratio: 3 / 2;
+
+  @include tokens.spacing-page-section;
+}
+
+.media-slideshow__heading {
+  @include tokens.heading(h2);
+
+  margin-bottom: var(--spacing-page-section);
+}
+
+.media-slideshow__viewport {
+  position: relative;
+}
+
+// Slides stack in one grid cell and the inactive ones are hidden but stay in
+// the markup, so their images and captions remain in the page source.
+.media-slideshow__slides {
+  display: grid;
+}
+
+.media-slideshow__slide {
+  grid-area: 1 / 1;
+
+  &[data-media-slideshow-state='inactive'] {
+    visibility: hidden;
+  }
+}
+
+.media-slideshow__figure {
+  margin: 0;
+}
+
+.media-slideshow__frame {
+  aspect-ratio: var(--media-slideshow-ratio);
+  overflow: hidden;
+  @include tokens.paint-surface(var(--color-basic-black));
+}
+
+.media-slideshow__image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+// The block is a container, so the text row follows the block's own width and
+// not the viewport (it can sit in a half-width column).
+.media-slideshow__inner {
+  container-type: inline-size;
+}
+
+// The text row sits below the image, never on top of it. Narrow: count,
+// heading, caption in a stack. From 600px of block width the count moves to
+// the right of the heading and caption (the count is first in the markup, so
+// the row runs in reverse).
+.media-slideshow__text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--size-spacing-2);
+  margin-top: var(--size-spacing-4);
+
+  @container (min-width: 600px) {
+    flex-direction: row-reverse;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: var(--size-spacing-4);
+  }
+}
+
+.media-slideshow__caption {
+  min-width: 0;
+}
+
+.media-slideshow__caption-heading {
+  @include tokens.heading(h4);
+
+  // The heading shares a row with the count, so it starts at the row's top.
+  margin-top: 0;
+}
+
+// The controls cover the image area only: same ratio as the frame.
+.media-slideshow__controls {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  aspect-ratio: var(--media-slideshow-ratio);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  // 16px from the image edge; 8px when the block is under 400px wide. The
+  // block is a size container, so this follows its width, not the viewport.
+  padding: 0 var(--size-spacing-5);
+  pointer-events: none;
+
+  @container (max-width: 399.98px) {
+    padding: 0 var(--size-spacing-3);
+  }
+}
+
+.media-slideshow__control {
+  @include atoms.button-reset;
+
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: var(--size-click-target-minimum);
+  height: var(--size-click-target-minimum);
+  cursor: pointer;
+  border: 1px solid var(--color-gray-200);
+  @include tokens.paint-surface(var(--color-basic-white), background);
+
+  svg {
+    // The button is always white, so the chevron takes the theme's slot one
+    // color, which is dark enough on white in every global theme. Inheriting
+    // the section text color vanishes in dark themes.
+    fill: var(--color-slot-one);
+    width: 1.5rem;
+    height: 1.5rem;
+  }
+
+  // Two-tone ring, drawn inside the button so the image edge cannot clip it:
+  // Yale Blue at the edge, white inside it. The white ring holds on a Yale
+  // Blue section or a dark photo, where the blue alone disappears. The
+  // transparent outline keeps a ring in forced-colors mode.
+  &:focus-visible {
+    outline: var(--size-thickness-2) solid transparent;
+    box-shadow: inset 0 0 0 var(--size-thickness-4) var(--color-blue-yale),
+      inset 0 0 0 calc(var(--size-thickness-4) + var(--size-thickness-2))
+        var(--color-basic-white);
+  }
+
+  // At either end the button dims but stays focusable.
+  &[aria-disabled='true'] {
+    opacity: 0.45;
+    cursor: default;
+  }
+
+  &--previous svg {
+    transform: rotate(90deg);
+  }
+
+  &--next svg {
+    transform: rotate(-90deg);
+  }
+}
+
+.media-slideshow__count {
+  margin: 0;
+  flex: none;
+}
+
+// Slide changes are instant when the visitor asks for less motion.
+@media (prefers-reduced-motion: reduce) {
+  .media-slideshow__slide,
+  .media-slideshow__control {
+    transition: none;
+  }
+}
