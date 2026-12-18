@@ -190,6 +190,8 @@ $tile-item-component-themes: map.deep-get(tokens.$tokens, 'component-themes');
       right: 0;
       height: var(--border-thickness-6);
       width: 0;
+
+      /* link-halo: none needed - a thin hover underline along the tile edge; no text sits over it */
       @include tokens.paint-surface(var(--color-tile-animation-border));
 
       z-index: 1;
@@ -274,6 +276,7 @@ $tile-item-component-themes: map.deep-get(tokens.$tokens, 'component-themes');
   }
 
   &::before {
+    /* link-halo: none needed - translucent tint over the tile image, so no single solid colour is behind the text; tracked by the rendered check baseline */
     content: '';
     position: absolute;
     top: 0;
