@@ -45,6 +45,12 @@ const KNOWN_ES_MODULES = [
   // stays complete, and as the warning for whoever adds a modal library later:
   // it needs type: module too.
   'components/02-molecules/modal/yds-modal.js',
+  // The Media Grid and the Slideshow both import the shared gallery viewer
+  // (components/03-organisms/galleries/gallery-viewer), so Rollup hoists it into
+  // dist/assets/. Loaded by atomic's `gallery` library, which needs type: module
+  // for the Media Grid, and by the Slideshow's library.
+  'components/03-organisms/galleries/media-grid/yds-media-grid-interactive.js',
+  'components/03-organisms/galleries/media-slideshow/yds-media-slideshow.js',
 ];
 
 /**

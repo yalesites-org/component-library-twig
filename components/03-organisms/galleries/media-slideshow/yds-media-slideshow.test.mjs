@@ -52,7 +52,7 @@ test('every slide is a labeled group with its position', () => {
 test('the position is visible text', () => {
   assert.match(
     render(3),
-    /<p[^>]*media-slideshow__count[^>]*>\s*3 of 8\s*<\/p>/,
+    /<p[^>]*media-slideshow__count[^>]*>\s*<span class="visually-hidden">Image <\/span>3 of 8\s*<\/p>/,
   );
 });
 
@@ -66,7 +66,7 @@ test('each slide carries its own count in the row with its text', () => {
   // under 600px, and the row that puts the count on the right above it.
   assert.match(
     slide,
-    /<\/div>\s*<figcaption[^>]*media-slideshow__text[^>]*>\s*<p[^>]*media-slideshow__count[^>]*>\s*3 of 8\s*<\/p>[\s\S]*Heading 3[\s\S]*Caption 3/,
+    /<\/div>\s*<figcaption[^>]*media-slideshow__text[^>]*>\s*<p[^>]*media-slideshow__count[^>]*>\s*<span class="visually-hidden">Image <\/span>3 of 8\s*<\/p>[\s\S]*Heading 3[\s\S]*Caption 3/,
   );
 });
 
@@ -76,7 +76,10 @@ test('a slide with no heading or caption still shows its count', () => {
     namespaces,
     async: false,
   }).render({});
-  assert.match(out, /media-slideshow__count[^>]*>\s*1 of 1\s*</);
+  assert.match(
+    out,
+    /media-slideshow__count[^>]*>\s*<span class="visually-hidden">Image <\/span>1 of 1\s*</,
+  );
   assert.doesNotMatch(out, /media-slideshow__caption/);
 });
 
