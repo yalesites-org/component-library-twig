@@ -1,3 +1,5 @@
+import createGalleryViewer from '../gallery-viewer/gallery-viewer.mjs';
+
 Drupal.behaviors.mediaGridInteractive = {
   attach(context) {
     const mediaGrids = once(
@@ -5,11 +7,6 @@ Drupal.behaviors.mediaGridInteractive = {
       '.media-grid[data-media-grid-variation="interactive"]',
       context,
     );
-    const focusableElements =
-      'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])';
-    const body = document.querySelector('body');
-    const activeItemIndicator = 'data-media-grid-modal-item-active';
-    const ariaCurrent = 'aria-current';
 
     mediaGrids.forEach((grid) => {
       // Drupal re-runs attach when part of the page reloads (Layout Builder
@@ -31,70 +28,41 @@ Drupal.behaviors.mediaGridInteractive = {
       const pagerItems = grid.querySelectorAll(
         '.media-grid-modal__pager-item:not(.media-grid-modal__pager-item--total)',
       );
-      let activeIndex;
       let swipeStartX;
       let swipeEndX;
       // Captions that collapse behind the expand toggle. Their collapsed height
-      // is measured on first open (see toggleModalState), not at attach, because
+      // is measured on first open (see afterActivate below), not at attach, because
       // the modal is `display: none` while inactive and offsetHeight would read 0.
       const collapsibleCaptions = [];
 
       /**
-       * trapKeyboard
-       * @description traps keyboard focus when modal is active.
+       * expandCaption
+       * @description Expands a truncated caption, if it has a toggle.
+       * @param {Element} caption the modal caption to expand.
        */
-      const trapKeyboard = () => {
-        const focusableModalElements =
-          modal.querySelectorAll(focusableElements);
-        const firstFocusableElement = focusableModalElements[0];
-        const lastFocusableElement =
-          focusableModalElements[focusableModalElements.length - 1];
+      const expandCaption = (caption) => {
+        const toggle = caption.querySelector(
+          '.media-grid-modal__toggle-caption',
+        );
 
-        // Set initial focus inside modal when opened.
-        firstFocusableElement.focus();
-
-        modal.addEventListener('keydown', (e) => {
-          const isTabPressed = e.key === 'Tab' || e.keyCode === 9;
-
-          if (!isTabPressed) {
-            return;
-          }
-
-          if (e.shiftKey) {
-            if (document.activeElement === firstFocusableElement) {
-              e.preventDefault();
-
-              lastFocusableElement.focus();
-            }
-          } else if (document.activeElement === lastFocusableElement) {
-            e.preventDefault();
-
-            firstFocusableElement.focus();
-          }
-        });
+        // Only a caption long enough to have been truncated has a working
+        // toggle; a short one is already showing in full. Clicking it reuses
+        // the existing handler rather than duplicating its height bookkeeping.
+        if (toggle && toggle.getAttribute('aria-expanded') === 'false') {
+          toggle.click();
+        }
       };
 
-      /**
-       * toggleModalState
-       * @description toggleModalState toggles modal state.
-       * @param {Enumerator} currentState the current state the modal is in.
-       */
-      const toggleModalState = (currentState) => {
-        const newState = currentState === 'inactive' ? 'active' : 'inactive';
-
-        grid.setAttribute('data-media-grid-modal-state', newState);
-
-        // On close, set focus on the grid item that was just open in the modal.
-        if (newState === 'inactive') {
-          grid
-            .querySelector(`[data-media-grid-item="${activeIndex}"`)
-            .querySelector('button')
-            .focus();
-          body.removeAttribute('data-modal-active');
-        } else if (newState === 'active') {
-          // Now that the modal is displayed, measure each truncated caption's
-          // collapsed height once (offsetHeight is 0 while the modal is
-          // `display: none`, so this cannot be measured at attach time).
+      // The viewer (open/close, which image shows, focus) lives in
+      // ../gallery-viewer so another component can host it. This grid only
+      // wires its own clicks, keys and swipes to it. Image indexes are 1-based.
+      const viewer = createGalleryViewer({
+        root: grid,
+        itemCount,
+        // Now that the modal is displayed, measure each truncated caption's
+        // collapsed height once (offsetHeight is 0 while the modal is
+        // `display: none`, so this cannot be measured at attach time).
+        afterActivate: () => {
           collapsibleCaptions.forEach((caption) => {
             if (
               !caption.style.getPropertyValue('--modal-content-item-height')
@@ -105,53 +73,10 @@ Drupal.behaviors.mediaGridInteractive = {
               );
             }
           });
-          trapKeyboard();
-          body.setAttribute('data-modal-active', 'true');
-        }
-      };
-
-      /**
-       * indicateActivePager
-       * @description visually indicate active pager item.
-       */
-      const indicateActivePager = (index) => {
-        pagerItems.forEach((pagerItem, itemIndex) => {
-          pagerItem.removeAttribute(ariaCurrent);
-
-          if (index - 1 === itemIndex) {
-            pagerItem.setAttribute(ariaCurrent, true);
-          }
-        });
-      };
-
-      /**
-       * showSelectedItem
-       * @description showSelectedItem makes the selected item visible in the modal.
-       * @param {Number} index the item number of the item to show.
-       */
-      const showSelectedItem = (index) => {
-        activeIndex = index;
-
-        const modalItems = grid.querySelectorAll(
-          '[data-media-grid-modal-item]',
-        );
-        const activeModalItem = grid.querySelectorAll(
-          `[data-media-grid-modal-item="${index}"]`,
-        );
-
-        // Hide inactive items.
-        modalItems.forEach((modalItem) => {
-          modalItem.removeAttribute(activeItemIndicator);
-        });
-
-        // Show active item.
-        activeModalItem.forEach((activeItem) => {
-          activeItem.setAttribute(activeItemIndicator, true);
-        });
-
-        // Indicate active pager item.
-        indicateActivePager(activeIndex);
-      };
+        },
+        // A hash link can name a caption that is collapsed, so open it too.
+        onHashTarget: expandCaption,
+      });
 
       /**
        * toggleCaptions
@@ -270,16 +195,8 @@ Drupal.behaviors.mediaGridInteractive = {
       });
 
       /**
-       * handlePagerClick
-       * @description Supports pager navigation.
-       */
-      const handlePagerClick = (index) => {
-        showSelectedItem(index);
-      };
-
-      /**
        * handleItemClick
-       * @description Active modal on item click.
+       * @description Open the viewer on the clicked item.
        */
       const handleItemClick = (item) => {
         const index = Number(
@@ -287,40 +204,7 @@ Drupal.behaviors.mediaGridInteractive = {
             .closest('[data-media-grid-item]')
             .getAttribute('data-media-grid-item'),
         );
-        toggleModalState('inactive');
-        showSelectedItem(index);
-      };
-
-      /**
-       * closeModal
-       * @description Close the active modal.
-       */
-      const closeModal = () => {
-        toggleModalState('active');
-      };
-
-      /**
-       * navigateNext
-       * @description Navigate to the next item;
-       */
-      const navigateNext = () => {
-        if (activeIndex === itemCount) {
-          showSelectedItem(1);
-        } else {
-          showSelectedItem(activeIndex + 1);
-        }
-      };
-
-      /**
-       * navigatePrevious
-       * @description Navigate to the next item;
-       */
-      const navigatePrevious = () => {
-        if (activeIndex === 1) {
-          showSelectedItem(itemCount);
-        } else {
-          showSelectedItem(activeIndex - 1);
-        }
+        viewer.open(index);
       };
 
       /**
@@ -330,10 +214,10 @@ Drupal.behaviors.mediaGridInteractive = {
       const handleSwipe = () => {
         // If swipe left, navigate to the next item.
         if (swipeEndX < swipeStartX) {
-          navigateNext();
+          viewer.next();
           // If swipe right, navigate to the previous item.
         } else if (swipeEndX > swipeStartX) {
-          navigatePrevious();
+          viewer.previous();
         }
       };
 
@@ -386,7 +270,7 @@ Drupal.behaviors.mediaGridInteractive = {
       // Navigate to selected pager item.
       pagerItems.forEach((pagerItem, index) => {
         pagerItem.addEventListener('click', () => {
-          handlePagerClick(index + 1);
+          viewer.show(index + 1);
         });
       });
 
@@ -396,15 +280,15 @@ Drupal.behaviors.mediaGridInteractive = {
           switch (true) {
             // Close modal when the "close" button is clicked.
             case /--close/.test(control.className):
-              closeModal();
+              viewer.close();
               break;
             // Navigate to the previous item.
             case /--previous/.test(control.className):
-              navigatePrevious();
+              viewer.previous();
               break;
             // Navigate to the next item.
             case /--next/.test(control.className):
-              navigateNext();
+              viewer.next();
               break;
             default:
               break;
@@ -424,89 +308,11 @@ Drupal.behaviors.mediaGridInteractive = {
             e.target.classList.contains(className),
           )
         ) {
-          closeModal();
+          viewer.close();
         }
       });
 
-      /**
-       * expandCaption
-       * @description Expands a truncated caption, if it has a toggle.
-       * @param {Element} caption the modal caption to expand.
-       */
-      const expandCaption = (caption) => {
-        const toggle = caption.querySelector(
-          '.media-grid-modal__toggle-caption',
-        );
-
-        // Only a caption long enough to have been truncated has a working
-        // toggle; a short one is already showing in full. Clicking it reuses
-        // the existing handler rather than duplicating its height bookkeeping.
-        if (toggle && toggle.getAttribute('aria-expanded') === 'false') {
-          toggle.click();
-        }
-      };
-
-      /**
-       * openItemFromHash
-       * @description Opens the gallery item a URL fragment points at.
-       *
-       * Each caption heading carries a stable id derived from its paragraph,
-       * so a link can name one item - notably a Beacon citation pointing at
-       * the caption an answer came from. The caption sits behind both the
-       * modal and a collapse toggle, so landing the visitor on it takes all
-       * three steps a visitor would otherwise take by hand.
-       *
-       * @param {String} hash the URL fragment, including its leading '#'.
-       * @param {Node} scope the DOM the current attach is responsible for.
-       */
-      const openItemFromHash = (hash, scope) => {
-        const id = hash.replace(/^#/, '');
-
-        if (!id) return;
-
-        const target = document.getElementById(id);
-
-        if (!target || !grid.contains(target) || !scope.contains(target)) {
-          return;
-        }
-
-        const caption = target.closest('.media-grid-modal__content');
-
-        if (!caption) return;
-
-        const index = Number(
-          caption.getAttribute('data-media-grid-modal-item'),
-        );
-
-        if (!index) return;
-
-        grid.scrollIntoView({
-          behavior: window.matchMedia('(prefers-reduced-motion: reduce)')
-            .matches
-            ? 'auto'
-            : 'smooth',
-          block: 'start',
-        });
-
-        // Same path a click takes, so the dialog gets the same focus trap and
-        // the same focus restoration on close.
-        if (grid.getAttribute('data-media-grid-modal-state') !== 'active') {
-          toggleModalState('inactive');
-        }
-
-        showSelectedItem(index);
-        expandCaption(caption);
-
-        // Land focus on the heading the fragment names, which carries
-        // tabindex="-1" for it. Opening the modal already moves focus inside
-        // via trapKeyboard, but a hash arriving while the modal is *already*
-        // open only swaps the visible item - which hides whatever was
-        // focused and drops focus to the document. Focusing the heading
-        // covers both paths and puts the visitor on the cited caption.
-        target.focus({ preventScroll: true });
-      };
-
-      openItemFromHash(window.location.hash, context);
+      viewer.openFromHash(window.location.hash, context);
 
       // A hash can also arrive after load, from an in-page link or the
       // browser restoring one.
@@ -520,7 +326,7 @@ Drupal.behaviors.mediaGridInteractive = {
       // collectable once detached.
       const gridElement = grid;
 
-      gridElement.ysOpenFromHash = openItemFromHash;
+      gridElement.ysOpenFromHash = viewer.openFromHash;
 
       const root = document.documentElement;
 
@@ -553,17 +359,17 @@ Drupal.behaviors.mediaGridInteractive = {
             case 'Esc':
             case 'Escape':
               // Close modal on escape key press.
-              closeModal();
+              viewer.close();
               break;
             case 'Left':
             case 'ArrowLeft':
               // Navigate to the previous item.
-              navigatePrevious();
+              viewer.previous();
               break;
             case 'Right':
             case 'ArrowRight':
               // Navigate to the next item.
-              navigateNext();
+              viewer.next();
               break;
             default:
               return;
