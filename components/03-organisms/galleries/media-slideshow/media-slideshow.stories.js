@@ -8,11 +8,20 @@ const items = mediaGridData.media_grid__items.filter(
   (item) => item.image__src && item.image__srcset,
 );
 
+// Sample-data states for the image shown first. The select control maps each
+// label to a 1-based position.
+const positions = {
+  'First image': 1,
+  'Middle image': Math.ceil(items.length / 2),
+  'Last image': items.length,
+};
+
 /**
  * Storybook Definition.
  */
 export default {
   title: 'Organisms/Galleries/Slideshow',
+  tags: ['!dev'],
   parameters: {
     layout: 'fullscreen',
   },
@@ -21,31 +30,27 @@ export default {
       name: 'Gallery heading',
       type: 'string',
     },
-    current: {
-      name: 'Current image (1-based)',
-      control: { type: 'number', min: 1, max: items.length },
+    position: {
+      name: 'Image shown',
+      control: { type: 'select' },
+      options: Object.keys(positions),
+      mapping: positions,
     },
   },
   args: {
     slideshowHeading: mediaGridData.media_grid__heading,
-    current: 1,
+    position: 'First image',
   },
 };
 
-const render = ({ slideshowHeading, current }) =>
+export const Slideshow = ({ slideshowHeading, position }) =>
   mediaSlideshowTwig({
     media_slideshow__heading: slideshowHeading,
-    media_slideshow__current: current,
+    media_slideshow__current: position,
     media_grid__items: items,
   });
 
-export const FirstImage = render.bind({});
-FirstImage.args = { current: 1 };
-
-export const MiddleImage = render.bind({});
-MiddleImage.args = { current: Math.ceil(items.length / 2) };
-
-export const LastImage = render.bind({});
-LastImage.args = { current: items.length };
-
-export const Playground = render.bind({});
+// A fixed state for the docs page, hidden from the sidebar.
+export const MiddleImage = Slideshow.bind({});
+MiddleImage.args = { position: 'Middle image' };
+MiddleImage.tags = ['!dev'];

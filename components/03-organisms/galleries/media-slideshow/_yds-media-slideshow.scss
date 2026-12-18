@@ -95,8 +95,15 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 0 var(--size-spacing-4);
+
+  // 16px from the image edge; 8px when the block is under 400px wide. The
+  // block is a size container, so this follows its width, not the viewport.
+  padding: 0 var(--size-spacing-5);
   pointer-events: none;
+
+  @container (max-width: 399.98px) {
+    padding: 0 var(--size-spacing-3);
+  }
 }
 
 .media-slideshow__control {
