@@ -56,34 +56,6 @@
   @include tokens.paint-surface(var(--color-basic-black));
 }
 
-.media-slideshow__open {
-  @include atoms.button-reset;
-
-  position: relative;
-  display: block;
-  width: 100%;
-  height: 100%;
-  cursor: zoom-in;
-
-  // Same two-tone ring as the buttons, drawn inside so the frame cannot clip
-  // it. The image fills the button and would cover a ring on the button
-  // itself, so the ring is an overlay above the image.
-  &:focus-visible {
-    outline: none;
-
-    &::after {
-      content: '';
-      position: absolute;
-      inset: 0;
-      pointer-events: none;
-      outline: var(--size-thickness-2) solid transparent;
-      box-shadow: inset 0 0 0 var(--size-thickness-4) var(--color-blue-yale),
-        inset 0 0 0 calc(var(--size-thickness-4) + var(--size-thickness-2))
-          var(--color-basic-white);
-    }
-  }
-}
-
 .media-slideshow__image {
   display: block;
   width: 100%;

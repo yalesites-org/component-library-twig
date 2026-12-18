@@ -1,4 +1,4 @@
-// Behavior: moves the images and opens the full-screen viewer.
+// Behavior: moves the images.
 import './yds-media-slideshow';
 
 // Twig templates.

@@ -1,7 +1,7 @@
 {#
  # Gallery Slideshow: one large image at a time, moved by the visitor.
- # yds-media-slideshow.js moves the slides and opens the full-screen viewer
- # (the Gallery grid's modal, driven by ../gallery-viewer).
+ # yds-media-slideshow.js moves the slides. The image is plain content: it does
+ # not open the Gallery's full-screen viewer.
  #
  # Available Variables:
  # - media_slideshow__heading (optional): also names the carousel region
@@ -26,7 +26,6 @@
   'data-component-width': media_slideshow__width|default('site'),
   'aria-roledescription': 'carousel',
   'aria-label': media_slideshow__label,
-  'data-media-grid-modal-state': 'inactive',
 }) }}>
   <div {{ bem('inner', [], media_slideshow__base_class) }}>
     {% if media_slideshow__heading is not empty %}
@@ -44,19 +43,16 @@
             <figure {{ bem('figure', [], media_slideshow__base_class) }}>
               <div {{ bem('frame', [], media_slideshow__base_class) }}>
                 {% if item.image__src is not empty %}
-                  <button type="button" {{ bem('open', [], media_slideshow__base_class) }}>
-                    <img {{ bem('image', [], media_slideshow__base_class) }}
-                      src="{{ item.image__src }}"
-                      {% if item.image__srcset %}srcset="{{ item.image__srcset }}"{% endif %}
-                      sizes="{{ item.image__sizes|default('100vw') }}"
-                      alt="{{ item.image__alt }}"
-                      {% if item.image__width %}width="{{ item.image__width }}"{% endif %}
-                      {% if item.image__height %}height="{{ item.image__height }}"{% endif %}
-                      {% if not is_current %}loading="lazy"{% endif %}
-                      style="object-position: {{ item.image__focal_x|default(50) }}% {{ item.image__focal_y|default(50) }}%;"
-                    />
-                    <span class="visually-hidden">View full screen</span>
-                  </button>
+                  <img {{ bem('image', [], media_slideshow__base_class) }}
+                    src="{{ item.image__src }}"
+                    {% if item.image__srcset %}srcset="{{ item.image__srcset }}"{% endif %}
+                    sizes="{{ item.image__sizes|default('100vw') }}"
+                    alt="{{ item.image__alt }}"
+                    {% if item.image__width %}width="{{ item.image__width }}"{% endif %}
+                    {% if item.image__height %}height="{{ item.image__height }}"{% endif %}
+                    {% if not is_current %}loading="lazy"{% endif %}
+                    style="object-position: {{ item.image__focal_x|default(50) }}% {{ item.image__focal_y|default(50) }}%;"
+                  />
                 {% endif %}
               </div>
               {# Count first, so it leads when the row stacks and sits on the right when it does not. #}
@@ -95,9 +91,5 @@
         </button>
       </div>
     </div>
-  </div>
-  {# The Gallery grid's full-screen viewer, opened by selecting an image. #}
-  <div class="media-grid__modal" data-basic-theme="gray-700" aria-modal="true" role="dialog" aria-label="{{ media_slideshow__label }}">
-    {% include "@organisms/galleries/media-grid/_yds-media-grid-modal-item.twig" %}
   </div>
 </section>
