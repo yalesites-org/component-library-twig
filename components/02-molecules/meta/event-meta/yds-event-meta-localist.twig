@@ -4,6 +4,7 @@
  # - event_meta__date_end
  # - event_meta__format: Multiselect. Options are 'In-person', 'Virtual', or both.
  # - event_meta__address
+ # - event_meta__social_links: optional rendered share icons, shown under the title and date
  #}
 
 {# Split upcomign and past dates #}
@@ -217,6 +218,13 @@
             } %}
           {% endif %}
           </div>
+        </div>
+      {% endif %}
+
+      {# Share icons, when the host passes them, sit under the title and date like on posts #}
+      {% if event_meta__social_links %}
+        <div {{ bem('social-links', [], 'page-title') }}>
+          {{ event_meta__social_links }}
         </div>
       {% endif %}
     {% endblock %}
