@@ -1,0 +1,135 @@
+import { Meta, Canvas, Controls } from '@storybook/blocks';
+import * as Stories from './event-item.stories';
+import { twigPropsTable } from '../../../_storybook/twig-props-table.mdx';
+import componentProps from './event-item-props.yml';
+
+<Meta of={Stories} name="Overview" />
+
+# Event item
+
+One event in the Event Calendar. The **list** variant is for Compact month with list and the phone day list; the **in-day** variant sits inside a Day cell in the Full month grid. It reuses the Eyebrow label and Text link atoms.
+
+## Playground
+
+<div className="sb-contained-canvas">
+  <Canvas of={Stories.Playground} />
+</div>
+<Controls of={Stories.Playground} />
+
+## States
+
+### Upcoming
+
+<div className="sb-contained-canvas">
+  <Canvas of={Stories.Upcoming} />
+</div>
+
+### UpcomingInDay
+
+<div className="sb-contained-canvas">
+  <Canvas of={Stories.UpcomingInDay} />
+</div>
+
+### Past
+
+<div className="sb-contained-canvas">
+  <Canvas of={Stories.Past} />
+</div>
+
+### PastInDay
+
+<div className="sb-contained-canvas">
+  <Canvas of={Stories.PastInDay} />
+</div>
+
+### Today
+
+<div className="sb-contained-canvas">
+  <Canvas of={Stories.Today} />
+</div>
+
+### TodayInDay
+
+<div className="sb-contained-canvas">
+  <Canvas of={Stories.TodayInDay} />
+</div>
+
+### Hover
+
+<div className="sb-contained-canvas">
+  <Canvas of={Stories.Hover} />
+</div>
+
+### HoverInDay
+
+<div className="sb-contained-canvas">
+  <Canvas of={Stories.HoverInDay} />
+</div>
+
+### Focus
+
+<div className="sb-contained-canvas">
+  <Canvas of={Stories.Focus} />
+</div>
+
+### FocusInDay
+
+<div className="sb-contained-canvas">
+  <Canvas of={Stories.FocusInDay} />
+</div>
+
+### NoPlace
+
+<div className="sb-contained-canvas">
+  <Canvas of={Stories.NoPlace} />
+</div>
+
+### NoPlaceInDay
+
+<div className="sb-contained-canvas">
+  <Canvas of={Stories.NoPlaceInDay} />
+</div>
+
+### NoSpeaker
+
+<div className="sb-contained-canvas">
+  <Canvas of={Stories.NoSpeaker} />
+</div>
+
+### NoSpeakerInDay
+
+<div className="sb-contained-canvas">
+  <Canvas of={Stories.NoSpeakerInDay} />
+</div>
+
+### LongTitle
+
+<div className="sb-contained-canvas">
+  <Canvas of={Stories.LongTitle} />
+</div>
+
+### LongTitleInDay
+
+<div className="sb-contained-canvas">
+  <Canvas of={Stories.LongTitleInDay} />
+</div>
+
+## Properties
+
+### Optional Properties
+
+{twigPropsTable(componentProps, 'optional')}
+
+## Technical Specifications
+
+- **Atomic Level**: Molecule
+- **Template**: `yds-event-item.twig`
+- **Styles**: `_yds-event-item.scss`
+- **Rules**: tokens only, no color props, states are props, the parent sets outer margin and width
+
+### Accessibility
+
+- The link text is the full title in both variants. The in-day title clamps to two lines with an ellipsis, visually only.
+- In the in-day variant the category, the speaker and "past event" are visually hidden text after the link.
+- A past title is Gray 600 (6.48:1), regular weight, with no icon.
+- Focus shows a 2px Medium Blue ring with a 2px offset. Hover motion is off with reduced motion.
