@@ -1,7 +1,7 @@
 {#
  # Gallery Slideshow: one large image at a time, moved by the visitor.
- # This slice is static markup. The buttons are labeled but do nothing until
- # the behavior slice (YaleSites-Internal#2015) adds JavaScript.
+ # yds-media-slideshow.js moves the slides. The image is plain content: it does
+ # not open the Gallery's full-screen viewer.
  #
  # Available Variables:
  # - media_slideshow__heading (optional): also names the carousel region
@@ -36,10 +36,10 @@
       } %}
     {% endif %}
     <div {{ bem('viewport', [], media_slideshow__base_class) }}>
-      <div {{ bem('slides', [], media_slideshow__base_class) }} aria-live="polite">
+      <div {{ bem('slides', [], media_slideshow__base_class) }} aria-live="polite" style="--media-slideshow-current: {{ media_slideshow__current }};">
         {% for item in media_slideshow__items %}
           {% set is_current = loop.index == media_slideshow__current %}
-          <div {{ bem('slide', [], media_slideshow__base_class) }} role="group" aria-roledescription="slide" aria-label="{{ loop.index }} of {{ media_slideshow__total }}" data-media-slideshow-slide="{{ loop.index }}" data-media-slideshow-state="{{ is_current ? 'active' : 'inactive' }}"{% if not is_current %} aria-hidden="true"{% endif %}>
+          <div {{ bem('slide', [], media_slideshow__base_class) }} role="group" aria-roledescription="slide" aria-label="{{ loop.index }} of {{ media_slideshow__total }}" data-media-slideshow-slide="{{ loop.index }}" style="--media-slideshow-index: {{ loop.index }};" data-media-slideshow-state="{{ is_current ? 'active' : 'inactive' }}"{% if not is_current %} aria-hidden="true"{% endif %}>
             <figure {{ bem('figure', [], media_slideshow__base_class) }}>
               <div {{ bem('frame', [], media_slideshow__base_class) }}>
                 {% if item.image__src is not empty %}
@@ -57,7 +57,7 @@
               </div>
               {# Count first, so it leads when the row stacks and sits on the right when it does not. #}
               <figcaption {{ bem('text', [], media_slideshow__base_class) }}>
-                <p {{ bem('count', [], media_slideshow__base_class) }}>{{ loop.index }} of {{ media_slideshow__total }}</p>
+                <p {{ bem('count', [], media_slideshow__base_class) }}><span class="visually-hidden">Image </span>{{ loop.index }} of {{ media_slideshow__total }}</p>
                 {% if item.media_grid__modal__heading or item.media_grid__modal__text %}
                   <div {{ bem('caption', [], media_slideshow__base_class) }}>
                     {% if item.media_grid__modal__heading %}

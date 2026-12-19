@@ -20,16 +20,26 @@
 }
 
 // Slides stack in one grid cell and the inactive ones are hidden but stay in
-// the markup, so their images and captions remain in the page source.
+// the markup, so their images and captions remain in the page source. Each
+// slide sits one block-width away per step from the current one, so a change
+// slides the old image out and the new one in over 250ms. The index and the
+// current image are set in the markup and kept current by the behavior.
 .media-slideshow__slides {
   display: grid;
+  overflow: hidden;
 }
 
 .media-slideshow__slide {
   grid-area: 1 / 1;
+  transform: translateX(
+    calc((var(--media-slideshow-index) - var(--media-slideshow-current)) * 100%)
+  );
+  transition: transform 250ms ease, visibility 0s;
 
+  // Hidden only once it has slid out of view, so it is not cut off mid-slide.
   &[data-media-slideshow-state='inactive'] {
     visibility: hidden;
+    transition: transform 250ms ease, visibility 0s linear 250ms;
   }
 }
 
@@ -37,9 +47,12 @@
   margin: 0;
 }
 
+// A finger moving sideways swipes the image; moving up or down still scrolls
+// the page.
 .media-slideshow__frame {
   aspect-ratio: var(--media-slideshow-ratio);
   overflow: hidden;
+  touch-action: pan-y;
   @include tokens.paint-surface(var(--color-basic-black));
 }
 
@@ -163,6 +176,7 @@
 // Slide changes are instant when the visitor asks for less motion.
 @media (prefers-reduced-motion: reduce) {
   .media-slideshow__slide,
+  .media-slideshow__slide[data-media-slideshow-state],
   .media-slideshow__control {
     transition: none;
   }

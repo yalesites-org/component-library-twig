@@ -1,3 +1,6 @@
+// Behavior: moves the images.
+import './yds-media-slideshow';
+
 // Twig templates.
 import mediaSlideshowTwig from './yds-media-slideshow.twig';
 

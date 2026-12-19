@@ -5,7 +5,7 @@ import * as MediaSlideshowStories from './media-slideshow.stories';
 
 # Gallery Slideshow
 
-The Gallery Slideshow shows one large image at a time, moved by the visitor with Previous and Next buttons. It takes the same items as the Gallery grid. This slice is static markup and styles: the buttons are labeled but do nothing until the behavior slice adds JavaScript.
+The Gallery Slideshow shows one large image at a time, moved by the visitor with the Previous and Next buttons, the Left and Right arrow keys, or a swipe. It takes the same items as the Gallery grid. It stops at the first and last image and never wraps. The image is plain content: selecting it does nothing, and the Slideshow has no full-screen viewer.
 
 ## Interactive Preview
 
@@ -73,12 +73,16 @@ With an image in the middle of the set, both buttons are at full strength. At th
 - **Atomic Level**: Organism
 - **Template**: `yds-media-slideshow.twig`
 - **Styles**: `_yds-media-slideshow.scss`
+- **Behavior**: `yds-media-slideshow.js` (`Drupal.behaviors.mediaSlideshow`)
 
 ### Accessibility
 
 - The section is a carousel region named by the heading, and each slide is a labeled group ("3 of 10").
 - Previous and Next are real buttons with text labels. The end button is `aria-disabled` rather than removed.
-- Keyboard focus shows a two-tone ring (Yale Blue outside, white inside) that holds on photos and dark sections.
+- The Previous and Next buttons show a two-tone keyboard focus ring (Yale Blue outside, white inside) that holds on photos and dark sections.
+- Each slide's count reads "Image 3 of 8" to screen readers (a visually hidden "Image" before the visible "3 of 8") and sits in a polite live region.
+- Left and Right arrow keys move the image when focus is in the carousel.
+- Slides move over 250ms, and are instant when the visitor's device asks for reduced motion.
 - There is no autoplay. Images change only when the visitor acts.
 
 ### Responsive Behavior
