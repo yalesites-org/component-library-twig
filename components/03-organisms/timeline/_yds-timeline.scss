@@ -65,6 +65,15 @@ $-narrow-max: 40rem;
   }
 }
 
+// The line is decorative, but the handoff kept it at 3:1 or better everywhere.
+// Slot three on Four and slot two on Six measure 2.16:1 against their
+// surface, so those two use the section foreground (white on Four,
+// Gray 800 on Six).
+[data-section-theme='four'] .timeline,
+[data-section-theme='six'] .timeline {
+  --timeline-line: var(--color-section-foreground);
+}
+
 .timeline__inner {
   container: timeline / inline-size;
 }

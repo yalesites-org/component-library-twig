@@ -58,9 +58,17 @@ $-ring-width: 4px;
     color: var(--color-heading);
   }
 
+  // A small uppercase sans label above the serif title (the handoff mockup),
+  // though it sits inside the h3 so the pair reads as one heading.
   &__date {
+    @include tokens.body-s;
+
     display: block;
+    margin-block-end: var(--size-spacing-2);
     color: var(--timeline-accent);
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
   }
 
   &__title {
