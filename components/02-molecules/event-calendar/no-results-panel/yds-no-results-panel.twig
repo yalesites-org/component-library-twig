@@ -1,0 +1,31 @@
+{#
+ # Event Calendar no-results panel: replaces the event list when a search or
+ # filter matches nothing. A heading, one line of help, and a Clear search
+ # Button (the Views block button).
+ #
+ # Available Variables:
+ # - no_results_panel__month: month named in the help text, e.g. "October".
+ #   Default "this month".
+ # - no_results_panel__heading_level: 2 to 6. Default 2.
+ # - no_results_panel__clear_url: where the Clear search Button goes. Default #.
+ #
+ # One state. The parent sets outer margin and width; this part never does.
+ #}
+
+{% set no_results_panel__base_class = 'no-results-panel' %}
+{% set no_results_panel__heading_level = no_results_panel__heading_level in [2, 3, 4, 5, 6] ? no_results_panel__heading_level : 2 %}
+
+<div {{ add_attributes({
+  'class': bem(no_results_panel__base_class),
+}) }}>
+  <h{{ no_results_panel__heading_level }} {{ bem('heading', [], no_results_panel__base_class) }}>No events match your search</h{{ no_results_panel__heading_level }}>
+  <p {{ bem('text', [], no_results_panel__base_class) }}>Try a different word, or remove a filter. Clear your search to see every event in {{ no_results_panel__month|default('this month') }}.</p>
+  <div {{ bem('action', [], no_results_panel__base_class) }}>
+    {% include '@atoms/controls/cta/yds-cta.twig' with {
+      cta__element: 'a',
+      cta__href: no_results_panel__clear_url|default('#'),
+      cta__content: 'Clear search',
+      cta__component_theme: 'one',
+    } only %}
+  </div>
+</div>
