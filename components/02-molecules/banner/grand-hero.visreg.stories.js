@@ -29,7 +29,7 @@ export default {
   },
 };
 
-const renderGrandHero = (bgColor, overlay = 'full') =>
+const renderGrandHero = (bgColor, overlay = 'full', ctaType = 'links') =>
   grandHeroTwig({
     ...imageData.responsive_images['16x9'],
     grand_hero__heading: bannerData.banner__heading,
@@ -42,6 +42,7 @@ const renderGrandHero = (bgColor, overlay = 'full') =>
     grand_hero__overlay_variation: overlay,
     grand_hero__size: 'full',
     grand_hero__video: 'false',
+    grand_hero__cta_type: ctaType,
   });
 
 /**
@@ -53,6 +54,18 @@ export const OverlayVariations = () =>
     (overlay) => renderGrandHero('one', overlay),
     ['full', 'contained', 'contained-narrow'],
     'Overlay Variations',
+    '',
+    'Overlay Variation',
+  );
+
+/**
+ * The Buttons option for the calls to action, on each overlay position.
+ */
+export const ButtonVariations = () =>
+  createVariations(
+    (overlay) => renderGrandHero('one', overlay, 'buttons'),
+    ['full', 'contained', 'contained-narrow'],
+    'Button Variations',
     '',
     'Overlay Variation',
   );
@@ -77,6 +90,17 @@ const renderGlobalTheme = () => `
       }),
     componentThemes,
     'All Grand Hero Theme Variations',
+    '',
+    'Grand Hero Theme',
+  )}
+  ${createThemeVariations(
+    (theme) =>
+      createSectionWrapper('one', renderGrandHero(theme, 'full', 'buttons'), {
+        width: 'site',
+        primaryWidth: '100%',
+      }),
+    componentThemes,
+    'All Grand Hero Theme Variations with Buttons',
     '',
     'Grand Hero Theme',
   )}

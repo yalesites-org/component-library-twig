@@ -131,3 +131,18 @@ videoPlayback:
   labels:
     loop: 'Loop continuously'
     once: 'Play once and stop'
+
+ctaType:
+  twigProp: grand_hero__cta_type
+  name: Calls to Action Style
+  type: select
+  required: false
+  description: 'How the calls to action render: links (text links with a chevron) or buttons (the first as a filled button, the second as an outline button).'
+  default: links
+  options:
+    - links
+    - buttons
+  control: select
+  labels:
+    links: 'Links'
+    buttons: 'Buttons'

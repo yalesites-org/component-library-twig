@@ -75,6 +75,19 @@ Existing banners default to `loop`, so nothing changes unless editors choose Pla
   <Canvas of={GrandHeroStories.GrandHeroBannerPlayOnce} />
 </div>
 
+## Calls to Action Style
+
+The `grand_hero__cta_type` property chooses how the calls to action render. In Drupal, this is exposed as the **Calls to Action Style** field on the block form.
+
+- **`links`** (default): Text links with a chevron.
+- **`buttons`**: The first call to action is a filled button and the second is an outline button. Button colors come from the Grand Hero's own text and background, so they keep the same contrast as the hero copy in every theme.
+
+Existing banners default to `links`, so nothing changes unless editors choose Buttons.
+
+<div className="sb-full-bleed-canvas">
+  <Canvas of={GrandHeroStories.GrandHeroBannerButtons} />
+</div>
+
 ## Technical Specifications
 
 - **Atomic Level**: Molecule
