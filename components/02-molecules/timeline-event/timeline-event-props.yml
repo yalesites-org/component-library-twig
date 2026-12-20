@@ -1,0 +1,42 @@
+# timeline-event-props.yml
+#
+# Timeline event component property definitions.
+# Single source of truth for Storybook controls.
+
+date:
+  twigProp: timeline_event__date
+  name: Date
+  type: string
+  required: true
+  description: Free-text date label, such as "Fall 2016" or "1950s".
+  default: '1950s'
+  control: text
+
+heading:
+  twigProp: timeline_event__heading
+  name: Heading
+  type: string
+  required: false
+  description: >
+    Event heading. Optional. With none, the h3 holds only the date.
+  default: 'A rooftop telescope opens to students'
+  control: text
+
+content:
+  twigProp: timeline_event__content
+  name: Body
+  type: string
+  required: false
+  description: Body text of the event.
+  control: text
+
+collapsible:
+  twigProp: timeline_event__collapsible
+  name: Collapsible
+  type: boolean
+  required: false
+  description: >
+    Wrap the heading in a toggle button and the body in a collapsible panel.
+    The Timeline organism sets this for the Vertical + collapsed layout.
+  default: false
+  control: boolean

@@ -1,0 +1,266 @@
+@use '../../00-tokens/tokens';
+@use '../../00-tokens/functions/map';
+@use '../../01-atoms/atoms';
+
+$global-timeline-themes: map.deep-get(tokens.$tokens, 'global-themes');
+
+// Where a dark surface is. The handoff names Gray 700, Gray 800, Blue Yale
+// and component themes One to Four. Of those, this library paints a section
+// with `data-section-theme` one, three and four (white copy). Anything else
+// that paints dark opts in with `data-timeline-surface='dark'` on the block.
+$-dark-surface-selectors: (
+  "[data-section-theme='one'] .timeline",
+  "[data-section-theme='three'] .timeline",
+  "[data-section-theme='four'] .timeline",
+  ".timeline[data-timeline-surface='dark']"
+);
+
+// Cards in the Horizontal layout.
+$-card-width: 19rem;
+$-card-gap: 2rem;
+
+// Below this block width (about 640px) Horizontal shows as Vertical.
+$-horizontal-min: 40rem;
+
+// Below this block width the Vertical layout tightens up.
+$-narrow-max: 40rem;
+
+.timeline {
+  @include tokens.spacing-page-section;
+
+  // Global themes: set color slots for each theme, name-spaced to this block.
+  @each $globalTheme, $value in $global-timeline-themes {
+    [data-global-theme='#{$globalTheme}'] & {
+      --color-slot-one: var(--global-themes-#{$globalTheme}-colors-slot-one);
+      --color-slot-two: var(--global-themes-#{$globalTheme}-colors-slot-two);
+      --color-slot-three: var(
+        --global-themes-#{$globalTheme}-colors-slot-three
+      );
+    }
+  }
+
+  // Two properties carry every color decision, so a dark surface is one rule.
+  --timeline-accent: var(--color-slot-one);
+  --timeline-line: var(--color-slot-two);
+  --timeline-divider: var(--color-gray-300);
+  --timeline-focus: var(--color-blue-medium);
+  --timeline-status: var(--color-gray-600);
+  --timeline-control-disabled: var(--color-gray-400);
+
+  // Gray 200 is too dark for the light divider and disabled arrows.
+  [data-section-theme='two'] & {
+    --timeline-divider: var(--color-gray-500);
+    --timeline-control-disabled: var(--color-gray-500);
+  }
+}
+
+@each $selector in $-dark-surface-selectors {
+  #{$selector} {
+    --timeline-accent: var(--color-basic-white);
+    --timeline-line: var(--color-slot-three);
+    --timeline-divider: rgb(255 255 255 / 40%);
+    --timeline-focus: var(--color-basic-white);
+    --timeline-status: var(--color-basic-white);
+    --timeline-control-disabled: rgb(255 255 255 / 40%);
+  }
+}
+
+.timeline__inner {
+  container: timeline / inline-size;
+}
+
+.timeline__header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--size-spacing-5);
+  margin-block-end: var(--size-spacing-9);
+}
+
+.timeline__intro {
+  flex: 1 1 20rem;
+}
+
+.timeline__heading {
+  @include tokens.heading(h2);
+
+  margin: 0;
+  color: var(--color-heading);
+}
+
+.timeline__content {
+  @include tokens.body-default;
+
+  margin-block-start: var(--size-spacing-4);
+  color: var(--color-section-foreground, var(--color-text));
+
+  > :first-child {
+    margin-block-start: 0;
+  }
+
+  > :last-child {
+    margin-block-end: 0;
+  }
+}
+
+// Controls are revealed by the behavior (they carry `hidden` until then).
+.timeline__controls,
+.timeline__slide-controls {
+  display: flex;
+  align-items: center;
+  gap: var(--size-spacing-4);
+
+  &[hidden] {
+    display: none;
+  }
+}
+
+.timeline__toggle-all {
+  @include atoms.button-reset;
+  @include tokens.body-s;
+
+  padding: var(--size-spacing-3) var(--size-spacing-5);
+  border: var(--border-thickness-1, 1px) solid var(--timeline-accent);
+  color: var(--timeline-accent);
+  cursor: pointer;
+
+  &:focus-visible {
+    outline: 2px solid var(--timeline-focus);
+    outline-offset: 2px;
+  }
+}
+
+.timeline__status {
+  @include tokens.body-s;
+
+  color: var(--timeline-status);
+  margin-inline-end: var(--size-spacing-3);
+}
+
+.timeline__previous,
+.timeline__next {
+  @include atoms.button-reset;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 2.75rem;
+  block-size: 2.75rem;
+  border: var(--border-thickness-1, 1px) solid var(--timeline-accent);
+  border-radius: 50%;
+  color: var(--timeline-accent);
+  cursor: pointer;
+
+  &:focus-visible {
+    outline: 2px solid var(--timeline-focus);
+    outline-offset: 2px;
+  }
+
+  &:disabled {
+    border-color: var(--timeline-control-disabled);
+    color: var(--timeline-control-disabled);
+    cursor: default;
+  }
+}
+
+.timeline__icon {
+  inline-size: 1.25rem;
+  block-size: 1.25rem;
+  fill: currentcolor;
+}
+
+.timeline__previous .timeline__icon {
+  transform: rotate(90deg);
+}
+
+.timeline__next .timeline__icon {
+  transform: rotate(-90deg);
+}
+
+.timeline__list {
+  --timeline-event-inset: var(--size-spacing-9);
+  --timeline-event-gap: var(--size-spacing-10);
+
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.timeline__toggle-all-text {
+  display: inline;
+}
+
+// Expanded panels animate nothing by default; an open panel is simply shown.
+.timeline__viewport {
+  inline-size: 100%;
+}
+
+// Narrow block: tighter inset, gap and dot, in every layout.
+@container timeline (max-width: #{$-narrow-max}) {
+  .timeline__list {
+    --timeline-event-inset: var(--size-spacing-7);
+    --timeline-event-gap: var(--size-spacing-8);
+  }
+
+  .timeline-event {
+    --timeline-dot-size: 0.875rem;
+  }
+}
+
+// Horizontal: cards on a horizontal line, a few at a time. Below the minimum
+// width the rules above apply and the arrows stay hidden.
+@container timeline (min-width: #{$-horizontal-min}) {
+  .timeline[data-timeline-layout='horizontal'] {
+    .timeline__viewport {
+      overflow: hidden;
+
+      // Room for the dot's ring above the cards.
+      padding-block-start: var(--size-spacing-2);
+    }
+
+    .timeline__list {
+      --timeline-index: 0;
+
+      display: flex;
+      align-items: flex-start;
+      gap: $-card-gap;
+      transform: translateX(
+        calc(var(--timeline-index) * -1 * (#{$-card-width} + #{$-card-gap}))
+      );
+      transition: transform 0.4s ease;
+
+      @media (prefers-reduced-motion: reduce) {
+        transition: none;
+      }
+    }
+
+    .timeline-event {
+      flex: 0 0 $-card-width;
+      inline-size: $-card-width;
+      padding-inline-start: 0;
+      padding-block-start: var(--size-spacing-7);
+      padding-block-end: 0;
+
+      &__marker {
+        inset-block-start: 0;
+      }
+
+      // The line runs from the dot across the gap to the next card's dot.
+      &:not(:last-child)::after {
+        inset-block-start: calc(var(--timeline-dot-size) / 2 - 1px);
+        inset-block-end: auto;
+        inset-inline-start: calc(var(--timeline-dot-size) + 4px);
+        inline-size: calc(
+          100% + #{$-card-gap} - var(--timeline-dot-size) - 8px
+        );
+        border-inline-start: 0;
+        border-block-start: 2px solid var(--timeline-line);
+      }
+
+      &__image {
+        max-inline-size: none;
+      }
+    }
+  }
+}

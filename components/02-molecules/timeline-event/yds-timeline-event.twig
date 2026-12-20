@@ -1,0 +1,79 @@
+{#
+ # One event in a Timeline: a decorative dot and line, a date, a heading,
+ # body text and an optional image.
+ #
+ # Available Variables:
+ # - timeline_event__date: free-text date label, for example "Fall 2016"
+ # - timeline_event__heading: event heading (optional; with none, the <h3>
+ #   holds only the date so heading navigation still reads each event)
+ # - timeline_event__content: body text (HTML)
+ # - timeline_event__image: pre-rendered image markup (optional)
+ # - timeline_event__collapsible: (boolean) wrap the heading in a toggle button
+ #   and the body in a collapsible panel. The markup renders open; the
+ #   timeline behavior collapses it once JavaScript runs, so the content is
+ #   still readable without JavaScript.
+ # - timeline_event__id: unique id used to pair the toggle with its panel
+ #   (required when collapsible)
+ #
+ # The date is plain text in a <span>, not <time>: it is free text and
+ # <time datetime> needs a machine date.
+ #}
+
+{% set timeline_event__base_class = 'timeline-event' %}
+{% set timeline_event__id = timeline_event__id|default('timeline-event-' ~ random()) %}
+
+{% set timeline_event__attributes = timeline_event__attributes|default({}) %}
+{% set timeline_event__attributes = timeline_event__attributes|merge({
+  class: bem(timeline_event__base_class, timeline_event__modifiers),
+}) %}
+
+{% set timeline_event__heading_content %}
+  <span {{ bem('date', [], timeline_event__base_class) }}>{{ timeline_event__date }}</span>
+  {% if timeline_event__heading is not empty %}
+    <span {{ bem('title', [], timeline_event__base_class) }}>{{ timeline_event__heading }}</span>
+  {% endif %}
+{% endset %}
+
+<li {{ add_attributes(timeline_event__attributes) }}>
+  <span {{ bem('marker', [], timeline_event__base_class) }} aria-hidden="true"></span>
+  <div {{ bem('inner', [], timeline_event__base_class) }}>
+    {% if timeline_event__collapsible %}
+      <h3 {{ bem('heading', [], timeline_event__base_class) }}>
+        <button
+          type="button"
+          {{ bem('toggle', [], timeline_event__base_class) }}
+          aria-expanded="true"
+          aria-controls="{{ timeline_event__id }}-panel">
+          <span {{ bem('toggle-text', [], timeline_event__base_class) }}>{{ timeline_event__heading_content }}</span>
+          {% include "@atoms/images/icons/_yds-icon.twig" with {
+            icon__name: 'angle-down',
+            icon__blockname: timeline_event__base_class,
+            icon__decorative: true,
+          } %}
+        </button>
+      </h3>
+      <div
+        id="{{ timeline_event__id }}-panel"
+        {{ bem('panel', [], timeline_event__base_class) }}>
+        <div {{ bem('body', [], timeline_event__base_class) }}>
+          {% if timeline_event__content is not empty %}
+            <div {{ bem('content', [], timeline_event__base_class) }}>{{ timeline_event__content }}</div>
+          {% endif %}
+          {% if timeline_event__image is not empty %}
+            <div {{ bem('image', [], timeline_event__base_class) }}>{{ timeline_event__image }}</div>
+          {% endif %}
+        </div>
+      </div>
+    {% else %}
+      <h3 {{ bem('heading', [], timeline_event__base_class) }}>{{ timeline_event__heading_content }}</h3>
+      <div {{ bem('body', [], timeline_event__base_class) }}>
+        {% if timeline_event__content is not empty %}
+          <div {{ bem('content', [], timeline_event__base_class) }}>{{ timeline_event__content }}</div>
+        {% endif %}
+        {% if timeline_event__image is not empty %}
+          <div {{ bem('image', [], timeline_event__base_class) }}>{{ timeline_event__image }}</div>
+        {% endif %}
+      </div>
+    {% endif %}
+  </div>
+</li>

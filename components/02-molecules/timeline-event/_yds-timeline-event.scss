@@ -1,0 +1,144 @@
+@use '../../00-tokens/tokens';
+@use '../../01-atoms/atoms';
+
+// One event in a Timeline: a decorative dot and line beside a date, a heading,
+// body text and an optional image.
+// -
+// Colors come from two properties the Timeline organism sets, so a dark
+// surface swaps them in one rule: `--timeline-accent` (dot, date, chevron)
+// and `--timeline-line`. Sizes come from `--timeline-*` properties too, so the
+// narrow-block fallback and the Horizontal layout re-size every event from the
+// organism without this file knowing which layout it is in.
+
+$-dot-size: 1rem;
+$-line-width: 2px;
+$-ring-width: 4px;
+
+.timeline-event {
+  --timeline-dot-size: #{$-dot-size};
+
+  position: relative;
+  padding-inline-start: var(--timeline-event-inset, var(--size-spacing-9));
+  padding-block-end: var(--timeline-event-gap, var(--size-spacing-10));
+  list-style: none;
+
+  &:last-child {
+    padding-block-end: 0;
+  }
+
+  // The dot sits on the first line of the heading.
+  &__marker {
+    position: absolute;
+    inset-block-start: 0.35rem;
+    inset-inline-start: 0;
+    inline-size: var(--timeline-dot-size);
+    block-size: var(--timeline-dot-size);
+    border-radius: 50%;
+    box-shadow: 0 0 0 $-ring-width var(--color-background, #fff);
+
+    @include tokens.paint-surface(var(--timeline-accent));
+  }
+
+  // The line runs from the bottom of one dot to the top of the next. It is a
+  // border, so it paints no background.
+  &:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    inset-block-start: calc(0.35rem + var(--timeline-dot-size) + $-ring-width);
+    inset-block-end: $-ring-width;
+    inset-inline-start: calc((var(--timeline-dot-size) - #{$-line-width}) / 2);
+    border-inline-start: $-line-width solid var(--timeline-line);
+    pointer-events: none;
+  }
+
+  &__heading {
+    @include tokens.heading(h3);
+
+    margin: 0;
+    color: var(--color-heading);
+  }
+
+  &__date {
+    display: block;
+    color: var(--timeline-accent);
+  }
+
+  &__title {
+    display: block;
+  }
+
+  &__body {
+    margin-block-start: var(--size-spacing-4);
+    color: var(--color-section-foreground, var(--color-text));
+  }
+
+  &__content {
+    @include tokens.body-default;
+
+    > :first-child {
+      margin-block-start: 0;
+    }
+
+    > :last-child {
+      margin-block-end: 0;
+    }
+  }
+
+  &__image {
+    margin-block-start: var(--size-spacing-5);
+    max-inline-size: 40rem;
+
+    img {
+      display: block;
+      inline-size: 100%;
+      block-size: auto;
+      aspect-ratio: 3 / 2;
+      object-fit: cover;
+    }
+  }
+
+  // Collapsible event (Vertical + collapsed). The heading is a button.
+  &__toggle {
+    @include atoms.button-reset;
+
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: var(--size-spacing-5);
+    inline-size: 100%;
+    padding-block-end: var(--size-spacing-4);
+    border-block-end: var(--border-thickness-1, 1px) solid
+      var(--timeline-divider);
+    color: inherit;
+    font: inherit;
+    text-align: start;
+    cursor: pointer;
+
+    &:focus-visible {
+      outline: 2px solid var(--timeline-focus);
+      outline-offset: 2px;
+    }
+  }
+
+  &__toggle-text {
+    flex: 1 1 auto;
+  }
+
+  &__icon {
+    flex: 0 0 auto;
+    inline-size: 1.25rem;
+    block-size: 1.25rem;
+    margin-block-start: 0.2em;
+    color: var(--timeline-accent);
+    fill: currentcolor;
+    transition: transform 0.2s ease;
+
+    @media (prefers-reduced-motion: reduce) {
+      transition: none;
+    }
+  }
+
+  &__toggle[aria-expanded='true'] &__icon {
+    transform: rotate(180deg);
+  }
+}
