@@ -1,0 +1,102 @@
+{#
+ # Timeline: a block heading, optional intro and an ordered list of dated
+ # events, in three layouts.
+ #
+ # Available Variables:
+ # - timeline__heading (required): block heading, an <h2>
+ # - timeline__content: intro text (HTML)
+ # - timeline__layout: vertical (default), collapsed, horizontal
+ # - timeline__items: list of events, each with
+ #   - timeline__item__date (required)
+ #   - timeline__item__heading
+ #   - timeline__item__content
+ #   - timeline__item__image (pre-rendered image markup)
+ # - timeline__id: unique id for the heading (random by default)
+ #
+ # Available Blocks:
+ # - timeline__items_block
+ #
+ # Markup is the same <ol> at every width. Horizontal turns into Vertical
+ # below about 640px of block width with CSS only (a container query), and the
+ # behavior hides its arrows and status there.
+ #}
+
+{% set timeline__base_class = 'timeline' %}
+{% set timeline__layout = timeline__layout|default('vertical') %}
+{% set timeline__id = timeline__id|default('timeline-' ~ random()) %}
+{% set timeline__is_collapsed = timeline__layout == 'collapsed' %}
+{% set timeline__is_horizontal = timeline__layout == 'horizontal' %}
+
+{% set timeline__attributes = timeline__attributes|default({}) %}
+{% set timeline__attributes = timeline__attributes|merge({
+  'data-component-width': timeline__is_horizontal ? 'site' : 'content',
+  'data-timeline-layout': timeline__layout,
+  'aria-labelledby': timeline__id ~ '-heading',
+  class: bem(timeline__base_class, timeline__modifiers),
+}) %}
+
+<section {{ add_attributes(timeline__attributes) }}>
+  {% block prefix_suffix %}
+  {% endblock %}
+  <div {{ bem('inner', [], timeline__base_class) }}>
+    <div {{ bem('header', [], timeline__base_class) }}>
+      <div {{ bem('intro', [], timeline__base_class) }}>
+        {% include "@atoms/typography/headings/yds-heading.twig" with {
+          heading__level: '2',
+          heading__blockname: timeline__base_class,
+          heading__id: timeline__id ~ '-heading',
+          heading: timeline__heading,
+        } %}
+        {% if timeline__content is not empty %}
+          <div {{ bem('content', [], timeline__base_class) }}>{{ timeline__content }}</div>
+        {% endif %}
+      </div>
+
+      {% if timeline__is_collapsed %}
+        {# Shown by the behavior, so there is no dead control without JavaScript. #}
+        <div {{ bem('controls', [], timeline__base_class) }} hidden>
+          <button type="button" {{ bem('toggle-all', [], timeline__base_class) }} aria-expanded="true">
+            <span {{ bem('toggle-all-text', [], timeline__base_class) }}>Collapse all</span>
+          </button>
+        </div>
+      {% endif %}
+
+      {% if timeline__is_horizontal %}
+        <div {{ bem('slide-controls', [], timeline__base_class) }} hidden>
+          <span {{ bem('status', [], timeline__base_class) }} aria-live="polite"></span>
+          <button type="button" {{ bem('previous', [], timeline__base_class) }} aria-label="Previous events">
+            {% include "@atoms/images/icons/_yds-icon.twig" with {
+              icon__name: 'angle-down',
+              icon__blockname: timeline__base_class,
+              icon__decorative: true,
+            } %}
+          </button>
+          <button type="button" {{ bem('next', [], timeline__base_class) }} aria-label="Next events">
+            {% include "@atoms/images/icons/_yds-icon.twig" with {
+              icon__name: 'angle-down',
+              icon__blockname: timeline__base_class,
+              icon__decorative: true,
+            } %}
+          </button>
+        </div>
+      {% endif %}
+    </div>
+
+    <div {{ bem('viewport', [], timeline__base_class) }}>
+      <ol {{ bem('list', [], timeline__base_class) }}>
+        {% block timeline__items_block %}
+          {% for item in timeline__items %}
+            {% include "@molecules/timeline-event/yds-timeline-event.twig" with {
+              timeline_event__id: timeline__id ~ '-event-' ~ loop.index,
+              timeline_event__date: item.timeline__item__date,
+              timeline_event__heading: item.timeline__item__heading,
+              timeline_event__content: item.timeline__item__content,
+              timeline_event__image: item.timeline__item__image,
+              timeline_event__collapsible: timeline__is_collapsed,
+            } %}
+          {% endfor %}
+        {% endblock %}
+      </ol>
+    </div>
+  </div>
+</section>

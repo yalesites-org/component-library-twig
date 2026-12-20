@@ -1,0 +1,45 @@
+import { Meta, Canvas, Controls } from '@storybook/blocks';
+import * as TimelineStories from './timeline.stories';
+import { twigPropsTable } from '../../_storybook/twig-props-table.mdx';
+import componentProps from './timeline-props.yml';
+
+<Meta of={TimelineStories} name="Overview" />
+
+# Timeline
+
+The timeline lists dated events in order, down the page or across it. It has three layouts: **Vertical** (the default), **Vertical + collapsed** and **Horizontal**. Each event is a [Timeline event](?path=/docs/molecules-timeline-event--overview) with a date, an optional heading, body text and an optional image.
+
+## Interactive Preview
+
+Use the controls panel to switch the layout.
+
+<Canvas of={TimelineStories.Timeline} />
+<Controls of={TimelineStories.Timeline} />
+
+## Properties
+
+### Required Properties
+
+{twigPropsTable(componentProps, 'required')}
+
+### Optional Properties
+
+{twigPropsTable(componentProps, 'optional')}
+
+## Layouts
+
+- **Vertical** lists every event down the page with all details shown. It is content width (56rem at most).
+- **Vertical + collapsed** shows each event's date and heading as a button. Visitors open an event to read more, or use **Expand all** above the list. Every event starts collapsed once JavaScript runs. The panels use `hidden="until-found"`, so the browser's find-in-page opens a panel that contains a match.
+- **Horizontal** is site width (84rem at most). Cards are 19rem wide with a 2rem gap, and the number shown comes from the block's width. Previous and next arrows move one card, and a status such as "1–4 of 6" is announced politely. Below about 640px of **block** width (a container query, not a viewport breakpoint) it displays as Vertical and the arrows and status are hidden. The slide has no transition under `prefers-reduced-motion`.
+
+## Accessibility
+
+- The block is a `<section>` labelled by its `<h2>`. Events are one `<ol>` at every width.
+- Each event's `<h3>` holds the date first, then the heading, so heading navigation reads "1950s, A rooftop telescope opens to students". With no event heading, the `<h3>` holds only the date.
+- The date is plain text in a `<span>`, not `<time>`: it is free text, and `datetime` needs a machine date.
+- The dot and line are decorative and hidden from screen readers.
+- In Horizontal, cards outside the visible window are `inert`, so they are out of the tab order and the accessibility tree until the arrows bring them in.
+
+## Colors
+
+The block reads theme slots one (dot, date, chevron, arrows, Expand all border) and two (line). On dark surfaces it swaps to white and slot three through two properties, `--timeline-accent` and `--timeline-line`. Section themes One, Three and Four are treated as dark. Any other dark surface can opt in with `data-timeline-surface="dark"` on `.timeline`.
