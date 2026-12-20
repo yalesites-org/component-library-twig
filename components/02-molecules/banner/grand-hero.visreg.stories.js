@@ -94,11 +94,10 @@ const renderGlobalTheme = () => `
     'Grand Hero Theme',
   )}
   ${createThemeVariations(
-    (theme) =>
-      createSectionWrapper('one', renderGrandHero(theme, 'full', 'buttons'), {
-        width: 'site',
-        primaryWidth: '100%',
-      }),
+    // No section wrapper: Drupal places the Grand Hero in the Banner layout,
+    // outside any themed section, and a section theme would override the
+    // button colors with the section accent.
+    (theme) => renderGrandHero(theme, 'full', 'buttons'),
     componentThemes,
     'All Grand Hero Theme Variations with Buttons',
     '',
