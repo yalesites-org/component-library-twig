@@ -336,62 +336,6 @@ $break-layout-layout-max: $break-layout-layout - 0.05;
     // that theme's `--color-layout-content`. Repeating it here would be a
     // redundant declaration that also outranks them, hiding any future
     // divergence rather than surfacing it.
-
-    // 4. Link HOVER. A themed section already declares its own
-    //    `--color-link-hover` at the section root (`slot-eight` on the dark
-    //    themes, `slot-seven` on the light ones) -- values chosen to be legible
-    //    on what the section paints. None of them ever reached a link.
-    //    -
-    //    The link atom declares `--color-link-hover: var(--color-slot-two)` ON
-    //    the link element, inside the `@each $globalTheme` loops in
-    //    `01-atoms/controls/text-link/_yds-text-link.scss` (both `link` and
-    //    `plain-link`). A declaration on an element always beats a value
-    //    inherited from an ancestor, whatever the ancestor rule's specificity,
-    //    so the section root lost every time and every hovered link resolved to
-    //    slot-two: 1.82:1 on section six, 1.00:1 on section four, failing in all
-    //    7 global themes.
-    //    -
-    //    RESTING was never wrong, which is why the first pass of the audit found
-    //    nothing: those loops do not declare `--color-link-base`, so resting
-    //    inherited the section root correctly. Only hover was hijacked.
-    //    -
-    //    `--color-section-foreground` is `--color-layout-content`, which is the
-    //    same value each section theme already sets `--color-link-hover` to at
-    //    its root -- so this introduces no colour and changes no design intent;
-    //    it makes the intent reachable. Hover then matches resting on a themed
-    //    section, exactly as it already did for `.text-field a`. (When this was
-    //    written, `.text-field a` reached that outcome by accident: the `@each`
-    //    loop declared `--color-link-hover` from itself, a var() cycle, which is
-    //    invalid at computed-value time and so fell through to inheriting the
-    //    root. That cycle is gone as of YaleSites-Internal#1629; this rule is
-    //    now the only thing setting hover there, which is what it should always
-    //    have been.) The sliding underline still signals hover.
-    //    -
-    //    Every link kind is listed, not only the ones the audit measured.
-    //    `.wrapped-callout__callout a` is why: it is a bare `<a>` in a WYSIWYG
-    //    paragraph, matching none of the four selectors the `@each` loop covers,
-    //    so it failed on all six section backgrounds rather than just on theme
-    //    six (component-library-twig#714).
-    //    -
-    //    The event-meta `plain-link` anchors are hijacked the same way: hover
-    //    resolved to slot-two and failed 4.5:1 in 36 of 42 combinations
-    //    (YaleSites-Internal#1836). The map selector also covers directions.
-    //    -
-    //    `.wrapped-callout__content a` is the Wrapped Callout body link. It
-    //    uses the link atom, so hover resolved to slot-two on every themed
-    //    section: 1.00:1 on section four (YaleSites-Internal#1899).
-    .link,
-    .text-field a,
-    .caption a,
-    [class*='__heading-link'],
-    .link-grid__link,
-    .wrapped-callout__callout a,
-    .wrapped-callout__content a,
-    .event-meta__more-dates-link a,
-    .event-meta__event-website-link a,
-    .event-meta__event-show-map a {
-      --color-link-hover: var(--color-section-foreground);
-    }
   }
 
   // if we're not using a component theme, add top and bottom margin
