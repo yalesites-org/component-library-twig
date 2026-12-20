@@ -32,10 +32,13 @@ test('every link colour variable is re-pointed at the cell text colour', () => {
 });
 
 /**
- * Hover must win the cascade. `_yds-layout.scss` re-declares
- * `--color-link-hover` on `.text-field a` and friends at (0,4,1); a table link
- * rule that loses to it leaves hover white on the light cell (1.07:1). Compile
- * the real bundle and compare specificity instead of grepping source text.
+ * Hover must win the cascade. The table link rule declares
+ * `--color-link-hover` on the link itself, so it beats the value inherited from
+ * the section root. `_yds-layout.scss` used to re-declare hover on
+ * `.text-field a` and friends, which is what this test once outranked; that
+ * rule is gone (YaleSites-Internal#2468). Compile the real bundle, check the
+ * table rule is emitted for each theme, and check no section rule has come back
+ * to compete with it.
  */
 const repoRoot = path.resolve(
   path.dirname(fileURLToPath(import.meta.url)),
@@ -59,18 +62,6 @@ const root = parse(
   }).css,
 );
 
-/** Specificity as [classes+attrs, types] for a simple compiled selector. */
-const specificity = (selector) => {
-  const flat = selector.replace(/:not\(/g, ' ').replace(/\)/g, '');
-  const classes = (flat.match(/\.[\w-]+|\[[^\]]+\]/g) || []).length;
-  const types = (
-    flat.replace(/\[[^\]]*\]/g, '').match(/(^|[\s>+~])[a-z][\w-]*/g) || []
-  ).length;
-  return [classes, types];
-};
-
-const wins = (a, b) => a[0] > b[0] || (a[0] === b[0] && a[1] > b[1]);
-
 const selectorsDeclaring = (prop, matches) => {
   const found = [];
   root.walkRules((rule) => {
@@ -81,22 +72,22 @@ const selectorsDeclaring = (prop, matches) => {
   return found;
 };
 
-test('table link hover rule outranks the section text-field hover rule', () => {
+test('table link hover is declared on the link and nothing in a section competes', () => {
   ['one', 'three', 'four'].forEach((theme) => {
     const table = selectorsDeclaring(
       '--color-link-hover',
       (s) => s.includes(`=${theme}]`) && /table td a$/.test(s),
     );
-    const section = selectorsDeclaring('--color-link-hover', (s) =>
-      /\.text-field a$/.test(s),
-    );
     assert.ok(table.length, `table rule emitted for theme ${theme}`);
-    assert.ok(section.length, 'section text-field hover rule emitted');
-    section.forEach((s) =>
-      assert.ok(
-        wins(specificity(table[0]), specificity(s)),
-        `${table[0]} must outrank ${s}`,
-      ),
-    );
   });
+
+  const section = selectorsDeclaring('--color-link-hover', (s) =>
+    /\.text-field a$/.test(s),
+  );
+  assert.deepEqual(
+    section,
+    [],
+    'a section rule re-declaring hover on .text-field a would override ' +
+      'inherited hover colours again',
+  );
 });
