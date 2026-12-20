@@ -378,7 +378,11 @@ $break-grand-hero-banner: tokens.$break-m;
 
   @include atoms.cta;
 
-  flex: 0 0 auto;
+  // Size to the label, not the content grid, so a lone button does not stretch
+  // across the banner; cap at the container so long labels wrap on phones.
+  width: fit-content;
+  max-width: 100%;
+  white-space: normal;
 }
 
 .grand-hero-banner__button-group {

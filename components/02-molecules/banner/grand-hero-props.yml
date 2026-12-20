@@ -137,7 +137,7 @@ ctaType:
   name: Calls to Action Style
   type: select
   required: false
-  description: 'How the calls to action render: links (text links with a chevron) or buttons (the first as a filled button, the second as an outline button).'
+  description: 'How the calls to action render: links (text links with a chevron) or buttons (styled by Button Style).'
   default: links
   options:
     - links
@@ -146,3 +146,22 @@ ctaType:
   labels:
     links: 'Links'
     buttons: 'Buttons'
+
+ctaStyle:
+  twigProp: grand_hero__cta_style
+  name: Button Style
+  type: select
+  required: false
+  description: 'Only used when Calls to Action Style is Buttons. Names the style of the first and second button.'
+  default: filled_outline
+  options:
+    - both_filled
+    - both_outline
+    - filled_outline
+    - outline_filled
+  control: select
+  labels:
+    both_filled: 'Both Filled'
+    both_outline: 'Both Outline'
+    filled_outline: 'Filled, Outline'
+    outline_filled: 'Outline, Filled'

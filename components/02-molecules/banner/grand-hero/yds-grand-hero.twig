@@ -3,8 +3,12 @@
  # - grand_hero__content__background
  # - grand_hero__overlay_variation: contained (default), contained-narrow, full
  # - grand_hero__video_playback: loop (default), once
- # - grand_hero__cta_type: links (default), buttons. Buttons renders the first
- #   call to action as a filled button and the second as an outline button.
+ # - grand_hero__cta_type: links (default), buttons. Buttons renders the calls
+ #   to action as buttons, styled by grand_hero__cta_style.
+ # - grand_hero__cta_style: filled_outline (default), both_filled,
+ #   both_outline, outline_filled. Only used when grand_hero__cta_type is
+ #   buttons; the first and second call to action take the first and second
+ #   style named.
  #
  # Available Variables:
  # - grand_hero__heading
@@ -25,6 +29,13 @@
 
 {% set grand_hero__size = grand_hero__size|default('full') %}
 {% set grand_hero__cta_type = grand_hero__cta_type|default('links') %}
+{% set grand_hero__cta_style = grand_hero__cta_style|default('filled_outline') %}
+{% set grand_hero__cta_styles = {
+  'both_filled': ['filled', 'filled'],
+  'both_outline': ['outline', 'outline'],
+  'outline_filled': ['outline', 'filled'],
+  'filled_outline': ['filled', 'outline'],
+}[grand_hero__cta_style]|default(['filled', 'outline']) %}
 
 {% set grand_hero__attributes = {
   'data-grand-hero-overlay-variation': grand_hero__overlay_variation,
@@ -110,7 +121,7 @@
                   cta__content: grand_hero__link__content,
                   cta__href: grand_hero__link__url,
                   cta__blockname: grand_hero__base_class,
-                  cta__style: 'filled',
+                  cta__style: grand_hero__cta_styles[0],
                 } %}
               {% else %}
                 {% include "@atoms/controls/text-link/yds-text-link.twig" with {
@@ -129,7 +140,7 @@
                   cta__content: grand_hero__link__content_two,
                   cta__href: grand_hero__link__url_two,
                   cta__blockname: grand_hero__base_class,
-                  cta__style: 'outline',
+                  cta__style: grand_hero__cta_styles[1],
                 } %}
               {% else %}
                 {% include "@atoms/controls/text-link/yds-text-link.twig" with {

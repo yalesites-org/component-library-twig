@@ -16,6 +16,7 @@ const renderBanner = ({
   withVideo,
   videoPlayback,
   ctaType,
+  ctaStyle,
   width,
 }) =>
   grandHeroTwig({
@@ -32,6 +33,7 @@ const renderBanner = ({
     grand_hero__video: withVideo ? 'true' : 'false',
     grand_hero__video_playback: videoPlayback,
     grand_hero__cta_type: ctaType,
+    grand_hero__cta_style: ctaStyle,
     grand_hero__width: width,
   });
 
@@ -72,3 +74,11 @@ GrandHeroBannerPlayOnce.storyName = 'Video: Play Once';
 export const GrandHeroBannerButtons = (args) => renderBanner(args);
 GrandHeroBannerButtons.args = { ctaType: 'buttons' };
 GrandHeroBannerButtons.storyName = 'Calls to Action: Buttons';
+
+export const GrandHeroBannerButtonsOutline = (args) => renderBanner(args);
+GrandHeroBannerButtonsOutline.args = {
+  ctaType: 'buttons',
+  ctaStyle: 'both_outline',
+};
+GrandHeroBannerButtonsOutline.storyName =
+  'Calls to Action: Buttons (Both Outline)';
