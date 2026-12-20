@@ -57,6 +57,8 @@ Any time something is pushed to the `main` branch on GitHub, a [GitHub Action](.
 
 This is an entirely automated process, so whether changes are pushed directly to `main` or if they go through the preferred PR workflow the release process will be run. Merges into `main` should be performed using a merge commit.
 
+After each release, `main` is merged back into `develop` automatically. To ship a fix without releasing what is on `develop`, see [the hotfix flow](docs/hotfix.md).
+
 ## The contrast gate
 
 Colour contrast is a measurable property of the tokens, not a matter of judgement, so it is checked by the build rather than by whoever happens to review the PR. Two checks run as part of `npm run test` and therefore gate every pull request.
@@ -135,6 +137,8 @@ component. Per-component documentation stays in that component's `.mdx` page.
 - [Storybook / Drupal control parity audit](docs/storybook-drupal-control-parity.md) — every
   Storybook control in `01-atoms`, `02-molecules` and `03-organisms`, and whether a Drupal
   editor can actually produce that state.
+- [Hotfix flow](docs/hotfix.md) — releasing a fix from `main`, the automatic backmerge into
+  `develop`, and resolving a backmerge conflict PR.
 
 ## Live Component Library
 
