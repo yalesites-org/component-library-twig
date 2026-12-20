@@ -1,0 +1,42 @@
+{#
+ # Icon button: a square button that holds one icon and no text. Built for the
+ # Event Calendar Month header (yalesites-org/YaleSites-Internal#2267), which
+ # found no icon button in the library.
+ #
+ # Available Variables:
+ # - icon_button__label: the accessible name, e.g. "Previous month". Required;
+ #   the icon is hidden from assistive tech.
+ # - icon_button__icon: Font Awesome icon name without the prefix, e.g.
+ #   "angle-left". Default angle-left.
+ # - icon_button__disabled: the native disabled state. Default false.
+ # - icon_button__hover: show the hover look. A parent passes this prop; it
+ #   never restyles. Default false.
+ # - icon_button__focus: show the focus look. Default false.
+ # - icon_button__attributes: extra attributes, e.g. data-* the template wires.
+ #
+ # The parent sets outer margin and width; this atom never does.
+ #}
+
+{% set icon_button__base_class = 'icon-button' %}
+{% set icon_button__attributes = icon_button__attributes|default({})|merge({
+  'class': bem(icon_button__base_class),
+  'type': 'button',
+  'aria-label': icon_button__label,
+}) %}
+{% if icon_button__disabled %}
+  {% set icon_button__attributes = icon_button__attributes|merge({'disabled': 'disabled'}) %}
+{% endif %}
+{% if icon_button__hover %}
+  {% set icon_button__attributes = icon_button__attributes|merge({'data-icon-button-hover': 'true'}) %}
+{% endif %}
+{% if icon_button__focus %}
+  {% set icon_button__attributes = icon_button__attributes|merge({'data-icon-button-focus': 'true'}) %}
+{% endif %}
+
+<button {{ add_attributes(icon_button__attributes) }}>
+  {%- include '@atoms/images/fa-icons/_yds-fa-icon.twig' with {
+    fa_icon__base_class: 'fa',
+    fa_icon__extra_class: ['fa-solid fa-' ~ icon_button__icon|default('angle-left')],
+    fa_icon__decorative: true,
+  } only -%}
+</button>

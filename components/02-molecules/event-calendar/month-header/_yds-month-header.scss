@@ -1,0 +1,38 @@
+@use '../../../00-tokens/tokens';
+
+// Month header molecule. States are data attributes the part owns; a parent
+// passes props and never restyles it. The Icon button atom is reused as it is.
+// The handoff gives no heading size, only "a large serif heading": it uses the
+// 27px type token, the size the Date badge number uses.
+.month-header {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--size-spacing-4);
+  min-width: 0;
+
+  &__heading {
+    display: inline-flex;
+    flex: 1 1 auto;
+    align-items: center;
+    justify-content: center;
+    gap: var(--size-spacing-2);
+    margin: 0;
+    font-family: var(--font-families-yalenew);
+    font-size: var(--font-size-27);
+    font-weight: var(--font-weights-yalenew-bold);
+    line-height: 1.2;
+    text-align: center;
+
+    .icon {
+      flex: none;
+      width: var(--size-spacing-5);
+      height: var(--size-spacing-5);
+    }
+  }
+
+  &__hidden {
+    @include tokens.visually-hidden;
+  }
+}

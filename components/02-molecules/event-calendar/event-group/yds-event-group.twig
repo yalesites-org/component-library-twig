@@ -1,0 +1,74 @@
+{#
+ # Event group: a Date badge, then that day's Event items (list variant).
+ # Shown in Compact month with list and the phone day list.
+ #
+ # Reuses the Date badge atom, the Event item molecule and the Eyebrow label
+ # atom (for the note); copies no markup or styles.
+ #
+ # Available Variables:
+ # - event_group__weekday: weekday for the badge, e.g. "Tue", or "Thu–Sat".
+ # - event_group__date: date number for the badge, e.g. "27", or "15–17".
+ # - event_group__label: full date for screen readers, e.g. "Tuesday, October 27".
+ # - event_group__events: list of Event item data: { title, url, time, place,
+ #   category, speaker }. Every item takes the group's past and today state.
+ # - event_group__range: a date range. The event is listed once, under its
+ #   first day. Default false.
+ # - event_group__today: Date badge in its today state, and "today" leads each
+ #   item's eyebrow. Default false.
+ # - event_group__past: every badge and item takes its past state. Default false.
+ # - event_group__note: a note above the items, e.g. "Continues from Tuesday,
+ #   September 29" (on the 1st of the month) or "Day 2 of 3" (when a middle day
+ #   of a multi-day event is selected).
+ #
+ # The parent sets outer margin and width; this part never does.
+ #}
+
+{% set event_group__base_class = 'event-group' %}
+{% set event_group__attributes = {
+  'class': bem(event_group__base_class),
+} %}
+{% if event_group__range %}
+  {% set event_group__attributes = event_group__attributes|merge({'data-event-group-range': 'true'}) %}
+{% endif %}
+{% if event_group__today %}
+  {% set event_group__attributes = event_group__attributes|merge({'data-event-group-today': 'true'}) %}
+{% elseif event_group__past %}
+  {% set event_group__attributes = event_group__attributes|merge({'data-event-group-past': 'true'}) %}
+{% endif %}
+
+<div {{ add_attributes(event_group__attributes) }}>
+  {% include '@atoms/event-calendar/date-badge/yds-date-badge.twig' with {
+    date_badge__weekday: event_group__weekday,
+    date_badge__date: event_group__date,
+    date_badge__label: event_group__label,
+    date_badge__range: event_group__range,
+    date_badge__today: event_group__today,
+    date_badge__past: event_group__past,
+  } only %}
+  <div {{ bem('body', [], event_group__base_class) }}>
+    {% if event_group__note %}
+      {% include '@atoms/event-calendar/eyebrow-label/yds-eyebrow-label.twig' with {
+        eyebrow_label__text: event_group__note,
+      } only %}
+    {% endif %}
+    {% if event_group__events|length > 0 %}
+      <ul {{ bem('events', [], event_group__base_class) }}>
+        {% for event in event_group__events %}
+          <li {{ bem('item', [], event_group__base_class) }}>
+            {% include '@molecules/event-calendar/event-item/yds-event-item.twig' with {
+              event_item__variant: 'list',
+              event_item__title: event.title,
+              event_item__url: event.url,
+              event_item__time: event.time,
+              event_item__place: event.place,
+              event_item__category: event.category,
+              event_item__speaker: event.speaker,
+              event_item__past: event_group__past and not event_group__today,
+              event_item__today: event_group__today,
+            } only %}
+          </li>
+        {% endfor %}
+      </ul>
+    {% endif %}
+  </div>
+</div>

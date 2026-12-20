@@ -1,0 +1,64 @@
+# event-group-props.yml
+#
+# Event group molecule property definitions: single source for Storybook controls and docs.
+# The event list is an array of objects, so the stories pass it directly.
+
+weekday:
+  twigProp: event_group__weekday
+  name: Weekday
+  type: string
+  required: false
+  description: Weekday for the Date badge, for example Tue. A range reads Thu–Sat.
+  default: Tue
+  control: text
+
+date:
+  twigProp: event_group__date
+  name: Date
+  type: string
+  required: false
+  description: Date number for the Date badge, for example 27. A range reads 15–17.
+  default: '27'
+  control: text
+
+label:
+  twigProp: event_group__label
+  name: Accessible label
+  type: string
+  required: false
+  description: Full date for screen readers.
+  default: Tuesday, October 27
+  control: text
+
+range:
+  twigProp: event_group__range
+  name: Date range
+  type: boolean
+  required: false
+  description: A date range badge. The event is listed once, under its first day.
+  default: false
+
+today:
+  twigProp: event_group__today
+  name: Today
+  type: boolean
+  required: false
+  description: Date badge in its today state, and "today" leads each item's eyebrow.
+  default: false
+
+past:
+  twigProp: event_group__past
+  name: Past
+  type: boolean
+  required: false
+  description: Every badge and item takes its past state. Ignored when Today is set.
+  default: false
+
+note:
+  twigProp: event_group__note
+  name: Note
+  type: string
+  required: false
+  description: A note above the items, for example "Continues from Tuesday, September 29" or "Day 2 of 3".
+  default: ''
+  control: text
