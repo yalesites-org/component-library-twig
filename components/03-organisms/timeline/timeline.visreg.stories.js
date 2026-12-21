@@ -61,6 +61,11 @@ const renderGlobalTheme = () => `
     '',
     'Section Theme',
   )}
+`;
+
+// The layout sweep has its own story per global theme: stacked under the section
+// sweep, each story was 1,200 x 22,408px, over the 25,000,000px snapshot ceiling.
+const renderLayouts = () => `
   ${createVariations(
     (layout) =>
       createSectionWrapper('default', renderTimeline(layout), {
@@ -89,3 +94,19 @@ export const AI = themeStories.six;
 export const WhitneyHumanitiesCenter = themeStories.seven;
 
 ItsYourYale.storyName = 'It’s Your Yale';
+
+const layoutStories = createGlobalThemeStories(
+  renderLayouts,
+  globalThemes,
+  globalThemeLabels,
+);
+
+export const OldBluesLayouts = layoutStories.one;
+export const NewHavenGreenLayouts = layoutStories.two;
+export const ShorelineSummerLayouts = layoutStories.three;
+export const OnhaLayouts = layoutStories.four;
+export const ItsYourYaleLayouts = layoutStories.five;
+export const AILayouts = layoutStories.six;
+export const WhitneyHumanitiesCenterLayouts = layoutStories.seven;
+
+ItsYourYaleLayouts.storyName = 'It’s Your Yale Layouts';
