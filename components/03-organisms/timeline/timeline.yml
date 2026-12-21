@@ -1,0 +1,24 @@
+timeline__heading: 'A short history of the observatory'
+timeline__content: '<p>Six moments from the first telescope to the present day.</p>'
+timeline__layout: vertical
+timeline__items:
+  - timeline__item__date: '1950s'
+    timeline__item__heading: 'A rooftop telescope opens to students'
+    timeline__item__content: '<p>The observatory on the roof of the science hall opened its doors to undergraduates, and by the end of the decade every first-year astronomy student had spent a night at the eyepiece.</p>'
+  - timeline__item__date: 'Fall 1962'
+    timeline__item__heading: 'The first night-sky survey'
+    timeline__item__content: '<p>Students and faculty mapped the northern sky over a single semester, producing the first catalog compiled entirely on campus.</p>'
+    timeline__item__image: true
+  - timeline__item__date: 'March 1974'
+    timeline__item__heading: 'A new dome goes up'
+    timeline__item__content: '<p>A larger dome replaced the original roof structure, with room for a second instrument.</p>'
+  - timeline__item__date: '1989'
+    timeline__item__heading: 'Digital cameras replace photographic plates'
+    timeline__item__content: '<p>The first CCD camera arrived, cutting exposure times from hours to minutes and opening the observatory to fainter targets.</p>'
+  - timeline__item__date: 'Summer 2004 through the end of the long renovation that followed'
+    timeline__item__heading: 'Renovation and reopening'
+    timeline__item__content: '<p>The building closed for two years of structural work and reopened with an accessible entrance and a public viewing night each month.</p>'
+    timeline__item__image: true
+  - timeline__item__date: 'Today'
+    timeline__item__heading: 'Open to the whole campus'
+    timeline__item__content: '<p>Public viewing nights run every month, and the telescope is booked year-round by classes and research groups.</p>'

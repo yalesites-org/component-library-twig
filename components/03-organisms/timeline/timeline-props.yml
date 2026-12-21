@@ -1,0 +1,54 @@
+# timeline-props.yml
+#
+# Timeline component property definitions.
+# Single source of truth for Storybook controls and MDX documentation tables.
+
+heading:
+  twigProp: timeline__heading
+  name: Heading
+  type: string
+  required: true
+  description: Block heading, shown above the timeline as an h2.
+  default: 'A short history of the observatory'
+  control: text
+
+content:
+  twigProp: timeline__content
+  name: Intro text
+  type: string
+  required: false
+  description: One or two sentences about what the timeline covers.
+  default: '<p>Six moments from the first telescope to the present day.</p>'
+  control: text
+
+layout:
+  twigProp: timeline__layout
+  name: Layout
+  type: select
+  required: false
+  description: >
+    Vertical lists every event down the page with all details shown.
+    Vertical + collapsed shows only the date and heading, and visitors open an
+    event to read more. Horizontal shows a few events at a time with arrows to
+    see the rest, and displays as vertical below about 640px of block width.
+  default: vertical
+  options:
+    - vertical
+    - collapsed
+    - horizontal
+  control: select
+  labels:
+    vertical: 'Vertical'
+    collapsed: 'Vertical + collapsed'
+    horizontal: 'Horizontal'
+
+items:
+  twigProp: timeline__items
+  name: Events
+  type: array
+  required: true
+  description: >
+    List of events. Each has timeline__item__date (free text, required),
+    timeline__item__heading, timeline__item__content and
+    timeline__item__image (pre-rendered image markup).
+  twigOnly: true
