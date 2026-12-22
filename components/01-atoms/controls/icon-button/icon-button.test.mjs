@@ -43,3 +43,8 @@ test('every state has a story and a docs entry', () => {
   });
   assert.match(stories, /export const Playground/);
 });
+
+test('the disabled rule resets the edge so hover cannot turn it blue', () => {
+  const disabled = scss.slice(scss.indexOf('&:disabled'));
+  assert.match(disabled, /--icon-button-edge: var\(--color-gray-500\)/);
+});

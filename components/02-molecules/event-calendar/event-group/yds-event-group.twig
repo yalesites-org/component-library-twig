@@ -2,8 +2,8 @@
  # Event group: a Date badge, then that day's Event items (list variant).
  # Shown in Compact month with list and the phone day list.
  #
- # Reuses the Date badge atom, the Event item molecule and the Eyebrow label
- # atom (for the note); copies no markup or styles.
+ # Reuses the Date badge atom and the Event item molecule; copies no markup
+ # or styles.
  #
  # Available Variables:
  # - event_group__weekday: weekday for the badge, e.g. "Tue", or "Thu–Sat".
@@ -16,7 +16,7 @@
  # - event_group__today: Date badge in its today state, and "today" leads each
  #   item's eyebrow. Default false.
  # - event_group__past: every badge and item takes its past state. Default false.
- # - event_group__note: a note above the items, e.g. "Continues from Tuesday,
+ # - event_group__note: a note under the first event's date line, e.g. "Continues from Tuesday,
  #   September 29" (on the 1st of the month) or "Day 2 of 3" (when a middle day
  #   of a multi-day event is selected).
  #
@@ -46,11 +46,6 @@
     date_badge__past: event_group__past,
   } only %}
   <div {{ bem('body', [], event_group__base_class) }}>
-    {% if event_group__note %}
-      {% include '@atoms/event-calendar/eyebrow-label/yds-eyebrow-label.twig' with {
-        eyebrow_label__text: event_group__note,
-      } only %}
-    {% endif %}
     {% if event_group__events|length > 0 %}
       <ul {{ bem('events', [], event_group__base_class) }}>
         {% for event in event_group__events %}
@@ -66,6 +61,9 @@
               event_item__past: event_group__past and not event_group__today,
               event_item__today: event_group__today,
             } only %}
+            {% if loop.first and event_group__note %}
+              <p {{ bem('note', [], event_group__base_class) }}>{{ event_group__note }}</p>
+            {% endif %}
           </li>
         {% endfor %}
       </ul>

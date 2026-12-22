@@ -1,7 +1,7 @@
 /**
  * Pins the Event Calendar Event group to the spec in
  * yalesites-org/YaleSites-Internal#2267: built from the Date badge, Event item
- * and Eyebrow label parts, the past and today states handed down, the notes,
+ * parts, the past and today states handed down, the notes,
  * tokens only, and one story per state. Run with:
  *   node --test components/02-molecules/event-calendar/event-group/event-group.test.mjs
  */
@@ -27,10 +27,6 @@ test('reuses the Date badge, Event item and Eyebrow label parts', () => {
     twig,
     /@molecules\/event-calendar\/event-item\/yds-event-item\.twig/,
   );
-  assert.match(
-    twig,
-    /@atoms\/event-calendar\/eyebrow-label\/yds-eyebrow-label\.twig/,
-  );
 });
 
 test("items use the list variant and take the group's past and today state", () => {
@@ -41,7 +37,19 @@ test("items use the list variant and take the group's past and today state", () 
 });
 
 test('the note shows only when set', () => {
-  assert.match(twig, /if event_group__note/);
+  assert.match(twig, /if loop\.first and event_group__note/);
+});
+
+test('the note sits inside the first event item, not above the group', () => {
+  const item = twig.slice(twig.indexOf('<li'), twig.indexOf('</li>'));
+  assert.match(item, /event_group__note/);
+  assert.doesNotMatch(twig, /eyebrow-label/);
+});
+
+test('the note is link blue and not all-caps', () => {
+  const note = scss.slice(scss.indexOf('&__note'));
+  assert.match(note, /color: var\(--color-link-base\)/);
+  assert.doesNotMatch(note, /text-transform|font-variant-caps/);
 });
 
 test('styles use tokens only', () => {

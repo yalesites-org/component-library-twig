@@ -47,3 +47,8 @@ test('every state in the spec has a story', () => {
   });
   assert.match(stories, /export const Playground/);
 });
+
+test('the heading is regular weight, not bold', () => {
+  assert.match(scss, /font-weight: var\(--font-weights-yalenew-roman\)/);
+  assert.doesNotMatch(scss, /yalenew-bold/);
+});

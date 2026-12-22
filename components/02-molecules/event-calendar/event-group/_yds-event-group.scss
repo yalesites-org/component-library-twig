@@ -1,7 +1,7 @@
 // Event group molecule. States are data attributes the part owns and hands
 // down as props to the Date badge and the Event items; a parent passes props
-// and never restyles it. The badge sits in its own column, the note and the
-// items stack beside it.
+// and never restyles it. The badge sits in its own column, the items stack
+// beside it, the note under the first item.
 .event-group {
   box-sizing: border-box;
   display: flex;
@@ -33,5 +33,14 @@
   &__item {
     min-width: 0;
     margin: 0;
+  }
+
+  // Continues note: part of the event it belongs to, under its date line, in
+  // link blue (Yale Blue by default) sentence case.
+  &__note {
+    margin: var(--size-spacing-2) 0 0;
+    color: var(--color-link-base);
+    font-size: var(--font-size-16);
+    line-height: 1.3;
   }
 }

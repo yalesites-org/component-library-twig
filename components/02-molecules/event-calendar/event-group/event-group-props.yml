@@ -59,6 +59,6 @@ note:
   name: Note
   type: string
   required: false
-  description: A note above the items, for example "Continues from Tuesday, September 29" or "Day 2 of 3".
+  description: A note under the first event's date line, for example "Continues from Tuesday, September 29" or "Day 2 of 3".
   default: ''
   control: text

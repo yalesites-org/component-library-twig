@@ -37,9 +37,11 @@
     outline-offset: var(--size-thickness-2);
   }
 
-  // Disabled: Gray 500 arrow on the page fill, not clickable.
+  // Disabled: Gray 500 arrow and edge on the page fill, not clickable (the edge is reset
+  // so the hover rule above cannot turn it blue).
   &:disabled {
     --icon-button-fill: var(--color-gray-100);
+    --icon-button-edge: var(--color-gray-500);
     --icon-button-color: var(--color-gray-500);
 
     cursor: not-allowed;
