@@ -1,0 +1,69 @@
+import { Meta, Canvas, Controls } from '@storybook/blocks';
+import * as Stories from './month-header.stories';
+import { twigPropsTable } from '../../../_storybook/twig-props-table.mdx';
+import componentProps from './month-header-props.yml';
+
+<Meta of={Stories} name="Overview" />
+
+# Month header
+
+Previous button, month heading, Next button. The same in the Compact month with list and Full month displays. It reuses the Icon button atom.
+
+## Playground
+
+<div className="sb-contained-canvas">
+  <Canvas of={Stories.Playground} />
+</div>
+<Controls of={Stories.Playground} />
+
+## States
+
+### Current
+
+<div className="sb-contained-canvas">
+  <Canvas of={Stories.Current} />
+</div>
+
+### PastMonth
+
+<div className="sb-contained-canvas">
+  <Canvas of={Stories.PastMonth} />
+</div>
+
+### FirstMonth
+
+<div className="sb-contained-canvas">
+  <Canvas of={Stories.FirstMonth} />
+</div>
+
+### LastMonth
+
+<div className="sb-contained-canvas">
+  <Canvas of={Stories.LastMonth} />
+</div>
+
+### Phone
+
+<div className="sb-contained-canvas">
+  <Canvas of={Stories.Phone} />
+</div>
+
+## Properties
+
+### Optional Properties
+
+{twigPropsTable(componentProps, 'optional')}
+
+## Technical Specifications
+
+- **Atomic Level**: Molecule
+- **Template**: `yds-month-header.twig`
+- **Styles**: `_yds-month-header.scss`
+- **Rules**: tokens only, no color props, states are props, the parent sets outer margin and width
+
+### Accessibility
+
+- The heading is a polite live region, so a month change is announced after Previous or Next.
+- A past month adds a history icon (hidden from assistive tech) and "Past month" hidden text.
+- On the first or last month the matching arrow is disabled.
+- The buttons are 44px squares with Gray 500 borders (4.61:1; the old Gray 300 failed the 3:1 rule for controls).

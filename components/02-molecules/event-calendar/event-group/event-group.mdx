@@ -1,0 +1,80 @@
+import { Meta, Canvas, Controls } from '@storybook/blocks';
+import * as Stories from './event-group.stories';
+import { twigPropsTable } from '../../../_storybook/twig-props-table.mdx';
+import componentProps from './event-group-props.yml';
+
+<Meta of={Stories} name="Overview" />
+
+# Event group
+
+A Date badge, then that day's Event items in the list variant. Used in Compact month with list and the phone day list. It reuses the Date badge atom, the Event item molecule and the Eyebrow label atom.
+
+## Playground
+
+<div className="sb-contained-canvas">
+  <Canvas of={Stories.Playground} />
+</div>
+<Controls of={Stories.Playground} />
+
+## States
+
+### Upcoming
+
+<div className="sb-contained-canvas">
+  <Canvas of={Stories.Upcoming} />
+</div>
+
+### Today
+
+<div className="sb-contained-canvas">
+  <Canvas of={Stories.Today} />
+</div>
+
+### Past
+
+<div className="sb-contained-canvas">
+  <Canvas of={Stories.Past} />
+</div>
+
+### DateRange
+
+<div className="sb-contained-canvas">
+  <Canvas of={Stories.DateRange} />
+</div>
+
+### ContinuesFromNote
+
+<div className="sb-contained-canvas">
+  <Canvas of={Stories.ContinuesFromNote} />
+</div>
+
+### DayTwoOfThreeNote
+
+<div className="sb-contained-canvas">
+  <Canvas of={Stories.DayTwoOfThreeNote} />
+</div>
+
+### Phone
+
+<div className="sb-contained-canvas">
+  <Canvas of={Stories.Phone} />
+</div>
+
+## Properties
+
+### Optional Properties
+
+{twigPropsTable(componentProps, 'optional')}
+
+## Technical Specifications
+
+- **Atomic Level**: Molecule
+- **Template**: `yds-event-group.twig`
+- **Styles**: `_yds-event-group.scss`
+- **Rules**: tokens only, no color props, states are props, the parent sets outer margin and width
+
+### Accessibility
+
+- The Date badge reads the full date to screen readers; the items are a list.
+- Every badge and item takes the past state together. A date range event is listed once, under its first day.
+- The "Continues from" and "Day 2 of 3" notes are text under the first event's date line.
