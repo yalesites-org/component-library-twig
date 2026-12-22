@@ -291,3 +291,65 @@ export const ViewsFiltersLayoutMedium = () =>
 
 export const ViewsFiltersLayoutNarrow = () =>
   createSectionWrapper('default', widthBox('24rem', countedForms('narrow')));
+
+// Keyboard focus in a dark section (theme One). White-on-white focus rings
+// shipped twice because every filter story above is in a light section with
+// nothing focused (YaleSites-Internal#2194, #2331). A page holds one focused
+// element at a time, so the search field and the chip remove button get a
+// story each. The play function focuses the element before the snapshot;
+// Chromatic waits for it to finish. No pointer has been used, so programmatic
+// focus also matches :focus-visible, which is what the rings key on.
+const focusInStory =
+  (selector) =>
+  async ({ canvasElement }) => {
+    const target = canvasElement.querySelector(selector);
+    if (!target) {
+      throw new Error(`No element matches ${selector}`);
+    }
+    target.focus({ focusVisible: true });
+    if (canvasElement.ownerDocument.activeElement !== target) {
+      throw new Error(`${selector} did not take focus`);
+    }
+  };
+
+// Open with nothing selected: the "Type to filter" field at the top of the
+// open panel has focus. Its ring stays dark on the white panel, and the
+// field's outer ring is the section foreground (white). (#2331, #2194)
+export const ViewsFiltersDarkSectionSearchFocus = () =>
+  createSectionWrapper(
+    'one',
+    heading('Dark section: open, search field focused') +
+      room(
+        form({
+          id: 'dark-search',
+          fields: [category({ open: true }), audience()],
+        }),
+      ),
+  );
+ViewsFiltersDarkSectionSearchFocus.play = focusInStory(
+  '#dark-search-category + .chosen-container .chosen-search-input',
+);
+
+// Closed with two chips: the first chip's remove button has focus. Below it,
+// the chip the next Backspace removes (.search-choice-focus). That state is a
+// class Chosen adds, not real focus, so it can share this story.
+export const ViewsFiltersDarkSectionChipFocus = () =>
+  createSectionWrapper(
+    'one',
+    heading('Dark section: chip remove button focused') +
+      form({
+        id: 'dark-chip',
+        fields: [category(), audience({ selected: ['Faculty', 'Staff'] })],
+      }) +
+      heading('Dark section: highlighted chip (next Backspace removes it)') +
+      form({
+        id: 'dark-pending',
+        fields: [
+          category(),
+          audience({ selected: ['Faculty', 'Staff'], focus_chip: 1 }),
+        ],
+      }),
+  );
+ViewsFiltersDarkSectionChipFocus.play = focusInStory(
+  '#dark-chip-audience + .chosen-container .search-choice-close',
+);

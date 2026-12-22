@@ -9,11 +9,15 @@
   - calendar: render the Events calendar wrapper (form#event-calendar-filter-form).
   - search: placeholder for the Search field.
   - hide_search: leave the Search field out (a listing with search turned off).
-  - fields: list of { id, label, options, selected, open, visible, disabled }.
+  - fields: list of { id, label, options, selected, open, visible, disabled,
+    focus_chip }.
     disabled: a filter with no terms. Chosen marks it .chosen-disabled and shows
     "No options available." in place of "Choose some options".
     visible: how many leading chips fit on the closed row (default: all, so no
     badge). The rest are hidden and counted in the "+N more" badge.
+    focus_chip: index of the chip that carries .search-choice-focus, the chip
+    the next Backspace removes (on a site, always the last one). For the
+    visreg stories only: the class is static, so no keypress is needed.
 #}
 {% set filter_classes = 'views-exposed-form ys-filter-form ys-filter-form--scaffold' %}
 {% if calendar %}
@@ -45,7 +49,7 @@
             {% set index = 0 %}
             {% for option in field.options %}
               {% if option in field.selected %}
-                <li class="search-choice{% if index >= visible %} ys-search-choice--overflow{% endif %}"><span>{{ option }}</span><button type="button" tabindex="-1" class="search-choice-close"></button></li>
+                <li class="search-choice{% if index >= visible %} ys-search-choice--overflow{% endif %}{% if field.focus_chip is defined and index == field.focus_chip %} search-choice-focus{% endif %}"><span>{{ option }}</span><button type="button" tabindex="-1" class="search-choice-close"></button></li>
                 {% set index = index + 1 %}
               {% endif %}
             {% endfor %}
