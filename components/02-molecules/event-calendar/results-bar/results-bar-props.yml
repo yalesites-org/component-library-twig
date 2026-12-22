@@ -1,0 +1,27 @@
+# results-bar-props.yml
+#
+# Results bar property definitions: single source for Storybook controls and docs.
+
+count:
+  twigProp: results_bar__count
+  name: Match count
+  type: number
+  required: false
+  description: How many events match. 1 reads "1 event matches your search"; any other number reads "N events match your search".
+  default: 3
+
+query:
+  twigProp: results_bar__query
+  name: Search word
+  type: string
+  required: false
+  description: The word searched for. Shown as Search “word”. Leave empty when only a filter is active.
+  default: lecture
+
+clearUrl:
+  twigProp: results_bar__clear_url
+  name: Clear search link
+  type: string
+  required: false
+  description: Where the Clear search link goes.
+  default: '#'

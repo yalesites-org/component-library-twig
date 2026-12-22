@@ -1,0 +1,44 @@
+import { Meta, Canvas, Controls } from '@storybook/blocks';
+import * as Stories from './no-results-panel.stories';
+import { twigPropsTable } from '../../../_storybook/twig-props-table.mdx';
+import componentProps from './no-results-panel-props.yml';
+
+<Meta of={Stories} name="Overview" />
+
+# No-results panel
+
+Replaces the event list when a search or filter matches nothing. Heading "No events match your search", then "Try a different word, or remove a filter. Clear your search to see every event in October." and a "Clear search" Button. The parent sets outer margin and width.
+
+## Playground
+
+<div className="sb-contained-canvas">
+  <Canvas of={Stories.Playground} />
+</div>
+<Controls of={Stories.Playground} />
+
+## State
+
+The panel has one state.
+
+<div className="sb-contained-canvas">
+  <Canvas of={Stories.Default} />
+</div>
+
+## Properties
+
+### Optional Properties
+
+{twigPropsTable(componentProps, 'optional')}
+
+## Technical Specifications
+
+- **Atomic Level**: Molecule
+- **Template**: `yds-no-results-panel.twig`
+- **Styles**: `_yds-no-results-panel.scss`
+- **Reuses**: the CTA atom, as the Views block button, for Clear search
+- **Rules**: tokens only, no color props, the parent sets outer margin and width
+
+### Accessibility
+
+- The heading level is a prop, so the page outline stays in order.
+- Clear search is a link styled as the Views block button; it has a visible name and the CTA's focus ring.
