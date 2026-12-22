@@ -1,0 +1,54 @@
+{#
+ # Event Calendar legend: a row of Legend keys, each with its label.
+ #
+ # Available Variables:
+ # - legend__display: compact (Compact month with list, under the calendar) or
+ #   full-month (Full month, under a 1px rule, no Selected day item).
+ #   Default compact.
+ # - legend__items: list of { swatch, label }. swatch is a Legend key swatch
+ #   (today, selected, dots, band, bar, past). Leave empty for the display's
+ #   spec items.
+ #
+ # Compact: Today, Selected day, Events that day, Multi-day events, Past
+ # events are gray. Full month: Today, Multi-day events, Past events are gray.
+ # The swatches are decorative; the label names each item.
+ #
+ # The parent sets outer margin and width; this part never does.
+ #}
+
+{% set legend__base_class = 'legend' %}
+{% set legend__display = legend__display == 'full-month' ? 'full-month' : 'compact' %}
+{% set legend__items = legend__items|default([]) %}
+
+{% if legend__items|length == 0 %}
+  {% if legend__display == 'full-month' %}
+    {% set legend__items = [
+      { swatch: 'today', label: 'Today' },
+      { swatch: 'bar', label: 'Multi-day events' },
+      { swatch: 'past', label: 'Past events are gray' },
+    ] %}
+  {% else %}
+    {% set legend__items = [
+      { swatch: 'today', label: 'Today' },
+      { swatch: 'selected', label: 'Selected day' },
+      { swatch: 'dots', label: 'Events that day' },
+      { swatch: 'band', label: 'Multi-day events' },
+      { swatch: 'past', label: 'Past events are gray' },
+    ] %}
+  {% endif %}
+{% endif %}
+
+<ul {{ add_attributes({
+  'class': bem(legend__base_class),
+  'data-legend-display': legend__display,
+  'role': 'list',
+}) }}>
+  {% for legend__item in legend__items %}
+    <li {{ bem('item', [], legend__base_class) }}>
+      {% include '@atoms/event-calendar/legend-key/yds-legend-key.twig' with {
+        legend_key__swatch: legend__item.swatch,
+      } only %}
+      <span {{ bem('label', [], legend__base_class) }}>{{ legend__item.label }}</span>
+    </li>
+  {% endfor %}
+</ul>

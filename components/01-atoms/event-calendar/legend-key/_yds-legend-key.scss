@@ -33,6 +33,13 @@
     @include tokens.paint-surface(var(--color-blue-soft));
   }
 
+  // Three dots plus their gaps are wider than the square swatch, so the box
+  // grows to fit them. A fixed width let the dots spill into the label's gap.
+  &[data-legend-key-swatch='dots'] {
+    width: auto;
+    min-width: var(--legend-key-size);
+  }
+
   &[data-legend-key-swatch='band'] {
     width: var(--legend-key-wide-width);
     height: var(--size-thickness-6);

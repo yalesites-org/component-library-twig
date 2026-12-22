@@ -47,7 +47,11 @@
 @forward './office-hours/yds-office-hours';
 @forward './event-calendar/calendar-toolbar/yds-calendar-toolbar';
 @forward './event-calendar/day-cell/yds-day-cell';
+@forward './event-calendar/empty-month-message/yds-empty-month-message';
 @forward './event-calendar/event-group/yds-event-group';
 @forward './event-calendar/event-item/yds-event-item';
 @forward './event-calendar/filter-bar/yds-filter-bar';
+@forward './event-calendar/legend/yds-legend';
 @forward './event-calendar/month-header/yds-month-header';
+@forward './event-calendar/no-results-panel/yds-no-results-panel';
+@forward './event-calendar/results-bar/yds-results-bar';

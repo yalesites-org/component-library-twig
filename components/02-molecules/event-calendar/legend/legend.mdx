@@ -1,0 +1,61 @@
+import { Meta, Canvas, Controls } from '@storybook/blocks';
+import * as Stories from './legend.stories';
+import { twigPropsTable } from '../../../_storybook/twig-props-table.mdx';
+import componentProps from './legend-props.yml';
+
+<Meta of={Stories} name="Overview" />
+
+# Legend
+
+The key under the Event Calendar: a row of Legend keys, each with its label. Both displays use it. The parent sets outer margin and width.
+
+## Playground
+
+<div className="sb-contained-canvas">
+  <Canvas of={Stories.Playground} />
+</div>
+<Controls of={Stories.Playground} />
+
+## Displays
+
+The Legend has no states. Each display is its own story.
+
+### Full month
+
+Today, Multi-day events, Past events are gray. Sits under a 1px rule and has no Selected day item.
+
+<div className="sb-contained-canvas">
+  <Canvas of={Stories.FullMonth} />
+</div>
+
+### Compact month with list
+
+Today, Selected day, Events that day, Multi-day events, Past events are gray. Sits under the calendar.
+
+<div className="sb-contained-canvas">
+  <Canvas of={Stories.Compact} />
+</div>
+
+## Properties
+
+### Optional Properties
+
+{twigPropsTable(componentProps, 'optional')}
+
+### Items
+
+`legend__items` is a list of `{ swatch, label }`. Leave it empty to get the display's spec items. `swatch` is any Legend key swatch.
+
+## Technical Specifications
+
+- **Atomic Level**: Molecule
+- **Template**: `yds-legend.twig`
+- **Styles**: `_yds-legend.scss`
+- **Composed from**: Legend key (`@atoms/event-calendar/legend-key`)
+- **Rules**: tokens only, no color props, the parent sets outer margin and width
+
+### Accessibility
+
+- A list, so a screen reader announces how many items there are.
+- The swatches are decorative and hidden from assistive tech; each label names its item in words.
+- "Past events are gray" names the color cue in text, so color is never the only signal.
