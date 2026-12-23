@@ -67,6 +67,10 @@
 // not the viewport (it can sit in a half-width column).
 .media-slideshow__inner {
   container-type: inline-size;
+
+  // Capped at the Image block's size, so the caption stays on screen on a
+  // laptop. Narrower columns are already under the cap.
+  max-width: var(--size-component-layout-width-content);
 }
 
 // The text row sits below the image, never on top of it. Narrow: count,
