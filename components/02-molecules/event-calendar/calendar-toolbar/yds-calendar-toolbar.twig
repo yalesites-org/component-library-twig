@@ -1,0 +1,46 @@
+{#
+ # Calendar toolbar: the event count and the "Jump to today" text link.
+ #
+ # Reuses the Text link atom for the Jump link. The toolbar only emits the
+ # action (data-calendar-toolbar-action="jump-to-today"); the template wires it.
+ #
+ # Available Variables:
+ # - calendar_toolbar__count: number of events in the month. Default 0.
+ # - calendar_toolbar__month: month name, e.g. "October".
+ # - calendar_toolbar__past: a month before this one: "N past events in
+ #   September". Default false.
+ # - calendar_toolbar__today_month: the month shown is today's month: no Jump
+ #   link. Default false.
+ # - calendar_toolbar__jump_url: where the Jump link points. Default #.
+ #
+ # Count wording: "22 events in October", "1 event in October" (the singular is
+ # not written in the handoff; it follows the plural), "N past events in
+ # September" for a past month.
+ #
+ # The parent sets outer margin and width; this part never does.
+ #}
+
+{% set calendar_toolbar__base_class = 'calendar-toolbar' %}
+{% set calendar_toolbar__count = calendar_toolbar__count|default(0) %}
+{% set calendar_toolbar__noun = calendar_toolbar__count == 1 ? 'event' : 'events' %}
+{% set calendar_toolbar__text = calendar_toolbar__count ~ ' ' ~ (calendar_toolbar__past ? 'past ' : '') ~ calendar_toolbar__noun ~ ' in ' ~ calendar_toolbar__month %}
+
+{% set calendar_toolbar__attributes = {
+  'class': bem(calendar_toolbar__base_class),
+} %}
+{% if calendar_toolbar__past %}
+  {% set calendar_toolbar__attributes = calendar_toolbar__attributes|merge({'data-calendar-toolbar-past': 'true'}) %}
+{% endif %}
+
+<div {{ add_attributes(calendar_toolbar__attributes) }}>
+  <p {{ bem('count', [], calendar_toolbar__base_class) }}>{{ calendar_toolbar__text }}</p>
+  {% if not calendar_toolbar__today_month %}
+    <span {{ bem('jump', [], calendar_toolbar__base_class) }}>
+      {% include '@atoms/controls/text-link/yds-text-link.twig' with {
+        link__url: calendar_toolbar__jump_url|default('#'),
+        link__content: 'Jump to today',
+        link__attributes: {'data-calendar-toolbar-action': 'jump-to-today'},
+      } only %}
+    </span>
+  {% endif %}
+</div>

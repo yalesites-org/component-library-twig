@@ -1,0 +1,52 @@
+# month-header-props.yml
+#
+# Month header molecule property definitions: single source for Storybook controls and docs.
+
+heading:
+  twigProp: month_header__heading
+  name: Heading
+  type: string
+  required: false
+  description: The month and year.
+  default: October 2026
+  control: text
+
+past:
+  twigProp: month_header__past
+  name: Past month
+  type: boolean
+  required: false
+  description: A month before this one. Adds a history icon and "Past month" hidden text to the heading.
+  default: false
+
+prev_disabled:
+  twigProp: month_header__prev_disabled
+  name: Previous disabled
+  type: boolean
+  required: false
+  description: The first month. Previous is disabled.
+  default: false
+
+next_disabled:
+  twigProp: month_header__next_disabled
+  name: Next disabled
+  type: boolean
+  required: false
+  description: The last month. Next is disabled.
+  default: false
+
+prev_hover:
+  twigProp: month_header__prev_hover
+  name: Previous hover
+  type: boolean
+  required: false
+  description: Shows the hover look on Previous.
+  default: false
+
+next_focus:
+  twigProp: month_header__next_focus
+  name: Next focus
+  type: boolean
+  required: false
+  description: Shows the focus look on Next.
+  default: false

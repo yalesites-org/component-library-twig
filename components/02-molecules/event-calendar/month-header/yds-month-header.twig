@@ -1,0 +1,63 @@
+{#
+ # Month header: Previous button, month heading, Next button. The same in the
+ # Compact month with list and Full month displays.
+ #
+ # The heading is a polite live region, so a month change is announced after
+ # Previous or Next. Reuses the Icon button atom for both buttons.
+ #
+ # Available Variables:
+ # - month_header__heading: the month, e.g. "October 2026".
+ # - month_header__heading_level: heading level 2 to 6. Default 2.
+ # - month_header__past: a month before this one: a history icon on the
+ #   heading and "Past month" hidden text. Default false.
+ # - month_header__prev_disabled: the first month: Previous is disabled.
+ #   Default false.
+ # - month_header__next_disabled: the last month: Next is disabled.
+ #   Default false.
+ # - month_header__prev_label: Default "Previous month".
+ # - month_header__next_label: Default "Next month".
+ # - month_header__prev_attributes, month_header__next_attributes: extra
+ #   attributes for each button, e.g. data-* the template wires.
+ # - month_header__prev_hover, month_header__prev_focus, month_header__next_hover,
+ #   month_header__next_focus: show a button's hover or focus look.
+ #
+ # The parent sets outer margin and width; this part never does.
+ #}
+
+{% set month_header__base_class = 'month-header' %}
+{% set month_header__level = month_header__heading_level in [2, 3, 4, 5, 6] ? month_header__heading_level : 2 %}
+{% set month_header__attributes = {
+  'class': bem(month_header__base_class),
+} %}
+{% if month_header__past %}
+  {% set month_header__attributes = month_header__attributes|merge({'data-month-header-past': 'true'}) %}
+{% endif %}
+
+<div {{ add_attributes(month_header__attributes) }}>
+  {% include '@atoms/controls/icon-button/yds-icon-button.twig' with {
+    icon_button__label: month_header__prev_label|default('Previous month'),
+    icon_button__icon: 'angle-left',
+    icon_button__disabled: month_header__prev_disabled,
+    icon_button__hover: month_header__prev_hover,
+    icon_button__focus: month_header__prev_focus,
+    icon_button__attributes: month_header__prev_attributes|default({}),
+  } only %}
+  <h{{ month_header__level }} {{ bem('heading', [], month_header__base_class) }} aria-live="polite" aria-atomic="true">
+    {%- if month_header__past -%}
+      {% include '@atoms/images/icons/_yds-icon.twig' with {
+        icon__name: 'clock-rotate-left',
+        icon__decorative: true,
+      } only %}
+      <span {{ bem('hidden', [], month_header__base_class) }}>Past month: </span>
+    {%- endif -%}
+    {{ month_header__heading }}
+  </h{{ month_header__level }}>
+  {% include '@atoms/controls/icon-button/yds-icon-button.twig' with {
+    icon_button__label: month_header__next_label|default('Next month'),
+    icon_button__icon: 'angle-right',
+    icon_button__disabled: month_header__next_disabled,
+    icon_button__hover: month_header__next_hover,
+    icon_button__focus: month_header__next_focus,
+    icon_button__attributes: month_header__next_attributes|default({}),
+  } only %}
+</div>

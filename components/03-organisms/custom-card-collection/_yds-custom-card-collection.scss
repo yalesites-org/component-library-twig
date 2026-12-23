@@ -2,14 +2,37 @@
 @use '../../01-atoms/atoms';
 @use '../grid-mixins' as grid;
 
+// Width of the block itself, not the viewport, decides how narrow a region is
+// (YaleSites-Internal#2494). Measured at 1440px: sidebar 17rem, thirds 26rem,
+// half 40rem; the narrowest full-width block is 45rem. Under 34rem a card gets
+// a row to itself; from 34rem to under 44rem (a half column) cards go two
+// across; wider keeps the grid each size has always had. Like the card grids in
+// grid-mixins, the bands apply from $break-m up only: below it every section
+// stacks full width and nothing changes.
+$custom-card-collection-narrow: 34rem;
+$custom-card-collection-half: 44rem;
+
 .custom-card-collection {
   @include tokens.spacing-page-section;
+}
+
+.custom-card-collection__inner {
+  container-type: inline-size;
 }
 
 .custom-card-collection__heading {
   @include tokens.heading(h2);
 
   margin-bottom: var(--size-spacing-7);
+
+  // About H3 size in a narrow column. The element stays an h2.
+  @include grid.single-column-below-break-m {
+    @container (max-width: #{$custom-card-collection-narrow - 0.01rem}) {
+      @include tokens.heading(h3);
+
+      margin-bottom: var(--size-spacing-5);
+    }
+  }
 }
 
 .custom-card-collection__cards {
@@ -25,6 +48,20 @@
       }
       @media (min-width: tokens.$break-l) {
         flex: 0 1 calc(25% - calc(var(--grid-gutter) * 3 / 4));
+      }
+    }
+
+    @include grid.single-column-below-break-m {
+      @container (max-width: #{$custom-card-collection-narrow - 0.01rem}) {
+        > * {
+          flex: 0 1 100%;
+        }
+      }
+
+      @container (min-width: #{$custom-card-collection-narrow}) and (max-width: #{$custom-card-collection-half - 0.01rem}) {
+        > * {
+          flex: 0 1 calc(50% - calc(var(--grid-gutter) / 2));
+        }
       }
     }
   }

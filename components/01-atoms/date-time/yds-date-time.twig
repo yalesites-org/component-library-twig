@@ -89,18 +89,20 @@ format__day__long = Thursday, December 3, 2024
   {% if start_date_formatted == end_date_formatted %}
     {% set date_time = start_date_formatted ~ ' All day' %}
   {% else %}
-    {% set date_time = start_date_formatted ~ em_dash ~ end_date_formatted ~ ' All day' %}
+    {# Multi-day: the range already shows how long it runs, so no "All day". #}
+    {% set date_time = start_date_formatted ~ em_dash ~ end_date_formatted %}
   {% endif %}
 {% elseif used_format == 'format__all_day' %}
-  {# All-day events: show the date(s) without time, followed by "All day". #}
+  {# All-day events: a single day shows its date followed by "All day"; a
+   # multi-day event shows only its date range. #}
   {% set start_date_formatted = date_time__start|date(formats['format__date']) %}
   {% set end_date_formatted = date_time__end|date(formats['format__date']) %}
   {% if start_date_formatted == end_date_formatted %}
     {# Single day, e.g. "July 1, 2026 All day". #}
     {% set date_time = start_date_formatted ~ ' All day' %}
   {% else %}
-    {# Multi-day, joined with an em dash, e.g. "July 1, 2026—July 5, 2026 All day". #}
-    {% set date_time = start_date_formatted ~ em_dash ~ end_date_formatted ~ ' All day' %}
+    {# Multi-day, joined with an em dash, e.g. "July 1, 2026—July 5, 2026". #}
+    {% set date_time = start_date_formatted ~ em_dash ~ end_date_formatted %}
   {% endif %}
 {% elseif same_start_and_end %}
   {# The same-day formats print the time alone after the end of a range

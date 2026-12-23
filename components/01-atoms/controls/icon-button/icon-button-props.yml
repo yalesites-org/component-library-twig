@@ -1,0 +1,48 @@
+# icon-button-props.yml
+#
+# Icon button atom property definitions: single source for Storybook controls and docs.
+
+label:
+  twigProp: icon_button__label
+  name: Accessible label
+  type: string
+  required: true
+  description: The accessible name, for example Previous month. The icon is hidden from assistive tech.
+  default: Previous month
+  control: text
+
+icon:
+  twigProp: icon_button__icon
+  name: Icon
+  type: select
+  required: false
+  description: Font Awesome icon name without the prefix.
+  default: angle-left
+  options:
+    - angle-left
+    - angle-right
+  control: select
+
+disabled:
+  twigProp: icon_button__disabled
+  name: Disabled
+  type: boolean
+  required: false
+  description: The native disabled state.
+  default: false
+
+hover:
+  twigProp: icon_button__hover
+  name: Hover
+  type: boolean
+  required: false
+  description: Shows the hover look.
+  default: false
+
+focus:
+  twigProp: icon_button__focus
+  name: Focus
+  type: boolean
+  required: false
+  description: Shows the focus look, a 2px Medium Blue ring with a 2px offset.
+  default: false

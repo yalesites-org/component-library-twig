@@ -1,0 +1,46 @@
+// Event group molecule. States are data attributes the part owns and hands
+// down as props to the Date badge and the Event items; a parent passes props
+// and never restyles it. The badge sits in its own column, the items stack
+// beside it, the note under the first item.
+.event-group {
+  box-sizing: border-box;
+  display: flex;
+  align-items: flex-start;
+  gap: var(--size-spacing-5);
+  min-width: 0;
+
+  .date-badge {
+    flex: none;
+  }
+
+  &__body {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    gap: var(--size-spacing-3);
+    min-width: 0;
+  }
+
+  &__events {
+    display: flex;
+    flex-direction: column;
+    gap: var(--size-spacing-5);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  &__item {
+    min-width: 0;
+    margin: 0;
+  }
+
+  // Continues note: part of the event it belongs to, under its date line, in
+  // link blue (Yale Blue by default) sentence case.
+  &__note {
+    margin: var(--size-spacing-2) 0 0;
+    color: var(--color-link-base);
+    font-size: var(--font-size-16);
+    line-height: 1.3;
+  }
+}

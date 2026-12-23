@@ -1,0 +1,47 @@
+@use '../../../00-tokens/tokens';
+
+// Event Calendar results bar. A Gray 100 bar: the summary and the query line
+// on the left, the Clear search text link on the right. The text link atom is
+// reused as it is. No margin or width here; the parent sets them.
+.results-bar {
+  --results-bar-text-color: var(--color-gray-700);
+
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--size-spacing-3) var(--size-spacing-5);
+  box-sizing: border-box;
+  padding: var(--size-spacing-4) var(--size-spacing-5);
+  color: var(--results-bar-text-color);
+  @include tokens.paint-surface(var(--color-gray-100));
+
+  &__text {
+    display: flex;
+    flex-direction: column;
+    gap: var(--size-spacing-1);
+    min-width: 0;
+  }
+
+  &__summary,
+  &__detail {
+    margin: 0;
+    overflow-wrap: anywhere;
+  }
+
+  &__summary {
+    font-weight: var(--font-weights-mallory-medium);
+    font-size: var(--font-size-16);
+    line-height: 1.3;
+  }
+
+  &__detail {
+    font-size: var(--font-size-14);
+    line-height: 1.3;
+  }
+
+  &__clear {
+    flex: none;
+    font-size: var(--font-size-14);
+  }
+}
