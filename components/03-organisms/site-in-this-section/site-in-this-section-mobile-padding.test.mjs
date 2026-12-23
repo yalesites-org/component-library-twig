@@ -96,3 +96,50 @@ test('nested menu fits beside its indent on mobile', () => {
     'width: 100% plus margin-left overflows the screen',
   );
 });
+
+test('the bar never uses negative side margins on mobile', () => {
+  const values = [
+    ...declsFor((s) => s === '.in-this-section', 'margin-inline-start'),
+    ...declsFor((s) => s === '.in-this-section', 'margin-inline-end'),
+  ].map(([, value]) => value);
+  assert.deepEqual(
+    values.filter((value) => value.includes('-1')),
+    [],
+    'they make the page wider than the screen',
+  );
+  assert.deepEqual(
+    declsFor((s) => s === '.in-this-section', '--size-spacing-site-gutter').map(
+      ([params, value]) => [/max-width/.test(params), value],
+    ),
+    [[true, '0']],
+    'the bar drops its own gutter instead, on mobile only',
+  );
+});
+
+test('the open list fills the panel on mobile', () => {
+  const widths = declsFor(
+    (s) => s === '.in-this-section .secondary-nav__menu--level-0',
+    'width',
+  );
+  assert.equal(widths.length, 1);
+  assert.match(widths[0][0], /max-width/);
+  assert.equal(widths[0][1], '100%');
+});
+
+test('two columns apply to tablets only, and not to menus with submenus', () => {
+  const columns = declsFor(
+    (s) => s.startsWith('.in-this-section .secondary-nav__menu--level-0'),
+    'column-count',
+  );
+  assert.equal(columns.length, 1);
+  assert.match(columns[0][0], /min-width.*max-width/);
+  assert.equal(
+    declsFor(
+      (s) =>
+        s ===
+        '.in-this-section .secondary-nav__menu--level-0:not(:has(.secondary-nav__menu--level-1))',
+      'column-count',
+    ).length,
+    1,
+  );
+});
