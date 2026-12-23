@@ -48,7 +48,7 @@
                   <img {{ bem('image', [], media_slideshow__base_class) }}
                     src="{{ item.image__src }}"
                     {% if item.image__srcset %}srcset="{{ item.image__srcset }}"{% endif %}
-                    sizes="{{ item.image__sizes|default('100vw') }}"
+                    sizes="{{ item.image__sizes|default('(min-width: 896px) 896px, 100vw') }}"
                     alt="{{ item.image__alt }}"
                     {% if item.image__width %}width="{{ item.image__width }}"{% endif %}
                     {% if item.image__height %}height="{{ item.image__height }}"{% endif %}
