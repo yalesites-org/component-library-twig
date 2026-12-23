@@ -19,9 +19,11 @@ $section-nav-component-themes: map.deep-get(tokens.$tokens, 'component-themes');
   position: relative;
   @include tokens.paint-surface(var(--color-basic-white));
 
+  // Full width on phones and tablets. The bar sits in the page title region,
+  // which has no side padding, so dropping the bar's own gutter is enough.
+  // Negative margins here made the page wider than the screen.
   @media (max-width: tokens.$break-mobile-max) {
-    margin-inline-start: calc(var(--size-spacing-site-gutter) * -1);
-    margin-inline-end: calc(var(--size-spacing-site-gutter) * -1);
+    --size-spacing-site-gutter: 0;
   }
 
   // Component themes defaults: iterate over each component theme to establish

@@ -9,6 +9,17 @@ $secondary-nav-component-themes: map.deep-get(
 );
 $secondary-menu-sub-max-width: 19rem;
 
+// In This Section, phones and tablets: the space between rows is part of the
+// row, so the whole row can be tapped. The row keeps the same height.
+@mixin in-this-section-tap-row {
+  .in-this-section & {
+    @media (max-width: tokens.$break-mobile-max) {
+      margin-block: 0;
+      padding-block: calc(var(--size-spacing-2) + var(--size-spacing-3));
+    }
+  }
+}
+
 @mixin secondary-nav-item-level-0 {
   @include tokens.body-s;
 
@@ -203,6 +214,26 @@ $secondary-menu-sub-max-width: 19rem;
     }
 
     .in-this-section & {
+      // Fill the open panel, so rows and dividers run edge to edge.
+      @media (max-width: tokens.$break-mobile-max) {
+        width: 100%;
+      }
+
+      // Two columns on tablets, read down and then across. Not for menus with
+      // submenus: opening one would move items from one column to the other.
+      @media (min-width: tokens.$break-m) and (max-width: tokens.$break-mobile-max) {
+        &:not(:has(.secondary-nav__menu--level-1)) {
+          column-count: 2;
+          column-gap: 0;
+
+          // Same height as the other rows, so the first column gets the extra
+          // item when the count is odd.
+          > :last-child {
+            border-bottom: var(--border-thickness-1) solid transparent;
+          }
+        }
+      }
+
       @media (min-width: tokens.$break-mobile) {
         display: flex;
         flex-wrap: nowrap;
@@ -384,6 +415,10 @@ $secondary-menu-sub-max-width: 19rem;
     }
 
     .in-this-section & {
+      @media (max-width: tokens.$break-mobile-max) {
+        break-inside: avoid-column;
+      }
+
       @media (min-width: tokens.$break-mobile) {
         flex-shrink: 0;
         display: flex;
@@ -465,6 +500,7 @@ $secondary-menu-sub-max-width: 19rem;
 
   &--level-0 {
     @include secondary-nav-item-level-0;
+    @include in-this-section-tap-row;
 
     &:hover {
       @include tokens.paint-surface(var(--secondary-nav-hover-bg));
@@ -628,6 +664,14 @@ $secondary-menu-sub-max-width: 19rem;
 
   &--level-0 {
     @include secondary-nav-item-level-0;
+    @include in-this-section-tap-row;
+
+    // Arrow at the right edge of the row.
+    .in-this-section & {
+      @media (max-width: tokens.$break-mobile-max) {
+        justify-content: space-between;
+      }
+    }
 
     &:hover {
       @include tokens.paint-surface(var(--secondary-nav-hover-bg));
