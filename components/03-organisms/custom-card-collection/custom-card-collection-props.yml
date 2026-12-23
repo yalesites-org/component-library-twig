@@ -33,7 +33,9 @@ cardSize:
   description: How big each card in the collection is
   detail: >
     Small is the 4-up grid collections have always rendered and is the default,
-    so existing collections look the same. Large gives bigger cards, matching
+    so existing collections look the same. In a narrow column Small follows the
+    block's own width: one card per row under 34rem, two across from 34rem to
+    under 44rem. Large gives bigger cards, matching
     the Large size of the card collection. Passed to Twig as the string 'small'
     or 'large' via custom_card_collection__card_size; anything else renders
     small.
