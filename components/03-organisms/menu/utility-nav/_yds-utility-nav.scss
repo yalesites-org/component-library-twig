@@ -184,10 +184,6 @@
     &::placeholder {
       color: inherit;
       font-weight: var(--font-weights-mallory-book);
-
-      @media (max-width: tokens.$break-mobile-max) {
-        text-align: center;
-      }
     }
 
     &:hover {
@@ -208,6 +204,8 @@
     }
 
     @media (max-width: tokens.$break-mobile-max) {
+      // iPhone Safari zooms the page on a field with text under 16px.
+      font-size: var(--font-size-16);
       max-width: 25rem;
     }
   }

@@ -63,6 +63,14 @@ Drupal.behaviors.menuToggle = {
           '--header-height-mobile',
           `${header.offsetHeight + header.getBoundingClientRect().top}px`,
         );
+        // The bar alone, without the image a focus header shows below it.
+        const headerBar = header.querySelector('.site-header__mobile-header');
+        if (headerBar) {
+          body.style.setProperty(
+            '--header-bar-height-mobile',
+            `${headerBar.getBoundingClientRect().bottom}px`,
+          );
+        }
       } else {
         // Enable scrolling of "background" content.
         body.removeAttribute('data-body-frozen');
