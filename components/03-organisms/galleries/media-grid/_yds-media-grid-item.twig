@@ -1,16 +1,22 @@
 {#
  # Available Variables:
  # - media_grid__variation: basic (default), interactive
+ # - media_grid__layout: grid (default), uncropped, feature, logos
  #
  # Available Blocks:
  # - media_grid_item__media
  #}
 
 {% set media_grid__base_class = 'media-grid' %}
-{% set media_grid__item__element = media_grid__variation == 'interactive' ? 'button' : 'div' %}
+{% set media_grid__item__interactive = media_grid__variation == 'interactive' and media_grid__layout != 'logos' %}
+{% set media_grid__item__element = media_grid__item__interactive ? 'button' : 'div' %}
+{% set media_grid__item__named_first = media_grid__layout in ['uncropped', 'feature'] %}
 
 <li {{ bem('item', [], media_grid__base_class) }} data-media-grid-item={{ loop.index }}>
   <{{ media_grid__item__element }} {{ bem('image', [], media_grid__base_class) }}>
+    {% if media_grid__item__interactive and media_grid__item__named_first %}
+      <span {{ bem('visually-hidden') }}>View full size:</span>
+    {% endif %}
     {% block media_grid_item__media %}
       {% include "@atoms/images/image/_responsive-image.twig" with {
         output_image_tag: item.output_image_tag,
@@ -20,11 +26,11 @@
         image__alt: item.image__alt,
       } %}
     {% endblock %}
-    {% if media_grid__variation == 'interactive' %}
+    {% if media_grid__item__interactive and not media_grid__item__named_first %}
       <span {{ bem('visually-hidden') }}>Open this image in a modal</span>
     {% endif %}
   </{{ media_grid__item__element }}>
-  {% if media_grid__variation == 'interactive' %}
+  {% if media_grid__item__interactive %}
     <div {{ bem('maximize', [], media_grid__base_class) }}>
       {% include "@atoms/images/icons/_yds-icon.twig" with {
         icon__name: 'arrows-maximize',
