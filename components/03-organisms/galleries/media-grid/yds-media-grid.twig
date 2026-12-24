@@ -2,6 +2,8 @@
  # Available Variables:
  # - media_grid__heading (optional)
  # - media_grid__variation: basic (default), interactive
+ # - media_grid__layout: grid (default), uncropped, feature, logos.
+ #   Logos is always basic: its images do not open in the viewer.
  #
  # Available Blocks:
  # - media_grid__items
@@ -10,11 +12,21 @@
 
 {% set media_grid__base_class = 'media-grid' %}
 
+{% if media_grid__layout == 'logos' %}
+  {% set media_grid__variation = 'basic' %}
+{% endif %}
+
 {% set media_grid__attributes = {
   'data-component-width': media_grid__width|default('site'),
   'data-media-grid-variation': media_grid__variation|default('basic'),
   'class': bem(media_grid__base_class),
 } %}
+
+{% if media_grid__layout in ['uncropped', 'feature', 'logos'] %}
+  {% set media_grid__attributes = media_grid__attributes|merge({
+    'data-media-grid-layout': media_grid__layout,
+  }) %}
+{% endif %}
 
 {% if media_grid__variation == 'interactive' %}
   {% set media_grid__attributes = media_grid__attributes|merge({

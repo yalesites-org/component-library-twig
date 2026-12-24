@@ -1,0 +1,53 @@
+import { Meta, Canvas } from '@storybook/blocks';
+import * as GalleryStories from './gallery.stories';
+
+<Meta of={GalleryStories} name="Layouts" />
+
+# Gallery layouts
+
+Besides Grid, a gallery can show the same list of images in three other
+arrangements. Set `media_grid__layout` to `uncropped`, `feature` or `logos`.
+Anything else, including nothing, is Grid. Switching layouts changes no content.
+
+Every width below is the width of the block itself, so one markup works in any
+region. The gap is `--size-spacing-4` under 400px, `--size-spacing-5` from
+400px and `--size-spacing-6` from 720px.
+
+## Uncropped
+
+For 6 or more photos of different shapes, when cropping would cut something
+important. Each photo keeps its own shape and goes in the shortest column so
+far: 2 columns, 3 from 720px, 4 from 1120px. The list order does not change, so
+tab order and viewer order match the order entered.
+
+<Canvas of={GalleryStories.Uncropped} />
+
+## Feature photo
+
+For 3 to 5 photos, when one matters more than the rest. The first image is the
+large one and every photo is 3:2. From 720px the small photos sit beside it;
+below that they sit under it. The component does not enforce the count.
+
+<Canvas of={GalleryStories.FeaturePhotoFour} />
+
+## Logos
+
+For partner, sponsor and funder logos. Each logo sits in a white 3:2 tile and is
+never cropped: 2 per row, 3 from 500px, 4 from 720px, 5 from 1120px. Logos do
+not open in the viewer and show no heading or caption. Use the organization's
+name as each logo's alt text.
+
+<Canvas of={GalleryStories.Logos} />
+
+## Accessibility
+
+- In Uncropped and Feature photo each photo is one button, named "View full
+  size:" followed by its alt text. Captions stay in the full-screen viewer.
+- Closing the viewer returns focus to the photo that was open last.
+- Keyboard focus draws a two-tone ring inside the photo, with a real outline for
+  forced-colors mode.
+
+## Using it in a theme
+
+Load `yds-media-grid-uncropped.js` with the gallery for Uncropped, and supply
+uncropped image styles for Uncropped and Logos.

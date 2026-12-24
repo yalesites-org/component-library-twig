@@ -139,3 +139,201 @@ button.media-grid__image {
     }
   }
 }
+
+/*
+ * Gallery layouts (YaleSites-Internal#2551): Uncropped, Feature photo and
+ * Logos. Widths are the block's own, so one markup works in any region. The
+ * container is the inner wrapper: on `.media-grid` it would trap the fixed
+ * full-screen viewer inside the block.
+ */
+
+// Block widths from the design: half region, main region, one column.
+$layout-half: 500px;
+$layout-main: 720px;
+$layout-full: 1120px;
+
+.media-grid[data-media-grid-layout] .media-grid__inner {
+  container-type: inline-size;
+}
+
+.media-grid[data-media-grid-layout] .media-grid__items {
+  --media-grid-gap: var(--size-spacing-4);
+
+  display: grid;
+  gap: var(--media-grid-gap);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+
+  @container (min-width: 400px) {
+    --media-grid-gap: var(--size-spacing-5);
+  }
+
+  @container (min-width: #{$layout-main}) {
+    --media-grid-gap: var(--size-spacing-6);
+  }
+}
+
+.media-grid[data-media-grid-layout] .media-grid__item {
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+}
+
+.media-grid[data-media-grid-layout] .media-grid__item > .media-grid__image {
+  display: block;
+  position: relative;
+  opacity: 1;
+}
+
+.media-grid[data-media-grid-layout] .media-grid__image img {
+  @include tokens.animate(opacity, var(--animation-speed-default));
+
+  display: block;
+  width: 100%;
+}
+
+// Uncropped: each photo at its own shape. yds-media-grid-uncropped.js then
+// spans each one over 1px rows so it sits in the shortest column, in order.
+.media-grid[data-media-grid-layout='uncropped'] {
+  .media-grid__items {
+    align-items: start;
+
+    @container (min-width: #{$layout-main}) {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    @container (min-width: #{$layout-full}) {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+
+  .media-grid__items[data-media-grid-placed] {
+    grid-auto-rows: 2px; // ROW_HEIGHT in the script.
+    row-gap: 0;
+
+    // Each span includes the gap below it; take the last one back.
+    margin-bottom: calc(var(--media-grid-gap) * -1);
+  }
+
+  .media-grid__item {
+    display: block;
+    aspect-ratio: auto;
+  }
+
+  .media-grid__image img {
+    height: auto;
+  }
+}
+
+// Logos: never cropped, on white 3:2 tiles in every section color.
+.media-grid[data-media-grid-layout='logos'] {
+  .media-grid__items {
+    @container (min-width: #{$layout-half}) {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    @container (min-width: #{$layout-main}) {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    @container (min-width: #{$layout-full}) {
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+    }
+  }
+
+  .media-grid__item {
+    @include tokens.paint-surface(var(--color-basic-white), background);
+  }
+
+  .media-grid__image img {
+    position: absolute;
+    top: 17%;
+    left: 13%;
+    width: 74%;
+    height: 66%;
+    object-fit: contain;
+  }
+}
+
+// Feature photo: 3 to 5 images, every one 3:2, the first one large.
+.media-grid[data-media-grid-layout='feature'] {
+  .media-grid__image img {
+    position: absolute;
+    inset: 0;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .media-grid__item:first-child {
+    grid-column: 1 / -1;
+  }
+
+  // 4 images: three small ones in the row below the large one.
+  .media-grid__items:has(> :nth-child(4):last-child) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  @container (min-width: #{$layout-half}) {
+    .media-grid__items:has(> :nth-child(5):last-child) {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+
+  // Side by side. These widths make both edges line up with every photo 3:2.
+  @container (min-width: #{$layout-main}) {
+    .media-grid__item:first-child {
+      grid-column: 1;
+      grid-row: 1 / span 2;
+    }
+
+    .media-grid__items:has(> :nth-child(3):last-child) {
+      grid-template-columns:
+        calc((100cqi - var(--media-grid-gap) / 4) / 1.5)
+        minmax(0, 1fr);
+    }
+
+    .media-grid__items:has(> :nth-child(4):last-child) {
+      grid-template-columns: 75cqi minmax(0, 1fr);
+
+      > :first-child {
+        grid-row: 1 / span 3;
+      }
+    }
+
+    .media-grid__items:has(> :nth-child(5):last-child) {
+      grid-template-columns:
+        calc((100cqi - var(--media-grid-gap) / 2) / 2)
+        repeat(2, minmax(0, 1fr));
+    }
+  }
+}
+
+// Open button states. The photo fades, not the button, so the two-tone focus
+// ring drawn inside the photo keeps its full contrast.
+.media-grid[data-media-grid-layout] button.media-grid__image {
+  &:focus-visible {
+    // Forced colors drops box-shadow and paints this outline instead.
+    outline: var(--size-thickness-2) solid transparent;
+    outline-offset: calc(var(--size-thickness-2) * -1);
+    opacity: 1;
+
+    &::after {
+      position: absolute;
+      inset: 0;
+      box-shadow: inset 0 0 0 var(--size-thickness-2) var(--color-blue-yale),
+        inset 0 0 0 var(--size-thickness-4) var(--color-basic-white);
+      content: '';
+    }
+
+    img {
+      opacity: 0.8;
+    }
+  }
+}
+
+.media-grid[data-media-grid-layout] .media-grid__item:hover button {
+  opacity: 1;
+
+  img {
+    opacity: 0.8;
+  }
+}
