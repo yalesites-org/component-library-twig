@@ -33,7 +33,12 @@
       calc(var(--border-thickness-1) * -1) 0;
   }
 
+  // 36px row in the design. A grid, so the header cell keeps the full width.
   &__heading {
+    box-sizing: border-box;
+    display: grid;
+    align-items: center;
+    min-height: calc(var(--size-spacing-7) + var(--size-spacing-2));
     padding-inline: var(--size-spacing-3);
     border: var(--border-thickness-1) solid var(--color-gray-300);
   }
@@ -48,15 +53,19 @@
   // Sits in the slot the covered days reserve: under the cell border, padding,
   // 32px day number and gap, then one 24px bar plus gap per lane.
   &__bar {
-    --bar-pad: calc(var(--size-spacing-2) * 2 + var(--border-thickness-1));
+    // The Day cell's padding and event gap (--day-cell-space there).
+    --bar-space: calc(var(--size-spacing-3) + var(--size-spacing-1));
+    --bar-pad: calc(
+      var(--bar-space) + var(--size-spacing-2) + var(--border-thickness-1)
+    );
     --bar-top: calc(var(--bar-pad) + var(--size-spacing-7));
-    --bar-step: calc(var(--size-spacing-6) + var(--size-spacing-2));
+    --bar-step: calc(var(--size-spacing-6) + var(--bar-space));
     --bar-offset: calc(var(--month-grid-bar-lane) * var(--bar-step));
 
     position: absolute;
     z-index: 1;
     top: calc(var(--bar-top) + var(--bar-offset));
-    left: var(--size-spacing-2);
+    left: var(--bar-space);
 
     // Cells overlap by one border each, so take those back from the span.
     --bar-overlap: calc(
@@ -64,6 +73,6 @@
     );
     --bar-cells: calc(var(--month-grid-bar-span) * 100% - var(--bar-overlap));
 
-    width: calc(var(--bar-cells) - var(--size-spacing-2) * 2);
+    width: calc(var(--bar-cells) - var(--bar-space) * 2);
   }
 }
