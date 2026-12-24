@@ -30,4 +30,7 @@
   <span {{ bem('title', [], multi_day_bar__base_class) }}>{{ multi_day_bar__title }}</span>
   <span {{ bem('separator', [], multi_day_bar__base_class) }} aria-hidden="true"> | </span>
   <span {{ bem('range', [], multi_day_bar__base_class) }} aria-hidden="true">{{ multi_day_bar__date_range }}</span>
+  {% if multi_day_bar__past %}
+    <span {{ bem('label', [], multi_day_bar__base_class) }}>, past event</span>
+  {% endif %}
 </a>

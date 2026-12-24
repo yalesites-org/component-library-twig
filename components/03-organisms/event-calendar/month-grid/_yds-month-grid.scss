@@ -1,0 +1,69 @@
+@use '../../../00-tokens/tokens';
+
+// Month grid organism: a seven column table. The grid stays on a white surface
+// on every section theme, keeps an 840px (52.5rem) minimum width and scrolls
+// inside its box. Each week is its own grid row, so an expanded day grows only
+// that week.
+.month-grid {
+  overflow-x: auto;
+
+  &:focus-visible {
+    // Outside the white grid, so it follows the section's link color.
+    outline: var(--size-thickness-2) solid
+      var(--color-link-base, var(--color-blue-medium));
+    outline-offset: var(--size-thickness-2);
+  }
+
+  &__table {
+    box-sizing: border-box;
+    min-width: 52.5rem;
+    padding: 0 var(--border-thickness-1) var(--border-thickness-1) 0;
+    @include tokens.paint-surface(var(--color-basic-white));
+  }
+
+  &__row {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+  }
+
+  // Neighbors overlap by their border so the lines stay one pixel.
+  &__heading,
+  &__cell {
+    margin: 0 calc(var(--border-thickness-1) * -1)
+      calc(var(--border-thickness-1) * -1) 0;
+  }
+
+  &__heading {
+    padding-inline: var(--size-spacing-3);
+    border: var(--border-thickness-1) solid var(--color-gray-300);
+  }
+
+  // A grid, so the Day cell stretches to its week's height.
+  &__cell {
+    position: relative;
+    display: grid;
+    min-width: 0;
+  }
+
+  // Sits in the slot the covered days reserve: under the cell border, padding,
+  // 32px day number and gap, then one 24px bar plus gap per lane.
+  &__bar {
+    --bar-pad: calc(var(--size-spacing-2) * 2 + var(--border-thickness-1));
+    --bar-top: calc(var(--bar-pad) + var(--size-spacing-7));
+    --bar-step: calc(var(--size-spacing-6) + var(--size-spacing-2));
+    --bar-offset: calc(var(--month-grid-bar-lane) * var(--bar-step));
+
+    position: absolute;
+    z-index: 1;
+    top: calc(var(--bar-top) + var(--bar-offset));
+    left: var(--size-spacing-2);
+
+    // Cells overlap by one border each, so take those back from the span.
+    --bar-overlap: calc(
+      (var(--month-grid-bar-span) - 1) * var(--border-thickness-1)
+    );
+    --bar-cells: calc(var(--month-grid-bar-span) * 100% - var(--bar-overlap));
+
+    width: calc(var(--bar-cells) - var(--size-spacing-2) * 2);
+  }
+}

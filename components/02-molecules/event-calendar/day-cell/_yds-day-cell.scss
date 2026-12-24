@@ -38,6 +38,11 @@
   &__item {
     min-width: 0;
     margin: 0;
+
+    // Room for a Multi-day bar (24px) the parent draws across several days.
+    &--reserved {
+      height: var(--size-spacing-6);
+    }
   }
 
   // Grid variant: the week stays lined up because the height is a minimum;
@@ -47,6 +52,15 @@
     min-height: var(--day-cell-min-height);
     padding: var(--size-spacing-2);
     border: var(--border-thickness-1) solid var(--color-gray-300);
+
+    &[data-day-cell-other-month='true'] {
+      --day-cell-fill: var(--color-gray-100);
+    }
+
+    // A pointed-at multi-day span wins over the other-month fill.
+    &[data-day-cell-other-month='true'][data-day-cell-pointed-at='true'] {
+      --day-cell-fill: var(--color-blue-soft);
+    }
   }
 
   &__more {
@@ -58,7 +72,7 @@
     border: 0;
     @include tokens.paint-surface(transparent);
 
-    // The cell is always a white surface, so the link colors are fixed here:
+    // The cell is always a light surface, so the link colors are fixed here:
     // a dark section theme sets a light --color-link-base.
     color: var(--day-cell-more-color);
     cursor: pointer;
