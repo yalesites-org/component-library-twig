@@ -1,0 +1,20 @@
+@use '../../../00-tokens/tokens';
+
+// Mini calendar organism. Layout only: the parts own their states. No gap
+// between the columns, so a Multi-day band joins across days.
+.mini-calendar {
+  display: flex;
+  flex-direction: column;
+  gap: var(--size-spacing-4);
+
+  // The days, weekday names and legend are only readable on white, so they
+  // share one white surface on every section color.
+  &__surface {
+    @include tokens.paint-surface(var(--color-basic-white));
+  }
+
+  &__row {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+  }
+}

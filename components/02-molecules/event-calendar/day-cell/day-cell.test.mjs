@@ -99,3 +99,20 @@ test('every state in the spec has a story', () => {
   });
   assert.match(mdx, /Stories\.GridExpanded\}/);
 });
+
+// yalesites-org/YaleSites-Internal#1973: only the grid cell pins the number to
+// the left; the compact day button centers it over its dots.
+test('only the grid variant moves the Day number off center', async () => {
+  const sass = await import('sass');
+  const { css } = sass.compile(path.join(dir, '_yds-day-cell.scss'), {
+    loadPaths: [path.join(dir, '../../../../node_modules')],
+    quietDeps: true,
+  });
+  const rules = [...css.matchAll(/([^{}]+)\{[^}]*align-self: flex-start/g)]
+    .map((match) => match[1].trim())
+    .filter((selector) => selector.includes('.day-number'));
+
+  assert.deepEqual(rules, [
+    '.day-cell[data-day-cell-variant=grid] .day-number',
+  ]);
+});

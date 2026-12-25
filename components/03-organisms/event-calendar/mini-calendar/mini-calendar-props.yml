@@ -1,0 +1,52 @@
+# mini-calendar-props.yml
+#
+# Mini calendar property definitions: single source for Storybook controls and
+# docs. The weeks are a list of objects, so the stories pass them directly.
+
+heading:
+  twigProp: mini_calendar__heading
+  name: Month
+  type: string
+  required: false
+  description: The month shown above the calendar. Also names the grid.
+  default: October 2026
+  control: text
+
+headingLevel:
+  twigProp: mini_calendar__heading_level
+  name: Heading level
+  type: select
+  required: false
+  description: The level of the month heading.
+  default: 2
+  options:
+    - 2
+    - 3
+    - 4
+    - 5
+    - 6
+  control: select
+
+past:
+  twigProp: mini_calendar__past
+  name: Past month
+  type: boolean
+  required: false
+  description: A history icon on the month heading.
+  default: false
+
+prevDisabled:
+  twigProp: mini_calendar__prev_disabled
+  name: Previous disabled
+  type: boolean
+  required: false
+  description: The first month, so Previous is disabled.
+  default: false
+
+nextDisabled:
+  twigProp: mini_calendar__next_disabled
+  name: Next disabled
+  type: boolean
+  required: false
+  description: The last month, so Next is disabled.
+  default: false
