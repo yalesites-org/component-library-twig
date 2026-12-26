@@ -1,0 +1,44 @@
+# month-grid-props.yml
+#
+# Month grid organism property definitions: single source for Storybook controls
+# and docs. The weeks list is an object, so the stories pass it directly.
+
+label:
+  twigProp: month_grid__label
+  name: Accessible label
+  type: string
+  required: false
+  description: Name of the grid for screen readers, the month and year.
+  default: October 2026
+  control: text
+
+maxEvents:
+  twigProp: month_grid__max_events
+  name: Event slots
+  type: select
+  required: false
+  description: Event slots per day before "N more events", 1 to 4.
+  default: 2
+  options:
+    - 1
+    - 2
+    - 3
+    - 4
+  control: select
+
+showPlace:
+  twigProp: month_grid__show_place
+  name: Show place
+  type: boolean
+  required: false
+  description: Show each event's place.
+  default: true
+
+rowHeight:
+  twigProp: month_grid__row_height
+  name: Row height (rem)
+  type: number
+  required: false
+  description: Day height, 6.875 to 13.75 rem (110 to 220px). Default 9.25 rem (148px).
+  default: 9.25
+  control: number

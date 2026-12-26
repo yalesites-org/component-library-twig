@@ -9,7 +9,10 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
+
+import { parse } from 'postcss';
+import * as sass from 'sass';
 
 const dir = path.dirname(fileURLToPath(import.meta.url));
 const read = (f) => fs.readFileSync(path.join(dir, f), 'utf8');
@@ -59,6 +62,48 @@ test('states are data attributes; styles use tokens only', () => {
   assert.match(scss, /--color-blue-medium/);
   assert.match(scss, /--color-gray-600/);
   assert.match(scss, /prefers-reduced-motion: reduce/);
+});
+
+// The month grid is white on every section theme, but a section sets its own
+// link colors, white on the dark ones. In-day titles must not pick those up.
+test('in-day titles keep the title color when hovered, visited or cut off', () => {
+  const file = path.join(dir, '_yds-event-item.scss');
+  const root = path.resolve(dir, '../../../..');
+  const { css } = sass.compileString(scss, {
+    loadPaths: [root, path.join(root, 'node_modules')],
+    url: pathToFileURL(file),
+    quietDeps: true,
+    logger: sass.Logger.silent,
+  });
+  const declared = (subject) => {
+    const found = {};
+    parse(css).walkRules((rule) => {
+      if (rule.selector.endsWith(subject) && /in-day/.test(rule.selector)) {
+        found.selector = rule.selector;
+        rule.walkDecls((decl) => {
+          found[decl.prop] = decl.value;
+        });
+      }
+    });
+    return found;
+  };
+
+  const link = declared('.event-item__title .link[data-link-style]');
+  // The layout's section-theme rule for `.link` counts four classes and
+  // attributes, so a tie would lose to it on source order.
+  assert.ok(link.selector.match(/\.[\w-]+|\[[^\]]*\]/g).length > 4);
+  [
+    '--color-link-hover',
+    '--color-link-visited-base',
+    '--color-link-visited-hover',
+  ].forEach((prop) => {
+    assert.equal(link[prop], 'var(--event-item-title-color)', prop);
+  });
+  // The ellipsis takes its color from the clamped box, not from the link.
+  assert.equal(
+    declared('.event-item__title').color,
+    'var(--event-item-title-color)',
+  );
 });
 
 test('every state in the spec has a story, in both variants', () => {

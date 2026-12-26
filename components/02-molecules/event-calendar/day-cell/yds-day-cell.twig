@@ -23,6 +23,10 @@
  # - day_cell__bars: grid only, a list of Multi-day bar data: { title, date_range,
  #   label_range, url, past }. Each takes one event slot.
  # - day_cell__max_events: grid only, event slots shown, 1 to 4. Default 2.
+ # - day_cell__reserved_slots: grid only, slots left blank for a bar the parent
+ #   draws across several days. Default 0.
+ # - day_cell__empty_slots: grid only, extra blank rows that keep the parent's
+ #   bars in position without using an event slot. Default 0.
  # - day_cell__show_place: grid only, show each event's place. Default true.
  # - day_cell__min_height: grid only, height in rem, 6.875 to 13.75. Default 9.25 (148px).
  # - day_cell__event_count: compact only, how many single-day events. Three dots
@@ -103,7 +107,9 @@
   {% set day_cell__bars_list = (day_cell__bars|default([]))|slice(0, day_cell__max) %}
   {% set day_cell__events_list = day_cell__events|default([]) %}
   {# A Multi-day bar takes one event slot, so that day shows one fewer single event. #}
-  {% set day_cell__slots = max(0, day_cell__max - day_cell__bars_list|length) %}
+  {% set day_cell__reserved = day_cell__reserved_slots|default(0) %}
+  {% set day_cell__blank = day_cell__reserved + day_cell__empty_slots|default(0) %}
+  {% set day_cell__slots = max(0, day_cell__max - day_cell__bars_list|length - day_cell__reserved) %}
   {% set day_cell__hidden_count = max(0, day_cell__events_list|length - day_cell__slots) %}
   {% set day_cell__visible_events = day_cell__expanded ? day_cell__events_list : day_cell__events_list|slice(0, day_cell__slots) %}
   {% if day_cell__expanded %}
@@ -123,8 +129,13 @@
       day_number__past: day_cell__past,
       day_number__other_month: day_cell__other_month,
     } only %}
-    {% if day_cell__bars_list|length > 0 or day_cell__visible_events|length > 0 %}
+    {% if day_cell__bars_list|length > 0 or day_cell__visible_events|length > 0 or day_cell__blank > 0 %}
       <ul {{ bem('events', [], day_cell__base_class) }}>
+        {% if day_cell__blank > 0 %}
+          {% for i in 1..day_cell__blank %}
+            <li {{ bem('item', ['reserved'], day_cell__base_class) }} aria-hidden="true"></li>
+          {% endfor %}
+        {% endif %}
         {% for bar in day_cell__bars_list %}
           <li {{ bem('item', [], day_cell__base_class) }}>
             {% include '@atoms/event-calendar/multi-day-bar/yds-multi-day-bar.twig' with {

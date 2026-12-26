@@ -64,7 +64,18 @@
       line-height: 1.2;
     }
 
+    // In-day titles sit on the grid's white surface on every section theme, so
+    // the section's link colors (white on the dark ones) must not reach them.
+    // The box color is what paints the ellipsis. `[data-link-style]` is there to
+    // outrank the layout's section-theme rule for `.link`.
+    .event-item__title .link[data-link-style] {
+      --color-link-hover: var(--event-item-title-color);
+      --color-link-visited-base: var(--event-item-title-color);
+      --color-link-visited-hover: var(--event-item-title-color);
+    }
+
     .event-item__title {
+      color: var(--event-item-title-color);
       display: -webkit-box;
       overflow: hidden;
       -webkit-box-orient: vertical;
