@@ -1,0 +1,116 @@
+{#
+ # Mini calendar: the small month calendar of the Compact month with list
+ # display, Monday to Sunday, one day button each. Built from the Month header,
+ # Weekday header cell, Day cell (compact) and Legend parts; copies none of
+ # their markup.
+ #
+ # The weekday row, every day (blank ones too) and the legend sit on one white
+ # surface. The Month header sits above it, on the section color.
+ #
+ # The grid is one tab stop: the selected day, else today, else the 1st.
+ # yds-mini-calendar.js moves it with the arrow, Home and End keys.
+ #
+ # Available Variables:
+ # - mini_calendar__heading: the month, e.g. "October 2026". Also names the grid.
+ # - mini_calendar__heading_level, mini_calendar__past,
+ #   mini_calendar__prev_disabled, mini_calendar__next_disabled: passed to
+ #   Month header.
+ # - mini_calendar__weeks: list of weeks, each { days }: seven of
+ #   { number, label, has_events, today, selected, past, pointed_at,
+ #   event_count, band }, as the compact Day cell takes them. A day outside the
+ #   month is { blank: true }.
+ #
+ # The parent sets outer margin and width; this part never does.
+ #}
+
+{% set mini_calendar__base_class = 'mini-calendar' %}
+{% set mini_calendar__weekdays = [
+  { text: 'Mon', label: 'Monday' },
+  { text: 'Tue', label: 'Tuesday' },
+  { text: 'Wed', label: 'Wednesday' },
+  { text: 'Thu', label: 'Thursday' },
+  { text: 'Fri', label: 'Friday' },
+  { text: 'Sat', label: 'Saturday' },
+  { text: 'Sun', label: 'Sunday' },
+] %}
+
+{# Each day is keyed week-column. Later loops win: selected, else today, else
+   the first day of the month. #}
+{% set mini_calendar__first = '' %}
+{% set mini_calendar__today = '' %}
+{% set mini_calendar__selected = '' %}
+{% for week in mini_calendar__weeks|default([]) %}
+  {% set mini_calendar__week = loop.index %}
+  {% for day in week.days %}
+    {% if not day.blank %}
+      {% set mini_calendar__key = mini_calendar__week ~ '-' ~ loop.index %}
+      {% if not mini_calendar__first %}
+        {% set mini_calendar__first = mini_calendar__key %}
+      {% endif %}
+      {% if day.today %}
+        {% set mini_calendar__today = mini_calendar__key %}
+      {% endif %}
+      {% if day.selected %}
+        {% set mini_calendar__selected = mini_calendar__key %}
+      {% endif %}
+    {% endif %}
+  {% endfor %}
+{% endfor %}
+{% set mini_calendar__tab_stop = mini_calendar__selected|default(mini_calendar__today)|default(mini_calendar__first) %}
+
+{% set mini_calendar__name = mini_calendar__heading|default('Event calendar') %}
+
+<div {{ bem(mini_calendar__base_class) }}>
+  {% include '@molecules/event-calendar/month-header/yds-month-header.twig' with {
+    month_header__heading: mini_calendar__name,
+    month_header__heading_level: mini_calendar__heading_level,
+    month_header__past: mini_calendar__past,
+    month_header__prev_disabled: mini_calendar__prev_disabled,
+    month_header__next_disabled: mini_calendar__next_disabled,
+  } only %}
+
+  <div {{ bem('surface', [], mini_calendar__base_class) }}>
+    <div {{ bem('grid', [], mini_calendar__base_class) }} role="grid" aria-label="{{ mini_calendar__name }}">
+      <div {{ bem('row', [], mini_calendar__base_class) }} role="row">
+        {% for weekday in mini_calendar__weekdays %}
+          <div role="columnheader">
+            {% include '@atoms/event-calendar/weekday-header-cell/yds-weekday-header-cell.twig' with {
+              weekday_header_cell__text: weekday.text,
+              weekday_header_cell__label: weekday.label,
+              weekday_header_cell__alignment: 'center',
+            } only %}
+          </div>
+        {% endfor %}
+      </div>
+
+      {% for week in mini_calendar__weeks|default([]) %}
+        {% set mini_calendar__week = loop.index %}
+        <div {{ bem('row', [], mini_calendar__base_class) }} role="row">
+          {% for day in week.days %}
+            <div role="gridcell"{% if day.selected %} aria-selected="true"{% endif %}>
+              {% if not day.blank %}
+                {% include '@molecules/event-calendar/day-cell/yds-day-cell.twig' with {
+                  day_cell__variant: 'compact',
+                  day_cell__number: day.number,
+                  day_cell__label: day.label,
+                  day_cell__has_events: day.has_events,
+                  day_cell__today: day.today,
+                  day_cell__selected: day.selected,
+                  day_cell__past: day.past,
+                  day_cell__pointed_at: day.pointed_at,
+                  day_cell__event_count: day.event_count,
+                  day_cell__band: day.band,
+                  day_cell__attributes: (mini_calendar__week ~ '-' ~ loop.index) == mini_calendar__tab_stop ? {} : { 'tabindex': '-1' },
+                } only %}
+              {% endif %}
+            </div>
+          {% endfor %}
+        </div>
+      {% endfor %}
+    </div>
+
+    {% include '@molecules/event-calendar/legend/yds-legend.twig' with {
+      legend__display: 'compact',
+    } only %}
+  </div>
+</div>

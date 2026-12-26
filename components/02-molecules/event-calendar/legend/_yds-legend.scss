@@ -1,7 +1,8 @@
 @use '../../../00-tokens/tokens';
 
 // Event Calendar legend. Layout and text only: the swatches are the Legend
-// key atom's. The Full month display sits under a 1px rule.
+// key atom's. It paints its own white surface, because the swatches and labels
+// are only readable on white. The Full month display sits under a 1px rule.
 .legend {
   --legend-text-color: var(--color-gray-700);
 
@@ -10,7 +11,9 @@
   align-items: center;
   gap: var(--size-spacing-3) var(--size-spacing-5);
   margin-block: 0;
-  padding: 0;
+  padding: var(--size-spacing-4) var(--size-spacing-3);
+  @include tokens.paint-surface(var(--color-basic-white));
+
   color: var(--legend-text-color);
   font-size: var(--font-size-14);
   line-height: 1.3;
@@ -30,7 +33,6 @@
   }
 
   &[data-legend-display='full-month'] {
-    padding-top: var(--size-spacing-4);
     border-top: var(--border-thickness-1) solid var(--color-gray-300);
   }
 }
