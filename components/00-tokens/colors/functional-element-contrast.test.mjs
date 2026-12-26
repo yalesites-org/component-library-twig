@@ -236,59 +236,32 @@ test('decorative rows are reported but never given a verdict', () => {
 // `02-molecules/link-grid/link-grid-heading-contrast.test.mjs` guards that and
 // forbids any layout rule targeting the heading.
 
-test('a themed section re-points link hover, not just resting', () => {
-  // The defect the :hover pass found (component-library-twig#714). A themed
-  // section declares its own `--color-link-hover` at the section root, but the
-  // link atom's `@each $globalTheme` loop declares
-  // `--color-link-hover: var(--color-slot-two)` ON the link element
-  // (`01-atoms/controls/text-link/_yds-text-link.scss`), and a declaration on
-  // the element always beats an inherited one -- so the section's choice never
-  // reached the link and every hovered link resolved to slot-two regardless of
-  // what the section painted. 1.82:1 on section six, 1.00:1 on section four.
-  // -
-  // Resting was never affected because that loop does NOT declare
-  // `--color-link-base`, which is why measuring only the resting colour found
-  // nothing.
+test('a themed section sets link hover once, at the section root', () => {
+  // A themed section declares `--color-link-hover` at its root (per-theme
+  // blocks) and links inherit it. This used to need a rule re-declaring hover
+  // on every link selector, because the link atom declared hover on the link
+  // element and so beat the inherited value (component-library-twig#714). The
+  // atom no longer does (YaleSites-Internal#2464, guarded by
+  // `link-colour-source.test.mjs`), so the patch is gone
+  // (YaleSites-Internal#2468) and a block sitting inside a themed section can
+  // set its own hover colour. A rule that re-declares hover on a link
+  // selector here would override those blocks again.
   const block = themedSectionBlock().replace(/\s+/g, ' ');
 
-  const hoverRule = block.match(
-    /([^{}]*)\{ --color-link-hover: var\(([^)]*)\)/,
+  assert.doesNotMatch(
+    block,
+    /--color-link-hover\s*:/,
+    'the themed-section rule must not re-declare --color-link-hover on link ' +
+      'selectors; hover reaches links by inheritance from the section root',
   );
 
-  assert.ok(
-    hoverRule,
-    'the themed-section rule must re-point --color-link-hover onto the link ' +
-      'elements, or the section root value never reaches them',
+  // The root value links inherit is still set for every section theme.
+  const layout = stripComments(layoutScss());
+  assert.match(
+    layout,
+    /--color-link-hover:\s*var\(--color-slot-(seven|eight)\)/,
+    'the per-theme section blocks must still declare --color-link-hover',
   );
-  assert.equal(
-    hoverRule[2],
-    '--color-section-foreground',
-    'hover must follow the section foreground, the same property the link grid ' +
-      'heading defers to -- not a fixed slot and not a new colour value',
-  );
-
-  // Every kind of link inside a section, not just the ones that happened to be
-  // measured. `.wrapped-callout__callout a` is the one that made this visible:
-  // it is a bare `<a>` in a WYSIWYG paragraph, so it matches none of the four
-  // selectors the `@each` loop covers and failed on all six section themes.
-  [
-    '.link',
-    '.text-field a',
-    '.caption a',
-    "[class*='__heading-link']",
-    '.link-grid__link',
-    '.wrapped-callout__callout a',
-    // Event details `plain-link` anchors (YaleSites-Internal#1836). The map
-    // selector also covers the directions link, which sits inside it.
-    '.event-meta__more-dates-link a',
-    '.event-meta__event-website-link a',
-    '.event-meta__event-show-map a',
-  ].forEach((selector) => {
-    assert.ok(
-      hoverRule[1].includes(selector),
-      `${selector} is not covered by the themed-section hover re-point`,
-    );
-  });
 });
 
 const ctaScss = () =>

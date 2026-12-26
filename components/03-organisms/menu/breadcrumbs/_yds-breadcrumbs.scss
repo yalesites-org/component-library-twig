@@ -158,8 +158,11 @@
     }
   }
 
+  // The separator is drawn in this color, so it follows the section like the
+  // links beside it. Brown-gray stays the fallback on white sections
+  // (YaleSites-Internal#2483).
   .search-result & {
-    color: var(--color-basic-brown-gray);
+    color: var(--color-section-foreground, var(--color-basic-brown-gray));
   }
 }
 
