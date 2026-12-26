@@ -48,7 +48,6 @@ export const HALO_COMPONENTS = [
   '02-molecules/content-spotlight-portrait',
   '02-molecules/inline-message',
   '02-molecules/link-grid',
-  '02-molecules/meta',
   '02-molecules/quick-links',
   '02-molecules/quote-callout',
   '02-molecules/search-result',

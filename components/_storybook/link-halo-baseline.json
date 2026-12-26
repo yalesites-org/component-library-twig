@@ -1754,6 +1754,118 @@
       "check": "contrast",
       "where": "yds-layout quote-callout a",
       "link": "a business cannot exist in a vacuum"
+    },
+    {
+      "story": "organisms-facts-and-figures-group-visreg--ai",
+      "themes": "global=six section=one component=five",
+      "state": "focus-visible",
+      "check": "contrast",
+      "where": "yds-layout facts-and-figures a.facts-and-figures__group__cta #2",
+      "link": "This is a link"
+    },
+    {
+      "story": "organisms-facts-and-figures-group-visreg--ai",
+      "themes": "global=six section=one component=five",
+      "state": "rest",
+      "check": "contrast",
+      "where": "yds-layout facts-and-figures a.facts-and-figures__group__cta #2",
+      "link": "This is a link"
+    },
+    {
+      "story": "organisms-facts-and-figures-group-visreg--its-your-yale",
+      "themes": "global=five section=one component=five",
+      "state": "focus-visible",
+      "check": "contrast",
+      "where": "yds-layout facts-and-figures a.facts-and-figures__group__cta #2",
+      "link": "This is a link"
+    },
+    {
+      "story": "organisms-facts-and-figures-group-visreg--its-your-yale",
+      "themes": "global=five section=one component=five",
+      "state": "rest",
+      "check": "contrast",
+      "where": "yds-layout facts-and-figures a.facts-and-figures__group__cta #2",
+      "link": "This is a link"
+    },
+    {
+      "story": "organisms-facts-and-figures-group-visreg--new-haven-green",
+      "themes": "global=two section=one component=five",
+      "state": "focus-visible",
+      "check": "contrast",
+      "where": "yds-layout facts-and-figures a.facts-and-figures__group__cta #2",
+      "link": "This is a link"
+    },
+    {
+      "story": "organisms-facts-and-figures-group-visreg--new-haven-green",
+      "themes": "global=two section=one component=five",
+      "state": "rest",
+      "check": "contrast",
+      "where": "yds-layout facts-and-figures a.facts-and-figures__group__cta #2",
+      "link": "This is a link"
+    },
+    {
+      "story": "organisms-facts-and-figures-group-visreg--old-blues",
+      "themes": "global=one section=one component=five",
+      "state": "focus-visible",
+      "check": "contrast",
+      "where": "yds-layout facts-and-figures a.facts-and-figures__group__cta #2",
+      "link": "This is a link"
+    },
+    {
+      "story": "organisms-facts-and-figures-group-visreg--old-blues",
+      "themes": "global=one section=one component=five",
+      "state": "rest",
+      "check": "contrast",
+      "where": "yds-layout facts-and-figures a.facts-and-figures__group__cta #2",
+      "link": "This is a link"
+    },
+    {
+      "story": "organisms-facts-and-figures-group-visreg--onha",
+      "themes": "global=four section=one component=five",
+      "state": "focus-visible",
+      "check": "contrast",
+      "where": "yds-layout facts-and-figures a.facts-and-figures__group__cta #2",
+      "link": "This is a link"
+    },
+    {
+      "story": "organisms-facts-and-figures-group-visreg--onha",
+      "themes": "global=four section=one component=five",
+      "state": "rest",
+      "check": "contrast",
+      "where": "yds-layout facts-and-figures a.facts-and-figures__group__cta #2",
+      "link": "This is a link"
+    },
+    {
+      "story": "organisms-facts-and-figures-group-visreg--shoreline-summer",
+      "themes": "global=three section=one component=five",
+      "state": "focus-visible",
+      "check": "contrast",
+      "where": "yds-layout facts-and-figures a.facts-and-figures__group__cta #2",
+      "link": "This is a link"
+    },
+    {
+      "story": "organisms-facts-and-figures-group-visreg--shoreline-summer",
+      "themes": "global=three section=one component=five",
+      "state": "rest",
+      "check": "contrast",
+      "where": "yds-layout facts-and-figures a.facts-and-figures__group__cta #2",
+      "link": "This is a link"
+    },
+    {
+      "story": "organisms-facts-and-figures-group-visreg--whitney-humanities-center",
+      "themes": "global=seven section=one component=five",
+      "state": "focus-visible",
+      "check": "contrast",
+      "where": "yds-layout facts-and-figures a.facts-and-figures__group__cta #2",
+      "link": "This is a link"
+    },
+    {
+      "story": "organisms-facts-and-figures-group-visreg--whitney-humanities-center",
+      "themes": "global=seven section=one component=five",
+      "state": "rest",
+      "check": "contrast",
+      "where": "yds-layout facts-and-figures a.facts-and-figures__group__cta #2",
+      "link": "This is a link"
     }
   ]
 }
