@@ -11,6 +11,10 @@
   --day-cell-more-color: var(--color-blue-medium);
   --day-cell-more-hover-color: var(--color-blue-yale);
 
+  // 10px in the design, between two spacing tokens. The month grid's Multi-day
+  // bar repeats it, so change both together.
+  --day-cell-space: calc(var(--size-spacing-3) + var(--size-spacing-1));
+
   box-sizing: border-box;
   display: flex;
   flex-direction: column;
@@ -29,7 +33,7 @@
   &__events {
     display: flex;
     flex-direction: column;
-    gap: var(--size-spacing-2);
+    gap: var(--day-cell-space);
     margin: 0;
     padding: 0;
     list-style: none;
@@ -38,6 +42,11 @@
   &__item {
     min-width: 0;
     margin: 0;
+
+    // Room for a Multi-day bar (24px) the parent draws across several days.
+    &--reserved {
+      height: var(--size-spacing-6);
+    }
   }
 
   // Grid variant: the week stays lined up because the height is a minimum;
@@ -45,8 +54,17 @@
   &[data-day-cell-variant='grid'] {
     gap: var(--size-spacing-2);
     min-height: var(--day-cell-min-height);
-    padding: var(--size-spacing-2);
+    padding: var(--day-cell-space);
     border: var(--border-thickness-1) solid var(--color-gray-300);
+
+    &[data-day-cell-other-month='true'] {
+      --day-cell-fill: var(--color-gray-100);
+    }
+
+    // A pointed-at multi-day span wins over the other-month fill.
+    &[data-day-cell-other-month='true'][data-day-cell-pointed-at='true'] {
+      --day-cell-fill: var(--color-blue-soft);
+    }
   }
 
   &__more {
@@ -58,7 +76,7 @@
     border: 0;
     @include tokens.paint-surface(transparent);
 
-    // The cell is always a white surface, so the link colors are fixed here:
+    // The cell is always a light surface, so the link colors are fixed here:
     // a dark section theme sets a light --color-link-base.
     color: var(--day-cell-more-color);
     cursor: pointer;

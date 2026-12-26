@@ -79,7 +79,7 @@ otherMonth:
   name: Other month
   type: boolean
   required: false
-  description: Gray 100 fill on the day number, for days outside the shown month.
+  description: Gray 100 fill, for days outside the shown month.
   default: false
 
 pointedAt:
