@@ -66,8 +66,12 @@
         flex: 0 calc(50% - var(--grid-gutter));
       }
 
+      // Tablets stay two across; four leaves about 156px a tile. The row fills
+      // the container, as the four-across row it replaces did, and a leftover
+      // tile keeps its column's width (YaleSites-Internal#2644).
       @media (min-width: tokens.$break-m) {
-        flex: 1 0 calc(25% - var(--grid-gutter));
+        flex: 0 0 calc(50% - calc(var(--grid-gutter) / 2));
+        max-width: calc(50% - calc(var(--grid-gutter) / 2));
       }
 
       @media (min-width: tokens.$break-l) {
