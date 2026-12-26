@@ -42,6 +42,17 @@ test('the region is a named carousel', () => {
   assert.match(out, /aria-label="Field trip"/);
 });
 
+test('a plain-text label names the region in place of the heading', () => {
+  // Drupal passes the heading as a render array, so it names the region with
+  // the gallery title as plain text.
+  const out = Twig.twig({
+    data: `{% include "${TEMPLATE}" with {media_slideshow__heading: {'#type': 'processed_text', '#text': 'Field trip'}, media_slideshow__label: 'Field trip', media_grid__items: []} %}`,
+    namespaces,
+    async: false,
+  }).render({});
+  assert.match(out, /<section[^>]*aria-label="Field trip"/);
+});
+
 test('every slide is a labeled group with its position', () => {
   const out = render(3);
   assert.equal(out.match(/aria-roledescription="slide"/g).length, 8);
