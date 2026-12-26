@@ -29,6 +29,40 @@ Drupal.behaviors.primaryNav = {
       });
     };
 
+    // The phone and tablet menu scrolls inside this panel. On desktop it is not
+    // a scroll container, so setting its scrollTop does nothing.
+    const panel = primaryNav.closest('.site-header__menu-wrapper');
+    let holdFrame;
+
+    // Holds a tapped row where it was on screen while the open section above it
+    // collapses. Otherwise the collapse pulls the row off the top of the panel.
+    const holdInPlace = (toggle, top, closingMenu) => {
+      const hold = () => {
+        panel.scrollTop += toggle.getBoundingClientRect().top - top;
+
+        // The fade-out animation keeps its end state, so it stays in this list
+        // after it finishes. Only a running one means the collapse is going on.
+        const isCollapsing = closingMenu
+          .getAnimations()
+          .some(({ playState }) => playState === 'running');
+
+        if (isCollapsing) {
+          holdFrame = requestAnimationFrame(hold);
+        }
+      };
+
+      hold();
+    };
+
+    // Let go as soon as the visitor scrolls the menu themselves.
+    if (panel) {
+      ['touchstart', 'wheel'].forEach((type) => {
+        panel.addEventListener(type, () => cancelAnimationFrame(holdFrame), {
+          passive: true,
+        });
+      });
+    }
+
     // Function to close dropdown when tabbing out of the expended menu.
     function tabOut(toggle, menu) {
       const parent = toggle.parentElement;
@@ -63,8 +97,18 @@ Drupal.behaviors.primaryNav = {
 
       // If opening an item, close all nav items.
       if (ariaButtonState === 'true') {
+        const openToggle = [...primaryNavToggles].find(
+          (toggle) => toggle.getAttribute('aria-expanded') === 'true',
+        );
+        const { top } = target.getBoundingClientRect();
+
+        cancelAnimationFrame(holdFrame);
         hideAll();
         show(target);
+
+        if (panel && openToggle) {
+          holdInPlace(target, top, openToggle.nextElementSibling);
+        }
 
         // Pass the expanded menu and related toggle to the tabOut function.
         tabOut(target, target.nextElementSibling);

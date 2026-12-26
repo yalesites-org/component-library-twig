@@ -253,7 +253,11 @@ $site-name-as-logo-height-sm: 6.25rem; // 100px
     left: 0;
     @include tokens.paint-surface(var(--color-background), background);
 
+    // 100dvh leaves out the iPhone browser bar, which 100vh counts as usable
+    // space. 100vh stays as the fallback for browsers without dvh.
     max-height: calc(100vh - var(--header-height-mobile));
+    max-height: calc(100dvh - var(--header-height-mobile));
+    padding-bottom: env(safe-area-inset-bottom, 0);
     width: 100vw;
     max-width: 100%;
     overflow-y: auto;
@@ -286,9 +290,23 @@ $site-name-as-logo-height-sm: 6.25rem; // 100px
       transform: translateY(0%);
     }
 
-    // when it's a simple menu with an image we need to set a min-height
+    // When it's a simple menu with an image, the menu covers the image. The
+    // header height includes that image, so on a short screen (a phone held
+    // sideways) cap the menu at the space left under the header bar and let
+    // the list scroll inside it (YaleSites-Internal#2643).
     [data-site-header-type='focus'][data-site-header-with-background-image] & {
-      min-height: var(--header-height-mobile);
+      --focus-menu-space: calc(
+        100vh - var(--header-bar-height-mobile, var(--header-height-mobile))
+      );
+
+      min-height: min(var(--header-height-mobile), var(--focus-menu-space));
+      max-height: var(--focus-menu-space);
+
+      @supports (height: 100dvh) {
+        --focus-menu-space: calc(
+          100dvh - var(--header-bar-height-mobile, var(--header-height-mobile))
+        );
+      }
     }
   }
 }
