@@ -1,0 +1,149 @@
+{#
+ # Month grid: the Full month display of the Event Calendar, Monday to Sunday,
+ # one row per week. Built from the Weekday header cell atom and the Day cell
+ # and Multi-day bar parts; copies none of their markup.
+ #
+ # Available Variables:
+ # - month_grid__label: accessible name of the grid, e.g. "October 2026".
+ # - month_grid__weeks: list of weeks, each { days, bars }.
+ #     days: seven of { number, label, date, has_events, today, past,
+ #       other_month, pointed_at, expanded, events }, as the Day cell takes them.
+ #     bars: the week's multi-day events, each { title, date_range, label_range,
+ #       url, past, pointed_at, start, span }. start is the column (1 is Monday)
+ #       and span the days covered in this week. A bar that crosses weeks is
+ #       listed once in each week.
+ # - month_grid__max_events: event slots per day, 1 to 4. Default 2.
+ # - month_grid__show_place: show each event's place. Default true.
+ # - month_grid__row_height: day height in rem, 6.875 to 13.75. Default 9.25.
+ #
+ # Below 840px the grid scrolls inside its box. The parent sets outer margin and
+ # width; this part never does.
+ #}
+
+{% set month_grid__base_class = 'month-grid' %}
+{% set month_grid__max = max(1, min(month_grid__max_events|default(2), 4)) %}
+{% set month_grid__weekdays = [
+  { text: 'Mon', label: 'Monday' },
+  { text: 'Tue', label: 'Tuesday' },
+  { text: 'Wed', label: 'Wednesday' },
+  { text: 'Thu', label: 'Thursday' },
+  { text: 'Fri', label: 'Friday' },
+  { text: 'Sat', label: 'Saturday' },
+  { text: 'Sun', label: 'Sunday' },
+] %}
+
+{% set month_grid__name = month_grid__label|default('Event calendar') %}
+
+{# Focusable so the box can be scrolled from the keyboard when it is narrow. #}
+<div {{ bem(month_grid__base_class) }} role="group" tabindex="0" aria-label="{{ month_grid__name }}">
+  <div {{ bem('table', [], month_grid__base_class) }} role="table" aria-label="{{ month_grid__name }}">
+    <div {{ bem('row', [], month_grid__base_class) }} role="row">
+      {% for weekday in month_grid__weekdays %}
+        <div {{ bem('heading', [], month_grid__base_class) }} role="columnheader">
+          {% include '@atoms/event-calendar/weekday-header-cell/yds-weekday-header-cell.twig' with {
+            weekday_header_cell__text: weekday.text,
+            weekday_header_cell__label: weekday.label,
+          } only %}
+        </div>
+      {% endfor %}
+    </div>
+
+    {% for week in month_grid__weeks|default([]) %}
+      {# By start day, give each bar the first slot no earlier bar holds on any of
+         its days. Lane -1 means every slot is taken. #}
+      {% set month_grid__bars = [] %}
+      {% for start in 1..7 %}
+        {% for bar in week.bars|default([]) %}
+          {% if bar.start == start %}
+            {% set month_grid__lane = -1 %}
+            {% for lane in 0..(month_grid__max - 1) %}
+              {% if month_grid__lane < 0 %}
+                {% set month_grid__clash = false %}
+                {% for placed in month_grid__bars %}
+                  {% if placed.lane == lane and placed.start + placed.span > bar.start %}
+                    {% set month_grid__clash = true %}
+                  {% endif %}
+                {% endfor %}
+                {% if not month_grid__clash %}
+                  {% set month_grid__lane = lane %}
+                {% endif %}
+              {% endif %}
+            {% endfor %}
+            {% set month_grid__bars = month_grid__bars|merge([bar|merge({ lane: month_grid__lane })]) %}
+          {% endif %}
+        {% endfor %}
+      {% endfor %}
+
+      <div {{ bem('row', [], month_grid__base_class) }} role="row">
+        {% for day in week.days %}
+          {% set month_grid__column = loop.index %}
+          {% set month_grid__starting = [] %}
+          {% set month_grid__overflow = [] %}
+          {% set month_grid__rows = 0 %}
+          {% set month_grid__drawn = 0 %}
+          {% set month_grid__continuing = '' %}
+          {% for placed in month_grid__bars %}
+            {% if placed.start <= month_grid__column and month_grid__column < placed.start + placed.span %}
+              {% if placed.lane >= 0 %}
+                {% set month_grid__rows = max(month_grid__rows, placed.lane + 1) %}
+                {% set month_grid__drawn = month_grid__drawn + 1 %}
+                {% if placed.start == month_grid__column %}
+                  {% set month_grid__starting = month_grid__starting|merge([placed]) %}
+                {% else %}
+                  {# The bar sits in an earlier cell, so this day's label names it. #}
+                  {% set month_grid__continuing = month_grid__continuing ~ '. Multi-day event continues: ' ~ placed.title %}
+                {% endif %}
+              {% else %}
+                {# No slot left: list it with the day's events, so "N more events" counts it. #}
+                {% set month_grid__overflow = month_grid__overflow|merge([{
+                  title: placed.title,
+                  url: placed.url,
+                  time: placed.date_range,
+                  past: placed.past,
+                }]) %}
+              {% endif %}
+            {% endif %}
+          {% endfor %}
+          {% set month_grid__events = day.events|default([]) %}
+          {% if month_grid__overflow|length > 0 %}
+            {% set month_grid__events = month_grid__overflow|merge(month_grid__events) %}
+          {% endif %}
+
+          <div {{ bem('cell', [], month_grid__base_class) }} role="cell">
+            {# The bar sits in its first day, so it comes first in that day's focus order. #}
+            {% for placed in month_grid__starting %}
+              <div {{ bem('bar', [], month_grid__base_class) }} style="--month-grid-bar-lane: {{ placed.lane }}; --month-grid-bar-span: {{ placed.span }}">
+                {% include '@atoms/event-calendar/multi-day-bar/yds-multi-day-bar.twig' with {
+                  multi_day_bar__title: placed.title,
+                  multi_day_bar__date_range: placed.date_range,
+                  multi_day_bar__label_range: placed.label_range,
+                  multi_day_bar__url: placed.url,
+                  multi_day_bar__past: placed.past,
+                  multi_day_bar__pointed_at: placed.pointed_at,
+                } only %}
+              </div>
+            {% endfor %}
+            {% include '@molecules/event-calendar/day-cell/yds-day-cell.twig' with {
+              day_cell__variant: 'grid',
+              day_cell__number: day.number,
+              day_cell__label: day.label ~ month_grid__continuing,
+              day_cell__date: day.date,
+              day_cell__has_events: day.has_events,
+              day_cell__today: day.today,
+              day_cell__past: day.past,
+              day_cell__other_month: day.other_month,
+              day_cell__pointed_at: day.pointed_at,
+              day_cell__expanded: day.expanded,
+              day_cell__events: month_grid__events,
+              day_cell__reserved_slots: month_grid__drawn,
+              day_cell__empty_slots: month_grid__rows - month_grid__drawn,
+              day_cell__max_events: month_grid__max,
+              day_cell__show_place: month_grid__show_place,
+              day_cell__min_height: month_grid__row_height|default(9.25),
+            } only %}
+          </div>
+        {% endfor %}
+      </div>
+    {% endfor %}
+  </div>
+</div>

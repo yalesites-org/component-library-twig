@@ -1,0 +1,113 @@
+@use '../../../00-tokens/tokens';
+
+// Event item molecule. States are data attributes the part owns; a parent
+// passes props and never restyles it. The Eyebrow label and Text link atoms
+// are reused as they are. Two things differ from the handoff text and are
+// noted on yalesites-org/YaleSites-Internal#2266: the in-day sizes (12.5px
+// time, 13.5px title) use the nearest type tokens, 13px and 14px.
+.event-item {
+  --event-item-title-color: var(--color-gray-800);
+  --event-item-title-weight: var(--font-weights-mallory-medium);
+  --event-item-title-size: var(--font-size-21);
+  --event-item-meta-color: var(--color-gray-700);
+
+  display: flex;
+  flex-direction: column;
+  gap: var(--size-spacing-2);
+  box-sizing: border-box;
+  min-width: 0;
+
+  &__title {
+    display: block;
+    min-width: 0;
+    font-size: var(--event-item-title-size);
+    line-height: 1.25;
+    overflow-wrap: anywhere;
+
+    // Event titles read as plain text until pointed at: the template asks the
+    // Text link atom for its no-underline style, so the underline grows in on
+    // hover. Only the color and weight are set here.
+    .link {
+      --color-link-base: var(--event-item-title-color);
+
+      color: var(--event-item-title-color);
+      font-weight: var(--event-item-title-weight);
+    }
+  }
+
+  &__speaker,
+  &__when {
+    display: block;
+    color: var(--event-item-meta-color);
+    font-size: var(--font-size-16);
+    line-height: 1.3;
+  }
+
+  &__hidden {
+    @include tokens.visually-hidden;
+  }
+
+  // List variant (Compact month with list, phone). The title shrinks from 21px
+  // to 19px at tablet and phone.
+  @media (max-width: tokens.$break-mobile-max) {
+    --event-item-title-size: var(--font-size-19);
+  }
+
+  // In-day variant (Full month grid): small, two title lines then an ellipsis.
+  &[data-event-item-variant='in-day'] {
+    --event-item-title-size: var(--font-size-14);
+
+    gap: var(--size-spacing-1);
+
+    .event-item__when {
+      font-size: var(--font-size-13);
+      line-height: 1.2;
+    }
+
+    // In-day titles sit on the grid's white surface on every section theme, so
+    // the section's link colors (white on the dark ones) must not reach them.
+    // The box color is what paints the ellipsis. `[data-link-style]` is there to
+    // outrank the layout's section-theme rule for `.link`.
+    .event-item__title .link[data-link-style] {
+      --color-link-hover: var(--event-item-title-color);
+      --color-link-visited-base: var(--event-item-title-color);
+      --color-link-visited-hover: var(--event-item-title-color);
+    }
+
+    .event-item__title {
+      color: var(--event-item-title-color);
+      display: -webkit-box;
+      overflow: hidden;
+      -webkit-box-orient: vertical;
+      -webkit-line-clamp: 2;
+      line-clamp: 2;
+      line-height: 1.25;
+    }
+  }
+
+  // Past: Gray 600 title in regular weight (6.48:1), no icon.
+  &[data-event-item-past='true'] {
+    --event-item-title-color: var(--color-gray-600);
+    --event-item-title-weight: var(--font-weights-mallory-book);
+  }
+
+  // Hover: the title underline grows in, as a real hover does.
+  &[data-event-item-hover='true'] .event-item__title .link {
+    background-size: 100% var(--thickness);
+    color: var(--color-link-hover);
+  }
+
+  // Focus: 2px Medium Blue ring with a 2px offset, as a real focus does.
+  &[data-event-item-focus='true'] .event-item__title .link,
+  .event-item__title .link:focus-visible {
+    outline: var(--size-thickness-2) solid var(--color-blue-medium);
+    outline-offset: var(--size-thickness-2);
+  }
+
+  // Hover motion is off with reduced motion.
+  @media (prefers-reduced-motion: reduce) {
+    .event-item__title .link {
+      transition: none;
+    }
+  }
+}

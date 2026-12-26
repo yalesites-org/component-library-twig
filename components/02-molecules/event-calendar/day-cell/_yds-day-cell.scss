@@ -1,0 +1,134 @@
+@use '../../../00-tokens/tokens';
+
+// Day cell molecule. States are data attributes the part owns and it hands
+// down as props to Day number and the markers; a parent passes props and
+// never restyles it. Grid heights: 148px = 9.25rem, set per cell by the
+// min-height prop (110px to 220px). Compact day button: 56px = 3.5rem,
+// 52px = 3.25rem on phone.
+.day-cell {
+  --day-cell-fill: var(--color-basic-white);
+  --day-cell-min-height: 9.25rem;
+  --day-cell-more-color: var(--color-blue-medium);
+  --day-cell-more-hover-color: var(--color-blue-yale);
+
+  // 10px in the design, between two spacing tokens. The month grid's Multi-day
+  // bar repeats it, so change both together.
+  --day-cell-space: calc(var(--size-spacing-3) + var(--size-spacing-1));
+
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  @include tokens.paint-surface(var(--day-cell-fill));
+
+  &[data-day-cell-pointed-at='true'] {
+    --day-cell-fill: var(--color-blue-soft);
+  }
+
+  // Day number is an inline-flex atom; keep it at the top left of the cell.
+  .day-number {
+    align-self: flex-start;
+  }
+
+  &__events {
+    display: flex;
+    flex-direction: column;
+    gap: var(--day-cell-space);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  &__item {
+    min-width: 0;
+    margin: 0;
+
+    // Room for a Multi-day bar (24px) the parent draws across several days.
+    &--reserved {
+      height: var(--size-spacing-6);
+    }
+  }
+
+  // Grid variant: the week stays lined up because the height is a minimum;
+  // the expanded day grows, and only its week's row grows with it.
+  &[data-day-cell-variant='grid'] {
+    gap: var(--size-spacing-2);
+    min-height: var(--day-cell-min-height);
+    padding: var(--day-cell-space);
+    border: var(--border-thickness-1) solid var(--color-gray-300);
+
+    &[data-day-cell-other-month='true'] {
+      --day-cell-fill: var(--color-gray-100);
+    }
+
+    // A pointed-at multi-day span wins over the other-month fill.
+    &[data-day-cell-other-month='true'][data-day-cell-pointed-at='true'] {
+      --day-cell-fill: var(--color-blue-soft);
+    }
+  }
+
+  &__more {
+    align-self: flex-start;
+    box-sizing: border-box;
+    min-height: var(--size-spacing-6);
+    margin-top: auto;
+    padding: 0;
+    border: 0;
+    @include tokens.paint-surface(transparent);
+
+    // The cell is always a light surface, so the link colors are fixed here:
+    // a dark section theme sets a light --color-link-base.
+    color: var(--day-cell-more-color);
+    cursor: pointer;
+    font: inherit;
+    font-size: var(--font-size-14);
+    font-weight: var(--font-weights-mallory-medium);
+    text-decoration: underline;
+
+    &:hover {
+      color: var(--day-cell-more-hover-color);
+    }
+
+    &:focus-visible {
+      outline: var(--size-thickness-2) solid var(--color-blue-medium);
+      outline-offset: var(--size-thickness-2);
+    }
+  }
+
+  // Compact variant: one day button holding the number, band and markers.
+  &[data-day-cell-variant='compact'] {
+    --day-cell-height: 3.5rem;
+
+    align-items: center;
+    gap: var(--size-spacing-1);
+    width: 100%;
+    height: var(--day-cell-height);
+    padding: 0;
+    border: 0;
+    color: inherit;
+    cursor: pointer;
+    font: inherit;
+    text-align: center;
+
+    @media (max-width: tokens.$break-mobile-max) {
+      --day-cell-height: 3.25rem;
+    }
+
+    &:focus-visible {
+      outline: var(--size-thickness-2) solid var(--color-blue-medium);
+      outline-offset: calc(var(--size-thickness-2) * -1);
+    }
+  }
+
+  &__band {
+    display: block;
+    align-self: stretch;
+  }
+
+  &__markers {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--size-spacing-1);
+  }
+}

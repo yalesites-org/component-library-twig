@@ -1,0 +1,116 @@
+import { Meta, Canvas, Controls } from '@storybook/blocks';
+import * as Stories from './month-grid.stories';
+import { twigPropsTable } from '../../../_storybook/twig-props-table.mdx';
+import componentProps from './month-grid-props.yml';
+
+<Meta of={Stories} name="Overview" />
+
+# Month grid
+
+The Full month display of the Event Calendar: Monday to Sunday, one row per week. The parent sets outer margin and width.
+
+## Playground
+
+<div className="sb-contained-canvas">
+  <Canvas of={Stories.Playground} />
+</div>
+<Controls of={Stories.Playground} />
+
+## States
+
+### Default
+
+Today, past days, other-month days, "N more events" and a multi-day event.
+
+<div className="sb-contained-canvas">
+  <Canvas of={Stories.Default} />
+</div>
+
+### Empty
+
+A month with no events still draws.
+
+<div className="sb-contained-canvas">
+  <Canvas of={Stories.Empty} />
+</div>
+
+### Expanded day
+
+An expanded day grows its week only.
+
+<div className="sb-contained-canvas">
+  <Canvas of={Stories.ExpandedDay} />
+</div>
+
+### Pointed at multi day
+
+A multi-day event that is pointed at.
+
+<div className="sb-contained-canvas">
+  <Canvas of={Stories.PointedAtMultiDay} />
+</div>
+
+### Overlapping multi day
+
+Overlapping multi-day events stack; each takes one slot on the days it covers.
+
+<div className="sb-contained-canvas">
+  <Canvas of={Stories.OverlappingMultiDay} />
+</div>
+
+### Multi day overflow
+
+A multi-day event with no slot left is counted in "N more events".
+
+<div className="sb-contained-canvas">
+  <Canvas of={Stories.MultiDayOverflow} />
+</div>
+
+### Across weeks
+
+A multi-day event that crosses weeks has one bar in each week.
+
+<div className="sb-contained-canvas">
+  <Canvas of={Stories.AcrossWeeks} />
+</div>
+
+### No place
+
+Place turned off.
+
+<div className="sb-contained-canvas">
+  <Canvas of={Stories.NoPlace} />
+</div>
+
+### Narrow container
+
+Under 840px the grid scrolls inside its box.
+
+<div className="sb-contained-canvas">
+  <Canvas of={Stories.NarrowContainer} />
+</div>
+
+## Properties
+
+### Optional Properties
+
+{twigPropsTable(componentProps, 'optional')}
+
+### Weeks
+
+`month_grid__weeks` is a list of `{ days, bars }`. `days` holds seven Day cell data objects. `bars` holds the week's multi-day events: `{ title, date_range, label_range, url, past, pointed_at, start, span }`, where `start` is the column (1 is Monday) and `span` the number of days covered in that week.
+
+## Technical Specifications
+
+- **Atomic Level**: Organism
+- **Template**: `yds-month-grid.twig`
+- **Styles**: `_yds-month-grid.scss`
+- **Composed from**: Weekday header cell, Day cell, Multi-day bar
+- **Not included**: expanding a day on click, pointing at a multi-day event, and the phone layout under 840px
+
+### Accessibility
+
+- A table with a named grid and Monday to Sunday column headers.
+- A multi-day bar is one link in its first day of each week, so it is read and focused once per week.
+- The later days of a span add "Multi-day event continues" and the title to their day label.
+- The scrolling box takes focus, so a keyboard can scroll it when it is narrow.

@@ -151,6 +151,118 @@ test('every solid paint in the compiled bundle carries a matching halo', () => {
   assert.match(registered, /syntax:\s*['"]<color>['"]/);
 });
 
+/**
+ * Pseudo-element backdrops. `paint-surface` hands the halo to the rule that
+ * paints, but a `::before`/`::after` overlay paints behind text that belongs to
+ * its owner, so the owner must name the halo itself with `link-halo`. A rule
+ * that paints a positioned pseudo-element is flagged unless the owner sets
+ * `--color-text-shadow` or the rule carries a loud comment
+ * `/* link-halo: none needed - <reason> *\/` (a `//` comment does not survive
+ * compilation, so it cannot be seen).
+ */
+const PSEUDO_END = /(::?(?:before|after))$/;
+const OPT_OUT = /link-halo:\s*none needed\s*[-:–—]?\s*\S/;
+
+/**
+ * Flags every rule in `root` that paints a positioned `::before`/`::after`
+ * whose owning selector sets no `--color-text-shadow`.
+ */
+function findUnhaloedPseudoPaints(root) {
+  // `inherit` is what a clear paint emits: it hands the halo back, so it names nothing.
+  const haloOwners = new Set();
+  root.walkRules((rule) => {
+    if (
+      rule.nodes.some(
+        (n) =>
+          n.type === 'decl' &&
+          n.prop === '--color-text-shadow' &&
+          n.value !== 'inherit',
+      )
+    ) {
+      rule.selectors.forEach((selector) => haloOwners.add(selector));
+    }
+  });
+
+  const flagged = [];
+  root.walkRules((rule) => {
+    const decls = rule.nodes.filter((n) => n.type === 'decl');
+    const paints = decls.some(
+      (n) => /^background(-color)?$/.test(n.prop) && !CLEAR.test(n.value),
+    );
+    const positioned = decls.some(
+      (n) => n.prop === 'position' && /^(absolute|fixed)$/.test(n.value),
+    );
+    if (!paints || !positioned) return;
+    if (rule.nodes.some((n) => n.type === 'comment' && OPT_OUT.test(n.text))) {
+      return;
+    }
+
+    rule.selectors
+      .filter((selector) => PSEUDO_END.test(selector))
+      .filter((selector) => !haloOwners.has(selector.replace(PSEUDO_END, '')))
+      .forEach((selector) => flagged.push(selector));
+  });
+  return flagged;
+}
+
+test('a positioned pseudo-element paint needs its owner to set a link halo', () => {
+  const root = parse(
+    sass.compile(path.join(repoRoot, 'components/style.scss'), sassOptions).css,
+  );
+  const flagged = findUnhaloedPseudoPaints(root);
+
+  assert.deepEqual(
+    flagged,
+    [],
+    `These paint a positioned \`::before\`/\`::after\` but the owning selector ` +
+      `sets no link halo, so links over the overlay draw a wrong-coloured ring. ` +
+      `Add \`@include tokens.link-halo(<the painted colour>)\` to the owner, or ` +
+      `\`/* link-halo: none needed - <reason> */\` inside the painting rule ` +
+      `if no text sits over it (YaleSites-Internal#2470):\n${flagged.join(
+        '\n',
+      )}`,
+  );
+});
+
+test('the pseudo-element guard catches a missing halo and honours opt-outs', () => {
+  const check = (scss) =>
+    findUnhaloedPseudoPaints(parse(sass.compileString(scss, sassOptions).css));
+  const overlay = `position: absolute; background-color: red;`;
+
+  assert.deepEqual(
+    check(`.a { position: relative; &::before { ${overlay} } }`),
+    ['.a::before'],
+  );
+  assert.deepEqual(
+    check(`.a { --color-text-shadow: red; &::after { ${overlay} } }`),
+    [],
+  );
+  assert.deepEqual(
+    check(`.a::before { ${overlay} } .a { --color-text-shadow: red; }`),
+    [],
+  );
+  assert.deepEqual(
+    check(`.a { --color-text-shadow: inherit; } .a::before { ${overlay} }`),
+    ['.a::before'],
+    'a clear paint hands the halo back, so it does not count',
+  );
+  assert.deepEqual(
+    check(
+      `.a::before { /* link-halo: none needed - divider line */ ${overlay} }`,
+    ),
+    [],
+  );
+  assert.deepEqual(
+    check(`.a::before { /* link-halo: none needed */ ${overlay} }`),
+    ['.a::before'],
+    'an opt-out must give a reason',
+  );
+  assert.deepEqual(
+    check(`.a::before { position: static; background-color: red; }`),
+    [],
+  );
+});
+
 test('paint-surface paints and sets the same halo; a clear hands it back', () => {
   const { css } = sass.compileString(
     `@use 'components/00-tokens/colors/surface-contract' as surface;

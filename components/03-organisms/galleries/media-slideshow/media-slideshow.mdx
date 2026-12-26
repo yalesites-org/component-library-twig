@@ -1,0 +1,96 @@
+import { Meta, Canvas, Controls } from '@storybook/blocks';
+import * as MediaSlideshowStories from './media-slideshow.stories';
+
+<Meta of={MediaSlideshowStories} name="Overview" />
+
+# Gallery Slideshow
+
+The Gallery Slideshow shows one large image at a time, moved by the visitor with the Previous and Next buttons, the Left and Right arrow keys, or a swipe. It takes the same items as the Gallery grid. It stops at the first and last image and never wraps. The image is plain content: selecting it does nothing, and the Slideshow has no full-screen viewer.
+
+## Interactive Preview
+
+Use the controls panel to choose which image is shown first and to change the gallery heading.
+
+<Canvas of={MediaSlideshowStories.Slideshow} />
+<Controls of={MediaSlideshowStories.Slideshow} />
+
+## Middle image
+
+With an image in the middle of the set, both buttons are at full strength. At the first and last image the end button is dimmed and marked `aria-disabled`.
+
+<Canvas of={MediaSlideshowStories.MiddleImage} />
+
+## Properties
+
+<div
+  className="sb-table-scroll"
+  role="region"
+  aria-label="Slideshow properties"
+  tabIndex={0}
+>
+  <table>
+    <thead>
+      <tr>
+        <th>Property</th>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>
+          <code>media_grid__items</code>
+        </td>
+        <td>
+          <code>array</code>
+        </td>
+        <td>Images, in the same item shape as the Gallery grid</td>
+      </tr>
+      <tr>
+        <td>
+          <code>media_slideshow__heading</code>
+        </td>
+        <td>
+          <code>string</code>
+        </td>
+        <td>Optional heading. Also names the carousel region.</td>
+      </tr>
+      <tr>
+        <td>
+          <code>media_slideshow__current</code>
+        </td>
+        <td>
+          <code>number</code>
+        </td>
+        <td>1-based index of the image shown. Defaults to 1.</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+## Technical Specifications
+
+- **Atomic Level**: Organism
+- **Template**: `yds-media-slideshow.twig`
+- **Styles**: `_yds-media-slideshow.scss`
+- **Behavior**: `yds-media-slideshow.js` (`Drupal.behaviors.mediaSlideshow`)
+
+### Accessibility
+
+- The section is a carousel region named by the heading, and each slide is a labeled group ("3 of 10").
+- Previous and Next are real buttons with text labels. The end button is `aria-disabled` rather than removed.
+- The Previous and Next buttons show a two-tone keyboard focus ring (Yale Blue outside, white inside) that holds on photos and dark sections.
+- Each slide's count reads "Image 3 of 8" to screen readers (a visually hidden "Image" before the visible "3 of 8") and sits in a polite live region.
+- Left and Right arrow keys move the image when focus is in the carousel.
+- Slides move over 250ms, and are instant when the visitor's device asks for reduced motion.
+- There is no autoplay. Images change only when the visitor acts.
+
+### Responsive Behavior
+
+- The block is a size container, so layout follows the block width, not the viewport.
+- From 600px of block width the count sits to the right of the heading and caption. Below that the row stacks: count, heading, caption.
+- The buttons sit 16px from the image edge, and 8px when the block is under 400px wide.
+
+---
+
+**Need help?** Refer to the [Storybook Migration Guide](../../../../STORYBOOK-MIGRATION-GUIDE.md) for more information on the documentation structure.
