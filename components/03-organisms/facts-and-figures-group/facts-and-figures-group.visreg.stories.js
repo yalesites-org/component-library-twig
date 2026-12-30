@@ -173,3 +173,45 @@ export const AI = themeStories.six;
 export const WhitneyHumanitiesCenter = themeStories.seven;
 
 ItsYourYale.storyName = 'It’s Your Yale';
+
+/**
+ * Item counts for each column count. Counts do not vary by theme, so one theme
+ * is enough (YaleSites-Internal#2514).
+ */
+const factItems = (count) => {
+  const facts = factsAndFiguresGroupData.facts_and_figures__group;
+
+  return Array.from({ length: count }, (_, index) => ({
+    ...facts[index % facts.length],
+    facts_and_figures__has_icon: 'false',
+  }));
+};
+
+const renderItemCounts = (gridCount) =>
+  createSectionWrapper(
+    'one',
+    createVariations(
+      (count) =>
+        factsAndFiguresGroupTwig({
+          ...factsAndFiguresGroupData,
+          facts_and_figures__group__has_icon: 'false',
+          facts_and_figures__group__grid_count: gridCount,
+          facts_and_figures__group__alignment: 'left',
+          facts_and_figures__group__presentation_style: 'basic',
+          facts_and_figures__group__theme: 'one',
+          facts_and_figures__group__bg_image: false,
+          facts_and_figures__group: factItems(count),
+        }),
+      [1, 3, 12],
+      `Item Counts, ${gridCount} columns`,
+      '',
+      'Items',
+    ),
+    { width: 'site', primaryWidth: '100%' },
+  );
+
+export const ItemCountsTwoColumns = () => renderItemCounts('two');
+
+export const ItemCountsThreeColumns = () => renderItemCounts('three');
+
+export const ItemCountsFourColumns = () => renderItemCounts('four');

@@ -81,3 +81,32 @@ export const AI = themeStories.six;
 export const WhitneyHumanitiesCenter = themeStories.seven;
 
 ItsYourYale.storyName = 'It’s Your Yale';
+
+/**
+ * Item counts for each card size. Counts do not vary by theme, so one theme is
+ * enough (YaleSites-Internal#2514).
+ */
+const renderItemCounts = (cardSize) =>
+  createSectionWrapper(
+    sectionThemes[0],
+    createVariations(
+      (count) =>
+        customCardCollectionTwig({
+          custom_card_collection__heading: 'Custom Card Collection',
+          custom_card_collection__card_size: cardSize,
+          custom_card_collection__cards: Array.from({ length: count }),
+          ...customCardData,
+          custom_card__image: 'true',
+          ...imageData.responsive_images['3x2'],
+        }),
+      [1, 3, 12],
+      `Item Counts, ${cardSize} cards`,
+      '',
+      'Items',
+    ),
+    { width: 'site', primaryWidth: '100%' },
+  );
+
+export const ItemCountsLargeCards = () => renderItemCounts('large');
+
+export const ItemCountsSmallCards = () => renderItemCounts('small');
