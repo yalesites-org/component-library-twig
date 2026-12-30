@@ -25,11 +25,6 @@
     --day-cell-fill: var(--color-blue-soft);
   }
 
-  // Day number is an inline-flex atom; keep it at the top left of the cell.
-  .day-number {
-    align-self: flex-start;
-  }
-
   &__events {
     display: flex;
     flex-direction: column;
@@ -56,6 +51,12 @@
     min-height: var(--day-cell-min-height);
     padding: var(--day-cell-space);
     border: var(--border-thickness-1) solid var(--color-gray-300);
+
+    // Day number is an inline-flex atom; keep it at the top left of the cell.
+    // The compact day button centers it over its dots instead.
+    .day-number {
+      align-self: flex-start;
+    }
 
     &[data-day-cell-other-month='true'] {
       --day-cell-fill: var(--color-gray-100);

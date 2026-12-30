@@ -1,0 +1,111 @@
+import { Meta, Canvas, Controls } from '@storybook/blocks';
+import * as Stories from './mini-calendar.stories';
+import { twigPropsTable } from '../../../_storybook/twig-props-table.mdx';
+import componentProps from './mini-calendar-props.yml';
+
+<Meta of={Stories} name="Overview" />
+
+# Mini calendar
+
+The small month calendar of the Event Calendar's Compact month with list display: a Month header, a Monday to Sunday row, one button per day and the Legend. The parent sets outer margin and width.
+
+## Playground
+
+<div className="sb-contained-canvas">
+  <Canvas of={Stories.Playground} />
+</div>
+<Controls of={Stories.Playground} />
+
+## States
+
+### Default
+
+Today is solid Yale Blue. Days with events have a bold number, up to three dots and then a "+". A multi-day event is one band.
+
+<div className="sb-contained-canvas">
+  <Canvas of={Stories.Default} />
+</div>
+
+### No events
+
+<div className="sb-contained-canvas">
+  <Canvas of={Stories.Empty} />
+</div>
+
+### Selected day
+
+<div className="sb-contained-canvas">
+  <Canvas of={Stories.SelectedDay} />
+</div>
+
+### Selected today
+
+<div className="sb-contained-canvas">
+  <Canvas of={Stories.SelectedToday} />
+</div>
+
+### Pointed at
+
+The days of the multi-day event a visitor points at in the list.
+
+<div className="sb-contained-canvas">
+  <Canvas of={Stories.PointedAt} />
+</div>
+
+### First and last month
+
+Previous is disabled on the first month, Next on the last.
+
+<div className="sb-contained-canvas">
+  <Canvas of={Stories.FirstMonth} />
+</div>
+
+<div className="sb-contained-canvas">
+  <Canvas of={Stories.LastMonth} />
+</div>
+
+### Past month
+
+<div className="sb-contained-canvas">
+  <Canvas of={Stories.PastMonth} />
+</div>
+
+### Tablet width
+
+<div className="sb-contained-canvas">
+  <Canvas of={Stories.Tablet} />
+</div>
+
+### Full width
+
+<div className="sb-contained-canvas">
+  <Canvas of={Stories.FullWidth} />
+</div>
+
+## Properties
+
+### Optional Properties
+
+{twigPropsTable(componentProps, 'optional')}
+
+### Weeks
+
+`mini_calendar__weeks` is a list of `{ days }`, seven per week, Monday first. Each day is `{ number, label, has_events, today, selected, past, pointed_at, event_count, band }`, as the compact Day cell takes them. A day outside the month is `{ blank: true }`. `label` is the full date a screen reader hears, with the event count and any state words such as "today" or "selected".
+
+## Technical Specifications
+
+- **Atomic Level**: Organism
+- **Template**: `yds-mini-calendar.twig`
+- **Styles**: `_yds-mini-calendar.scss`
+- **Script**: `yds-mini-calendar.js`
+- **Composed from**: Month header, Day cell and Legend molecules, Weekday header cell atom
+- **Rules**: tokens only, no color props, the parent sets outer margin and width
+
+The weekday row, every day (blank ones too) and the legend share one white surface on every section color. The Month header sits above it.
+
+### Accessibility
+
+- The calendar is a grid named by the month, and one tab stop: the selected day, else today, else the 1st.
+- Arrow keys move by day and week. Home and End go to the start and end of the week. They stop at the first and last day of the month.
+- Each day button reads the label it is given. Enter and Space press it.
+- Picking a day, changing the month and filling the event list are not wired yet.

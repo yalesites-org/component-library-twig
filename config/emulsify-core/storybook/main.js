@@ -15,6 +15,11 @@ export default {
 export function extendConfig(config) {
   return {
     ...config,
+    // Source maps push the build past Netlify's memory limit.
+    viteFinal: async (viteConfig, options) => {
+      const final = await config.viteFinal(viteConfig, options);
+      return { ...final, build: { ...final.build, sourcemap: false } };
+    },
     stories: [
       ...(config.stories || []),
       path.resolve(projectRoot, 'components/[0-9]*/**/*.mdx'),

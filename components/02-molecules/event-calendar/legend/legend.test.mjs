@@ -64,3 +64,21 @@ test('a story per display plus a Playground', () => {
   });
   assert.match(stories, /title: 'Molecules\/Event Calendar\/Legend'/);
 });
+
+// yalesites-org/YaleSites-Internal#2487: the legend's labels and swatches are
+// only readable on white, so it paints its own surface on every section color.
+test('paints a white surface with 12px by 8px padding', async () => {
+  const sass = await import('sass');
+  const { css } = sass.compile(path.join(dir, '_yds-legend.scss'), {
+    loadPaths: [path.join(dir, '../../../../node_modules')],
+    quietDeps: true,
+  });
+  const rules = [...css.matchAll(/\.legend[^{]*\{[^}]*\}/g)].join('\n');
+
+  assert.match(rules, /background-color: var\(--color-basic-white\)/);
+  assert.match(
+    rules,
+    /padding: var\(--size-spacing-4\) var\(--size-spacing-3\)/,
+  );
+  assert.doesNotMatch(rules, /padding-top/);
+});
