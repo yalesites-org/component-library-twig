@@ -55,13 +55,6 @@ $component-content-spotlight-themes: map.deep-get(
       --color-slot-six: var(--component-themes-#{$theme}-slot-six);
       --color-slot-seven: var(--component-themes-#{$theme}-slot-seven);
       --color-slot-eight: var(--component-themes-#{$theme}-slot-eight);
-
-      .link,
-      .text-with-image__text {
-        // Inherited copy colour on hover, declared rather than simulated by a
-        // var() cycle (YaleSites-Internal#1629).
-        --color-link-hover: currentcolor;
-      }
     }
   }
 

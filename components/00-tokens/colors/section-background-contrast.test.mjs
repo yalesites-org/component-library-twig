@@ -919,12 +919,9 @@ Object.entries(META_MOLECULES).forEach(([name, { file }]) => {
  * instead would read a raw palette token in foreground position, which is the
  * thing `foreground-purity.mjs` exists to stop.
  *
- * Hover is deliberately NOT in this table: `plain-link` self-declares
- * `--color-link-hover: var(--color-slot-two)` on the anchor itself, and a
- * declaration on the element beats the section's inherited one, so hover
- * already resolves to the global accent (4.98:1 to 6.84:1, all clearing AA).
- * That self-declaration is the very thing #1631 wants removed elsewhere; if a
- * later phase removes it from `plain-link`, hover joins this table.
+ * Hover is deliberately NOT in this table: the link atom no longer declares
+ * `--color-link-hover` on the anchor (YaleSites-Internal#2464), so hover is
+ * inherited from the section root, or from the block the anchor sits in.
  *
  * `--color-gray-700` is the published foreground because it is not a new
  * colour: it is exactly what these anchors already resolve to wherever they are

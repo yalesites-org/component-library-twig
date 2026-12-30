@@ -93,22 +93,28 @@ test('section theme six paints through paint-surface too', () => {
   );
 });
 
-test('the Wrapped Callout body link gets the section hover colour', () => {
-  // `.wrapped-callout__content a` uses the link atom, which declares
-  // `--color-link-hover: var(--color-slot-two)` on the link itself, so on a
-  // themed section hover resolved to slot-two: 1.00:1 on section four. Only a
-  // rule on the link element beats it (YaleSites-Internal#1899).
-  // Comments stripped so a mention in prose cannot satisfy the check.
-  const hoverRule = scss()
-    .replace(/\/\/.*$/gm, '')
-    .match(
-      /([^{};]*)\{\s*--color-link-hover:\s*var\(--color-section-foreground\);/,
-    );
+test('link hover reaches a link by inheritance, not a per-link rule', () => {
+  // A themed section used to re-declare `--color-link-hover` on a list of link
+  // selectors, including `.wrapped-callout__content a`, because the link atom
+  // declared hover on the link itself. The atom no longer does
+  // (YaleSites-Internal#2464), so the section root's value is inherited and a
+  // block inside the section can set its own. Comments stripped so prose
+  // cannot satisfy or fail the check.
+  const source = scss().replace(/\/\/.*$/gm, '');
+  const onLinks = [...source.matchAll(/([^{};]*)\{\s*--color-link-hover:/g)]
+    .map((m) => m[1].trim())
+    .filter((sel) => sel && !/^&\[data-/.test(sel) && !sel.startsWith('['));
 
-  assert.ok(hoverRule, 'the colored-section link hover rule is gone');
-  assert.ok(
-    hoverRule[1].includes('.wrapped-callout__content a'),
-    'the colored-section hover list no longer covers .wrapped-callout__content a',
+  assert.deepEqual(
+    onLinks,
+    [],
+    'the layout must declare --color-link-hover only on section roots, not on ' +
+      'link selectors, or it overrides the hover colour a block sets',
+  );
+  assert.match(
+    source,
+    /--color-link-hover:\s*var\(--color-slot-(seven|eight)\)/,
+    'the per-theme section blocks must still declare the root hover colour',
   );
 });
 

@@ -163,7 +163,8 @@ $global-callout-themes: map.deep-get(tokens.$tokens, 'global-themes');
     @include tokens.publish-surface(
       var(--color-callouts-background),
       var(--color-text),
-      var(--color-action)
+      var(--color-action),
+      var(--color-slot-seven)
     );
   }
 }

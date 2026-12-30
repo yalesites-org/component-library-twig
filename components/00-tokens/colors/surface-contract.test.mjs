@@ -20,6 +20,7 @@
 
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import * as sass from 'sass';
 
 import {
   BASELINED,
@@ -289,4 +290,38 @@ test('a painting block is caught even when another block in the file publishes',
     surveySurfaces([['components/thing.scss', source]]).newLeaks,
     ['components/thing.scss'],
   );
+});
+
+// --- The mixin's link colours (YaleSites-Internal#2465) ---------------------
+
+const compilePublishSurface = (args) =>
+  sass.compileString(
+    `@use 'components/00-tokens/colors/surface-contract' as tokens;
+     .block { @include tokens.publish-surface(${args}); }`,
+    {
+      loadPaths: [process.cwd()],
+      logger: sass.Logger.silent,
+    },
+  ).css;
+
+test('publish-surface sets both link colours, defaulting to the accent', () => {
+  const css = compilePublishSurface('#fff, #000, #123456');
+
+  assert.match(css, /--color-link-base:\s*#123456;/);
+  assert.match(css, /--color-link-hover:\s*#123456;/);
+});
+
+test('publish-surface link colours follow the foreground when no accent is passed', () => {
+  const css = compilePublishSurface('#fff, #000');
+
+  assert.match(css, /--color-link-base:\s*#000;/);
+  assert.match(css, /--color-link-hover:\s*#000;/);
+});
+
+test('publish-surface takes an explicit link colour over the accent', () => {
+  const css = compilePublishSurface('#fff, #000, #123456, #abcdef');
+
+  assert.match(css, /--color-link-base:\s*#abcdef;/);
+  assert.match(css, /--color-link-hover:\s*#abcdef;/);
+  assert.match(css, /--color-section-accent:\s*#123456;/);
 });

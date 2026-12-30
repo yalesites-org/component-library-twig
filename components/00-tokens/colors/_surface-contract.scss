@@ -92,10 +92,24 @@
 /// @param {Color} $accent [$foreground] - the control/accent colour on this
 ///   surface. Pass one when the component has a control colour of its own;
 ///   otherwise the foreground is the safe default.
-@mixin publish-surface($background, $foreground, $accent: $foreground) {
+/// @param {Color} $link [$accent] - the link colour on this surface. Links
+///   inside a block that publishes a surface but sets no link colour of its
+///   own would otherwise keep the colour of the SECTION around it, which can
+///   be unreadable on the colour this block painted (light links on a light
+///   block). A block that sets `--color-link-base` / `--color-link-hover`
+///   itself must do so AFTER this include, in a rule that is not less
+///   specific, or the default here overrides it.
+@mixin publish-surface(
+  $background,
+  $foreground,
+  $accent: $foreground,
+  $link: $accent
+) {
   --color-section-background: #{$background};
   --color-section-foreground: #{$foreground};
   --color-section-accent: #{$accent};
+  --color-link-base: #{$link};
+  --color-link-hover: #{$link};
 
   // Drop the outer section's CTA accent swap (YaleSites-Internal#1840); CTAs
   // here fall back to the accent above.
