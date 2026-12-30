@@ -10,6 +10,7 @@ import { createGlobalThemeStories } from '../../_storybook/global-theme-stories.
 import {
   createSectionWrapper,
   createThemeVariations,
+  createVariations,
 } from '../../_storybook/playground-utils';
 
 /**
@@ -31,8 +32,10 @@ export default {
  * `.view-content` and `.views-row` wrappers. Each row is a rendered
  * `node--related-content-card.html.twig` article.
  */
-const buildSampleViewHtml = () => {
-  const articles = sampleData.related_content__sample_items
+const buildSampleViewHtml = (
+  items = sampleData.related_content__sample_items,
+) => {
+  const articles = items
     .map((item) => {
       const eyebrow = item.category
         ? `${item.type.toUpperCase()}<span class="related-card__eyebrow-separator" aria-hidden="true"> | </span><span class="related-card__category">${item.category.toUpperCase()}</span>`
@@ -89,3 +92,32 @@ export const AI = themeStories.six;
 export const WhitneyHumanitiesCenter = themeStories.seven;
 
 ItsYourYale.storyName = 'It’s Your Yale';
+
+/**
+ * Item counts. Counts do not vary by theme, so one theme is enough
+ * (YaleSites-Internal#2514). The fixture's rows repeat to reach 12.
+ */
+export const ItemCounts = () => {
+  const items = sampleData.related_content__sample_items;
+
+  return createSectionWrapper(
+    sectionThemes[0],
+    createVariations(
+      (count) =>
+        relatedContentTwig({
+          related_content__heading: sampleData.related_content__heading,
+          related_content__heading_id: `related-content-count-${count}`,
+          related_content__view: buildSampleViewHtml(
+            Array.from(
+              { length: count },
+              (_, index) => items[index % items.length],
+            ),
+          ),
+        }),
+      [1, 3, 12],
+      'Item Counts',
+      '',
+      'Items',
+    ),
+  );
+};

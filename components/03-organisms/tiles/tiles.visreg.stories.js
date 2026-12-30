@@ -140,3 +140,42 @@ ItsYourYaleSectionTwo.storyName = 'It’s Your Yale Section Two';
 ItsYourYaleSectionThree.storyName = 'It’s Your Yale Section Three';
 ItsYourYaleSectionFour.storyName = 'It’s Your Yale Section Four';
 ItsYourYaleSectionFive.storyName = 'It’s Your Yale Section Five';
+
+/**
+ * Item counts for each column count. Counts do not vary by theme, so one theme
+ * is enough (YaleSites-Internal#2514).
+ */
+const tileItems = (count) =>
+  Array.from(
+    { length: count },
+    (_, index) => tilesData.tiles[index % tilesData.tiles.length],
+  );
+
+const renderItemCounts = (columnCount) =>
+  createSectionWrapper(
+    sectionThemes[0],
+    createVariations(
+      (count) =>
+        tilesTwig({
+          tiles__alignment: 'left',
+          tiles__vertical_alignment: 'top',
+          tiles__presentation_style: 'heading',
+          tiles__grid_count: columnCount,
+          tiles__with__image: 'false',
+          tiles__with__animation: 'false',
+          ...imageData.responsive_images['1x1'],
+          tiles: tileItems(count),
+        }),
+      [1, 3, 12],
+      `Item Counts, ${columnCount} columns`,
+      '',
+      'Items',
+    ),
+    { width: 'site', primaryWidth: '100%' },
+  );
+
+export const ItemCountsTwoColumns = () => renderItemCounts('two');
+
+export const ItemCountsThreeColumns = () => renderItemCounts('three');
+
+export const ItemCountsFourColumns = () => renderItemCounts('four');

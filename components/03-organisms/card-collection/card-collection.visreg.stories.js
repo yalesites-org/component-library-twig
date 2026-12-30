@@ -357,3 +357,53 @@ export const LongUrlInCardText = () =>
   });
 
 LongUrlInCardText.storyName = 'Long URL In Card Text';
+
+/**
+ * Item counts for each layout. Counts do not vary by theme, so one theme is
+ * enough (YaleSites-Internal#2514).
+ */
+const itemCounts = [1, 3, 12];
+
+const renderItemCounts = (title, props) =>
+  createSectionWrapper(
+    sectionThemes[0],
+    createVariations(
+      (count) =>
+        cardCollectionTwig({
+          card_collection__source_type: 'post',
+          card_collection__type: collectionType,
+          card_collection__heading: title,
+          card_collection__featured: 'true',
+          card_collection__with_images: withImages ? 'true' : 'false',
+          card_collection__cards: Array.from({ length: count }),
+          ...postCardData,
+          ...imageData.responsive_images['3x2'],
+          ...props,
+        }),
+      itemCounts,
+      title,
+      '',
+      'Items',
+    ),
+    { width: 'site', primaryWidth: '100%' },
+  );
+
+export const ItemCountsGridLarge = () =>
+  renderItemCounts('Large Card Grid', { card_collection__card_size: 'large' });
+
+export const ItemCountsGridSmall = () =>
+  renderItemCounts('Small Card Grid', { card_collection__card_size: 'small' });
+
+export const ItemCountsList = () =>
+  renderItemCounts('List', { card_collection__type: 'list' });
+
+export const ItemCountsCondensed = () =>
+  renderItemCounts('Condensed', { card_collection__type: 'condensed' });
+
+export const ItemCountsProfileDirectory = () =>
+  renderItemCounts('Profile Directory', {
+    card_collection__source_type: 'directory-listing',
+    card_collection__type: 'profile-directory',
+    ...directoryCardData,
+    ...imageData.responsive_images['1x1'],
+  });
