@@ -76,7 +76,12 @@ $global-card-themes: map.deep-get(tokens.$tokens, 'global-themes');
   }
 }
 
-.custom-card__heading {
+// The extra class outranks the layout step-down in _yds-layout.scss (`h2`
+// inside a 30/70 or thirds region), which would otherwise make the title of a
+// card in a block with no heading bigger than the same card in a block with one
+// (YaleSites-Internal#2494). Only the size is pinned; the heading level logic
+// is untouched.
+.custom-card .custom-card__heading {
   @include tokens.heading(h4);
 
   margin-bottom: var(--size-spacing-3);

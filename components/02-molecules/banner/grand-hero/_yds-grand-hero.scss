@@ -369,6 +369,22 @@ $break-grand-hero-banner: tokens.$break-m;
   width: fit-content;
 }
 
+.grand-hero-banner__cta {
+  // Pair the button with the hero's own text and background so it keeps the
+  // same contrast as the hero copy on every theme (the primary button is the
+  // text color on the background color; the secondary outline inverts on hover).
+  --color-action: var(--color-grand-hero-action);
+  --color-action-secondary: var(--color-grand-hero-action-secondary);
+
+  @include atoms.cta;
+
+  // Size to the label, not the content grid, so a lone button does not stretch
+  // across the banner; cap at the container so long labels wrap on phones.
+  width: fit-content;
+  max-width: 100%;
+  white-space: normal;
+}
+
 .grand-hero-banner__button-group {
   display: flex;
   flex-flow: row wrap;

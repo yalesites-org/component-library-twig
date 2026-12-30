@@ -1,0 +1,15 @@
+# legend-props.yml
+#
+# Legend property definitions: single source for Storybook controls and docs.
+
+display:
+  twigProp: legend__display
+  name: Display
+  type: select
+  required: false
+  description: Compact month with list shows five items under the calendar. Full month shows three, under a 1px rule, with no Selected day item.
+  default: compact
+  options:
+    - compact
+    - full-month
+  control: select

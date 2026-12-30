@@ -1,0 +1,54 @@
+@use '../../../00-tokens/tokens';
+
+// Icon button atom. A 44px square (2.75rem) so the target meets the touch
+// size. The border is Gray 500 (4.61:1 on white); the old Gray 300 failed the
+// 3:1 rule for controls. States are data attributes the part owns; a parent
+// passes props and never restyles it.
+.icon-button {
+  --icon-button-fill: var(--color-basic-white);
+  --icon-button-edge: var(--color-gray-500);
+  --icon-button-color: var(--color-blue-yale);
+
+  box-sizing: border-box;
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  color: var(--icon-button-color);
+  @include tokens.paint-surface(var(--icon-button-fill));
+
+  border: var(--border-thickness-1) solid var(--icon-button-edge);
+  cursor: pointer;
+  font-size: var(--font-size-16);
+  line-height: 1;
+
+  &:hover,
+  &[data-icon-button-hover='true'] {
+    --icon-button-fill: var(--color-blue-soft);
+    --icon-button-edge: var(--color-blue-yale);
+  }
+
+  &:focus-visible,
+  &[data-icon-button-focus='true'] {
+    outline: var(--size-thickness-2) solid var(--color-blue-medium);
+    outline-offset: var(--size-thickness-2);
+  }
+
+  // Disabled: Gray 500 arrow and edge on the page fill, not clickable (the edge is reset
+  // so the hover rule above cannot turn it blue).
+  &:disabled {
+    --icon-button-fill: var(--color-gray-100);
+    --icon-button-edge: var(--color-gray-500);
+    --icon-button-color: var(--color-gray-500);
+
+    cursor: not-allowed;
+  }
+
+  // Hover motion is off with reduced motion.
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
+}

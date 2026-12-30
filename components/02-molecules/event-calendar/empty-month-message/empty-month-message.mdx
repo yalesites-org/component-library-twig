@@ -1,0 +1,56 @@
+import { Meta, Canvas, Controls } from '@storybook/blocks';
+import * as Stories from './empty-month-message.stories';
+import { twigPropsTable } from '../../../_storybook/twig-props-table.mdx';
+import componentProps from './empty-month-message-props.yml';
+
+<Meta of={Stories} name="Overview" />
+
+# Empty month message
+
+Tells a visitor a month has no events: "No events are scheduled in November." It is a polite live region, so it is read after Previous or Next. The parent sets outer margin and width.
+
+Full month draws the grid under this message and shows the next-event link. Compact month with list shows the message under the month heading with no link. The template that uses this part picks which state to pass.
+
+## Playground
+
+<div className="sb-contained-canvas">
+  <Canvas of={Stories.Playground} />
+</div>
+<Controls of={Stories.Playground} />
+
+## States
+
+### With next event
+
+Adds the link "Jump to the next event, Tuesday, December 1".
+
+<div className="sb-contained-canvas">
+  <Canvas of={Stories.WithNextEvent} />
+</div>
+
+### No future events
+
+Text only.
+
+<div className="sb-contained-canvas">
+  <Canvas of={Stories.NoFutureEvents} />
+</div>
+
+## Properties
+
+### Optional Properties
+
+{twigPropsTable(componentProps, 'optional')}
+
+## Technical Specifications
+
+- **Atomic Level**: Molecule
+- **Template**: `yds-empty-month-message.twig`
+- **Styles**: `_yds-empty-month-message.scss`
+- **Reuses**: the Text link atom for the next-event link
+- **Rules**: tokens only, no color props, states are props, the parent sets outer margin and width
+
+### Accessibility
+
+- `role="status"` with `aria-live="polite"`, so the message is announced after the month changes.
+- The next-event link names the date in its text. Link text is 4.85:1 on Gray 100; body text is 8.27:1.

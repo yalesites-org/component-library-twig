@@ -1,0 +1,159 @@
+import { Meta, Canvas, Controls } from '@storybook/blocks';
+import * as Stories from './day-cell.stories';
+import { twigPropsTable } from '../../../_storybook/twig-props-table.mdx';
+import componentProps from './day-cell-props.yml';
+
+<Meta of={Stories} name="Overview" />
+
+# Day cell
+
+One day of the Event Calendar. The **grid** variant is the Full month day: Day number, up to four event slots built from Event item and Multi-day bar, then the "N more events" button. The **compact** variant is the Compact month and phone day button: Day number, Multi-day band, up to three Event dots and the Overflow mark. The keyboard behavior (arrow keys, Home, End) lives in the Mini calendar organism.
+
+## Playground
+
+<div className="sb-contained-canvas">
+  <Canvas of={Stories.Playground} />
+</div>
+<Controls of={Stories.Playground} />
+
+## States
+
+### GridHasEvents
+
+<div className="sb-contained-canvas">
+  <Canvas of={Stories.GridHasEvents} />
+</div>
+
+### GridMoreEvents
+
+<div className="sb-contained-canvas">
+  <Canvas of={Stories.GridMoreEvents} />
+</div>
+
+### GridOneMoreEvent
+
+<div className="sb-contained-canvas">
+  <Canvas of={Stories.GridOneMoreEvent} />
+</div>
+
+### GridEmpty
+
+<div className="sb-contained-canvas">
+  <Canvas of={Stories.GridEmpty} />
+</div>
+
+### GridToday
+
+<div className="sb-contained-canvas">
+  <Canvas of={Stories.GridToday} />
+</div>
+
+### GridPast
+
+<div className="sb-contained-canvas">
+  <Canvas of={Stories.GridPast} />
+</div>
+
+### GridOtherMonth
+
+<div className="sb-contained-canvas">
+  <Canvas of={Stories.GridOtherMonth} />
+</div>
+
+### GridPointedAtSpan
+
+<div className="sb-contained-canvas">
+  <Canvas of={Stories.GridPointedAtSpan} />
+</div>
+
+### GridMultiDayBar
+
+<div className="sb-contained-canvas">
+  <Canvas of={Stories.GridMultiDayBar} />
+</div>
+
+### GridExpanded
+
+<div className="sb-contained-canvas">
+  <Canvas of={Stories.GridExpanded} />
+</div>
+
+### GridNoPlace
+
+<div className="sb-contained-canvas">
+  <Canvas of={Stories.GridNoPlace} />
+</div>
+
+### CompactHasEvents
+
+<div className="sb-contained-canvas">
+  <Canvas of={Stories.CompactHasEvents} />
+</div>
+
+### CompactToday
+
+<div className="sb-contained-canvas">
+  <Canvas of={Stories.CompactToday} />
+</div>
+
+### CompactSelected
+
+<div className="sb-contained-canvas">
+  <Canvas of={Stories.CompactSelected} />
+</div>
+
+### CompactPast
+
+<div className="sb-contained-canvas">
+  <Canvas of={Stories.CompactPast} />
+</div>
+
+### CompactOtherMonth
+
+<div className="sb-contained-canvas">
+  <Canvas of={Stories.CompactOtherMonth} />
+</div>
+
+### CompactEmpty
+
+<div className="sb-contained-canvas">
+  <Canvas of={Stories.CompactEmpty} />
+</div>
+
+### CompactPointedAtSpan
+
+<div className="sb-contained-canvas">
+  <Canvas of={Stories.CompactPointedAtSpan} />
+</div>
+
+### CompactOverflow
+
+<div className="sb-contained-canvas">
+  <Canvas of={Stories.CompactOverflow} />
+</div>
+
+### CompactMultiDayBand
+
+<div className="sb-contained-canvas">
+  <Canvas of={Stories.CompactMultiDayBand} />
+</div>
+
+## Properties
+
+### Optional Properties
+
+{twigPropsTable(componentProps, 'optional')}
+
+## Technical Specifications
+
+- **Atomic Level**: Molecule
+- **Template**: `yds-day-cell.twig`
+- **Styles**: `_yds-day-cell.scss`
+- **Reuses**: Day number, Event dot, Overflow mark, Multi-day band, Multi-day bar, Event item
+- **Rules**: tokens only, no color props, states are props, the parent sets outer margin and width
+
+### Accessibility
+
+- The Day number holds the full date and event count as hidden text. In the grid the day number is not a tab stop; each event link and then "N more events" are.
+- "N more events" is a button with `aria-expanded`. Its name adds the date: "1 more event on Tuesday, October 6". Expanded, it reads "Show fewer", keeps focus and only that week's row grows.
+- Dots, band and Overflow mark are decorative; the day's label counts the events.

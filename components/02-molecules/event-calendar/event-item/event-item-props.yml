@@ -1,0 +1,101 @@
+# event-item-props.yml
+#
+# Event item molecule property definitions: single source for Storybook controls and docs.
+
+variant:
+  twigProp: event_item__variant
+  name: Variant
+  type: select
+  required: false
+  description: List for Compact month with list and the phone day list. In-day for the Full month grid.
+  default: list
+  options:
+    - list
+    - in-day
+  control: select
+
+title:
+  twigProp: event_item__title
+  name: Title
+  type: string
+  required: false
+  description: Event title. The link text is always the full title.
+  default: Algebra seminar with a long enough title to wrap
+  control: text
+
+url:
+  twigProp: event_item__url
+  name: URL
+  type: string
+  required: false
+  description: Where the title links.
+  default: '#'
+  control: text
+
+time:
+  twigProp: event_item__time
+  name: Time or date
+  type: string
+  required: false
+  description: Time for the in-day variant, date or time for the list variant.
+  default: 4:15 p.m.
+  control: text
+
+place:
+  twigProp: event_item__place
+  name: Place
+  type: string
+  required: false
+  description: Place. Leave empty for no place; the separator drops with it.
+  default: Room 215
+  control: text
+
+category:
+  twigProp: event_item__category
+  name: Category
+  type: string
+  required: false
+  description: Eyebrow text in the list variant, hidden text in the in-day variant.
+  default: Seminar
+  control: text
+
+speaker:
+  twigProp: event_item__speaker
+  name: Speaker
+  type: string
+  required: false
+  description: Speaker Name, Affiliation. Leave empty for no speaker. Hidden text in the in-day variant.
+  default: Ada Lovelace, Analytical Engine Institute
+  control: text
+
+past:
+  twigProp: event_item__past
+  name: Past
+  type: boolean
+  required: false
+  description: Gray 600 title in regular weight, no icon. Adds "past event".
+  default: false
+
+today:
+  twigProp: event_item__today
+  name: Today
+  type: boolean
+  required: false
+  description: '"today" leads the eyebrow.'
+  default: false
+
+hover:
+  twigProp: event_item__hover
+  name: Hover
+  type: boolean
+  required: false
+  description: Shows the hover look, the title underline grown in.
+  default: false
+
+focus:
+  twigProp: event_item__focus
+  name: Focus
+  type: boolean
+  required: false
+  description: Shows the focus look, a 2px Medium Blue ring with a 2px offset.
+  default: false

@@ -29,13 +29,22 @@ const renderGlobalTheme = () => {
   const alignment = 'center';
   const iconName = 'piggy-bank-solid';
 
-  const renderFactsAndFigures = (theme, presentationStyle = 'basic') => `
+  const bulletedList =
+    factsAndFiguresData.facts_and_figures__content__bulleted_list;
+  const numberedList =
+    factsAndFiguresData.facts_and_figures__content__numbered_list;
+
+  const renderFactsAndFigures = (
+    theme,
+    presentationStyle = 'basic',
+    options = {},
+  ) => `
     <ul class='facts-and-figures__group__wrap' data-facts-and-figures-collection-type='single'>
       ${factsAndFiguresTwig({
         facts_and_figures__stat: factsAndFigures,
-        facts_and_figures__content: content,
+        facts_and_figures__content: options.content ?? content,
         facts_and_figures__presentation_style: presentationStyle,
-        facts_and_figures__alignment: alignment,
+        facts_and_figures__alignment: options.alignment ?? alignment,
         facts_and_figures__theme: theme,
         facts_and_figures__has_icon:
           presentationStyle !== 'basic' ? 'true' : 'false',
@@ -79,6 +88,37 @@ const renderGlobalTheme = () => {
         'All Presentation Style Variations',
         '',
         'Presentation Style',
+      )}
+      ${createThemeVariations(
+        (theme) =>
+          createSectionWrapper(
+            'one',
+            renderFactsAndFigures(theme, 'basic', { content: bulletedList }),
+            { width: 'site', primaryWidth: '100%' },
+          ),
+        componentThemes,
+        'All Facts and Figures Theme Variations With a List',
+        'List markers take the content color, so they share its contrast.',
+        'Facts and Figures Theme',
+      )}
+      ${createVariations(
+        (listAlignment) =>
+          createSectionWrapper(
+            'one',
+            [bulletedList, numberedList]
+              .map((list) =>
+                renderFactsAndFigures('one', 'basic', {
+                  content: list,
+                  alignment: listAlignment,
+                }),
+              )
+              .join(''),
+            { width: 'site', primaryWidth: '100%' },
+          ),
+        ['left', 'center'],
+        'List Alignment Variations',
+        'A centered fact centers the list as a block; its items stay aligned to the start.',
+        'Alignment',
       )}
     `;
 };

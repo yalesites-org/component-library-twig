@@ -19,17 +19,18 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import path from 'node:path';
 import vm from 'node:vm';
-import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import {
   installOnce,
   matchesOnceSelector,
 } from '../../../_storybook/drupal-once.mjs';
+import inlineLocalModules from '../../../_storybook/inline-local-modules.mjs';
 
 const componentDir = path.dirname(fileURLToPath(import.meta.url));
-const source = readFileSync(
+// The behavior imports the shared viewer; the build bundles that in, so the
+// sandbox runs the same single script.
+const source = inlineLocalModules(
   path.join(componentDir, 'yds-media-grid-interactive.js'),
-  'utf8',
 );
 
 /**

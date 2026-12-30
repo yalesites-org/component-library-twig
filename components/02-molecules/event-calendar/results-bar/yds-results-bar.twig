@@ -1,0 +1,53 @@
+{#
+ # Event Calendar results bar: a Gray 100 bar above the calendar while a
+ # search or filter is active. A summary, then the query and filters in one
+ # line, and a "Clear search" text link.
+ #
+ # Available Variables:
+ # - results_bar__count: number of matching events. Default 0.
+ #   1 reads "1 event matches your search"; any other number reads
+ #   "N events match your search".
+ # - results_bar__query: the search word. Shown as Search: “word”.
+ # - results_bar__filters: list of strings for the active filters, e.g.
+ #   "From October 2026 on". Joined after the query with " | ".
+ # - results_bar__clear_url: where Clear search goes. Default #.
+ #
+ # Example: "3 events match your search" and
+ # "Search: “lecture” | From October 2026 on".
+ #
+ # The parent sets outer margin and width; this part never does.
+ #}
+
+{% set results_bar__base_class = 'results-bar' %}
+{% set results_bar__count = results_bar__count|default(0) %}
+
+{% if results_bar__count == 1 %}
+  {% set results_bar__summary = '1 event matches your search' %}
+{% else %}
+  {% set results_bar__summary = results_bar__count ~ ' events match your search' %}
+{% endif %}
+
+{% set results_bar__detail_parts = [] %}
+{% if results_bar__query %}
+  {% set results_bar__detail_parts = results_bar__detail_parts|merge(['Search: “' ~ results_bar__query ~ '”']) %}
+{% endif %}
+{% for results_bar__filter in results_bar__filters|default([]) %}
+  {% set results_bar__detail_parts = results_bar__detail_parts|merge([results_bar__filter]) %}
+{% endfor %}
+
+<div {{ add_attributes({
+  'class': bem(results_bar__base_class),
+}) }}>
+  <div {{ bem('text', [], results_bar__base_class) }}>
+    <p {{ bem('summary', [], results_bar__base_class) }}>{{ results_bar__summary }}</p>
+    {% if results_bar__detail_parts|length > 0 %}
+      <p {{ bem('detail', [], results_bar__base_class) }}>{{ results_bar__detail_parts|join(' | ') }}</p>
+    {% endif %}
+  </div>
+  <span {{ bem('clear', [], results_bar__base_class) }}>
+    {% include '@atoms/controls/text-link/yds-text-link.twig' with {
+      link__url: results_bar__clear_url|default('#'),
+      link__content: 'Clear search',
+    } only %}
+  </span>
+</div>

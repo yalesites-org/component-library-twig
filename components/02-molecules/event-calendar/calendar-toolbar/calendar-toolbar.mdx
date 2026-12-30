@@ -1,0 +1,68 @@
+import { Meta, Canvas, Controls } from '@storybook/blocks';
+import * as Stories from './calendar-toolbar.stories';
+import { twigPropsTable } from '../../../_storybook/twig-props-table.mdx';
+import componentProps from './calendar-toolbar-props.yml';
+
+<Meta of={Stories} name="Overview" />
+
+# Calendar toolbar
+
+The event count and the "Jump to today" text link, above the calendar days. It reuses the Text link atom. The toolbar only emits the action; the template wires it.
+
+## Playground
+
+<div className="sb-contained-canvas">
+  <Canvas of={Stories.Playground} />
+</div>
+<Controls of={Stories.Playground} />
+
+## States
+
+### OnTodaysMonth
+
+<div className="sb-contained-canvas">
+  <Canvas of={Stories.OnTodaysMonth} />
+</div>
+
+### OtherMonth
+
+<div className="sb-contained-canvas">
+  <Canvas of={Stories.OtherMonth} />
+</div>
+
+### PastMonth
+
+<div className="sb-contained-canvas">
+  <Canvas of={Stories.PastMonth} />
+</div>
+
+### SingleEvent
+
+<div className="sb-contained-canvas">
+  <Canvas of={Stories.SingleEvent} />
+</div>
+
+### Phone
+
+<div className="sb-contained-canvas">
+  <Canvas of={Stories.Phone} />
+</div>
+
+## Properties
+
+### Optional Properties
+
+{twigPropsTable(componentProps, 'optional')}
+
+## Technical Specifications
+
+- **Atomic Level**: Molecule
+- **Template**: `yds-calendar-toolbar.twig`
+- **Styles**: `_yds-calendar-toolbar.scss`
+- **Rules**: tokens only, no color props, states are props, the parent sets outer margin and width
+
+### Accessibility
+
+- The Jump to today link is a 44px tall target and keeps the Text link atom's underline.
+- On today's month there is no Jump link.
+- Count wording: "22 events in October", "1 event in October", and "N past events in September" for a past month.

@@ -24,8 +24,23 @@ $alert-fade-speed: var(--animation-speed-slow);
   @each $theme, $value in $alert-themes {
     &[data-alert-type='#{$theme}'] {
       --color-alert-background: var(--color-alert-#{$theme}-background-color);
-      --color-alert-text: var(--color-alert-#{$theme}-text);
+
+      // Only emergency has an `--color-alert-<type>-text` token. Without a
+      // fallback the declaration is invalid for announcement and marketing, so
+      // `color` inherits from the enclosing section (white on a dark one, at
+      // about 1.3:1). The fallback is the text colour those alerts render with
+      // on an unthemed page. It is a basic-theme property, not `--color-text`,
+      // because a themed section re-points `--color-text`.
+      --color-alert-text: var(
+        --color-alert-#{$theme}-text,
+        var(--basic-themes-white-text)
+      );
       --color-alert-border: var(--color-alert-#{$theme}-border-color);
+
+      @include tokens.publish-surface(
+        var(--color-alert-background),
+        var(--color-alert-text)
+      );
     }
   }
 

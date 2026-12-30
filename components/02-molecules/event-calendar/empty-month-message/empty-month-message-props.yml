@@ -1,0 +1,27 @@
+# empty-month-message-props.yml
+#
+# Empty month message property definitions: single source for Storybook controls and docs.
+
+month:
+  twigProp: empty_month_message__month
+  name: Month
+  type: string
+  required: false
+  description: The month named in the text ("No events are scheduled in November.").
+  default: November
+
+nextLabel:
+  twigProp: empty_month_message__next_label
+  name: Next event date
+  type: string
+  required: false
+  description: The next event's date, for the "with next event" state. It adds the link "Jump to the next event, <date>". Leave empty for "no future events", which is text only.
+  default: Tuesday, December 1
+
+nextUrl:
+  twigProp: empty_month_message__next_url
+  name: Next event link
+  type: string
+  required: false
+  description: Where the next-event link goes.
+  default: '#'

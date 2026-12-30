@@ -1,0 +1,64 @@
+import { Meta, Canvas, Controls } from '@storybook/blocks';
+import * as Stories from './results-bar.stories';
+import { twigPropsTable } from '../../../_storybook/twig-props-table.mdx';
+import componentProps from './results-bar-props.yml';
+
+<Meta of={Stories} name="Overview" />
+
+# Results bar
+
+A Gray 100 bar above the calendar while a search or filter is active. It holds a summary, the query and filters in one line, and a "Clear search" text link. The parent sets outer margin and width.
+
+Example: "3 events match your search" and "Search: “lecture” | From October 2026 on". The list then runs from the current month on, across months.
+
+## Playground
+
+<div className="sb-contained-canvas">
+  <Canvas of={Stories.Playground} />
+</div>
+<Controls of={Stories.Playground} />
+
+## States
+
+### 1 match
+
+One match reads in the singular: "1 event matches your search".
+
+<div className="sb-contained-canvas">
+  <Canvas of={Stories.OneMatch} />
+</div>
+
+### Many matches
+
+<div className="sb-contained-canvas">
+  <Canvas of={Stories.ManyMatches} />
+</div>
+
+### 0 matches
+
+<div className="sb-contained-canvas">
+  <Canvas of={Stories.NoMatches} />
+</div>
+
+## Properties
+
+### Optional Properties
+
+{twigPropsTable(componentProps, 'optional')}
+
+### Filters
+
+`results_bar__filters` is a list of strings, one per active filter, such as "From October 2026 on". They follow the query, joined with " | ".
+
+## Technical Specifications
+
+- **Atomic Level**: Molecule
+- **Template**: `yds-results-bar.twig`
+- **Styles**: `_yds-results-bar.scss`
+- **Reuses**: the Text link atom for Clear search
+- **Rules**: tokens only, no color props, states are props, the parent sets outer margin and width
+
+### Accessibility
+
+- Clear search is a real link with a visible name and the Text link atom's focus ring.
+- Summary text is Gray 700 on Gray 100.

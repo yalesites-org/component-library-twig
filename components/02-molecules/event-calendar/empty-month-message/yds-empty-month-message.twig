@@ -1,0 +1,37 @@
+{#
+ # Event Calendar empty month message: tells a visitor a month has no events.
+ # A polite live region, so it is read after Previous or Next.
+ #
+ # Available Variables:
+ # - empty_month_message__month: month named in the text, e.g. "November".
+ #   Default "this month".
+ # - empty_month_message__next_label: the next event's date, e.g.
+ #   "Tuesday, December 1". Set it for the "with next event" state, which adds
+ #   the link "Jump to the next event, Tuesday, December 1". Leave it empty for
+ #   the "no future events" state (text only).
+ # - empty_month_message__next_url: where the next-event link goes. Default #.
+ #
+ # Full month draws the grid under this message and passes the next event;
+ # Compact month with list shows it under the month heading with no link. The
+ # template that uses this part picks which state to pass.
+ #
+ # The parent sets outer margin and width; this part never does.
+ #}
+
+{% set empty_month_message__base_class = 'empty-month-message' %}
+
+<div {{ add_attributes({
+  'class': bem(empty_month_message__base_class),
+  'role': 'status',
+  'aria-live': 'polite',
+}) }}>
+  <p {{ bem('text', [], empty_month_message__base_class) }}>No events are scheduled in {{ empty_month_message__month|default('this month') }}.</p>
+  {% if empty_month_message__next_label %}
+    <p {{ bem('next', [], empty_month_message__base_class) }}>
+      {% include '@atoms/controls/text-link/yds-text-link.twig' with {
+        link__url: empty_month_message__next_url|default('#'),
+        link__content: 'Jump to the next event, ' ~ empty_month_message__next_label,
+      } only %}
+    </p>
+  {% endif %}
+</div>

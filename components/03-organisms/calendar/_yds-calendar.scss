@@ -99,6 +99,7 @@
     position: relative;
 
     &::before {
+      /* link-halo: none needed - a 5% tint behind the cell (z-index -1), too faint to change the halo colour */
       content: '';
       position: absolute;
       top: 0;

@@ -508,6 +508,7 @@ $secondary-menu-sub-max-width: 19rem;
 
       // basic menu items have a bottom border
       &::after {
+        /* link-halo: none needed - a thin bottom border; no text sits over it */
         content: '';
         position: absolute;
         bottom: 0;
@@ -588,6 +589,7 @@ $secondary-menu-sub-max-width: 19rem;
   border-left: var(--border-thickness-4) solid var(--color-navigation-border);
 
   &::before {
+    /* link-halo: none needed - translucent tint over the active link, so no single solid colour is behind its text; tracked by the rendered check baseline */
     content: ' ';
     display: block;
     position: absolute;

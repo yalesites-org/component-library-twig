@@ -1,0 +1,113 @@
+{#
+ # Event item: one event in the Event Calendar. Two variants.
+ #   list    Compact month with list and the phone day list: eyebrow, title,
+ #           the speaker (only when the event has one), then date or time | place.
+ #   in-day  Full month grid, inside a Day cell: time | place on one line, then
+ #           the title in up to two lines. Category and speaker are hidden text.
+ #
+ # Reuses the Eyebrow label atom and the Text link atom; copies no markup or styles.
+ #
+ # Available Variables:
+ # - event_item__variant: list or in-day. Default list.
+ # - event_item__title: event title. The link text is always the full title.
+ # - event_item__url: where the title links. Default #.
+ # - event_item__time: time, or the date for the list variant, e.g. "4:15 p.m.".
+ # - event_item__place: place, e.g. "Room 215". Leave empty for no place; the
+ #   " | " drops with it, also for an online event with no room.
+ # - event_item__category: event category. Eyebrow text in the list variant,
+ #   hidden text in the in-day variant.
+ # - event_item__speaker: "Speaker Name, Affiliation". Leave empty for no speaker.
+ # - event_item__past: gray title in regular weight, no icon, "past event" in
+ #   the eyebrow (list) or hidden text (in-day). Default false.
+ # - event_item__today: "today" leads the eyebrow. Default false.
+ # - event_item__hover: show the hover look: the title underline grows in.
+ #   For the pointed-at look a parent passes this prop; it never restyles. Default false.
+ # - event_item__focus: show the focus look: 2px Medium Blue ring, 2px offset. Default false.
+ #
+ # The parent sets outer margin and width; this part never does.
+ #}
+
+{% set event_item__base_class = 'event-item' %}
+{% set event_item__variant = event_item__variant == 'in-day' ? 'in-day' : 'list' %}
+
+{% set event_item__attributes = {
+  'class': bem(event_item__base_class),
+  'data-event-item-variant': event_item__variant,
+} %}
+{% if event_item__past %}
+  {% set event_item__attributes = event_item__attributes|merge({'data-event-item-past': 'true'}) %}
+{% endif %}
+{% if event_item__today %}
+  {% set event_item__attributes = event_item__attributes|merge({'data-event-item-today': 'true'}) %}
+{% endif %}
+{% if event_item__hover %}
+  {% set event_item__attributes = event_item__attributes|merge({'data-event-item-hover': 'true'}) %}
+{% endif %}
+{% if event_item__focus %}
+  {% set event_item__attributes = event_item__attributes|merge({'data-event-item-focus': 'true'}) %}
+{% endif %}
+
+{# time | place; either half may be missing and the separator goes with it. #}
+{% set event_item__when_parts = [] %}
+{% if event_item__time %}
+  {% set event_item__when_parts = event_item__when_parts|merge([event_item__time]) %}
+{% endif %}
+{% if event_item__place %}
+  {% set event_item__when_parts = event_item__when_parts|merge([event_item__place]) %}
+{% endif %}
+
+{# Eyebrow, list variant: "today" leads, then "past event", then the category. #}
+{% set event_item__eyebrow_parts = [] %}
+{% if event_item__today %}
+  {% set event_item__eyebrow_parts = event_item__eyebrow_parts|merge(['today']) %}
+{% endif %}
+{% if event_item__past %}
+  {% set event_item__eyebrow_parts = event_item__eyebrow_parts|merge(['past event']) %}
+{% endif %}
+{% if event_item__category %}
+  {% set event_item__eyebrow_parts = event_item__eyebrow_parts|merge([event_item__category]) %}
+{% endif %}
+
+<div {{ add_attributes(event_item__attributes) }}>
+  {% if event_item__variant == 'list' %}
+    {% if event_item__eyebrow_parts|length > 0 %}
+      {% include '@atoms/event-calendar/eyebrow-label/yds-eyebrow-label.twig' with {
+        eyebrow_label__text: event_item__eyebrow_parts|join(' | '),
+        eyebrow_label__today: event_item__today,
+      } only %}
+    {% endif %}
+    <span {{ bem('title', [], event_item__base_class) }}>
+      {% include '@atoms/controls/text-link/yds-text-link.twig' with {
+        link__url: event_item__url|default('#'),
+        link__content: event_item__title,
+        link__style: 'no-underline',
+        link_style: 'no-underline',
+      } only %}
+    </span>
+    {% if event_item__speaker %}
+      <span {{ bem('speaker', [], event_item__base_class) }}>{{ event_item__speaker }}</span>
+    {% endif %}
+    {% if event_item__when_parts|length > 0 %}
+      <span {{ bem('when', [], event_item__base_class) }}>{{ event_item__when_parts|join(' | ') }}</span>
+    {% endif %}
+  {% else %}
+    {% if event_item__when_parts|length > 0 %}
+      <span {{ bem('when', [], event_item__base_class) }}>{{ event_item__when_parts|join(' | ') }}</span>
+    {% endif %}
+    <span {{ bem('title', [], event_item__base_class) }}>
+      {% include '@atoms/controls/text-link/yds-text-link.twig' with {
+        link__url: event_item__url|default('#'),
+        link__content: event_item__title,
+        link__style: 'no-underline',
+        link_style: 'no-underline',
+      } only %}
+    </span>
+    {% if event_item__past or event_item__category or event_item__speaker %}
+      <span {{ bem('hidden', [], event_item__base_class) }}>
+        {%- if event_item__past %} Past event.{% endif -%}
+        {%- if event_item__category %} Category: {{ event_item__category }}.{% endif -%}
+        {%- if event_item__speaker %} Speaker: {{ event_item__speaker }}.{% endif -%}
+      </span>
+    {% endif %}
+  {% endif %}
+</div>

@@ -1,0 +1,177 @@
+{#
+ # Day cell: one day of the Event Calendar. Two variants.
+ #   grid     Full month: Day number (32) top left, then the day's events, then
+ #            the "N more events" button. Keeps its height with one event or none.
+ #   compact  Compact month and phone: Day number (36), the Multi-day band, up to
+ #            three Event dots, then the Overflow mark. One day button.
+ #
+ # Built from the Day number, Event dot, Overflow mark, Multi-day band and
+ # Multi-day bar atoms and the Event item molecule; copies none of their markup.
+ #
+ # Available Variables:
+ # - day_cell__variant: grid or compact. Default grid.
+ # - day_cell__number, day_cell__label: passed to Day number. The label is the
+ #   full date for screen readers, e.g. "Tuesday, October 6, 2 events".
+ # - day_cell__has_events, day_cell__today, day_cell__selected (compact only),
+ #   day_cell__past, day_cell__other_month: passed to Day number and the markers.
+ # - day_cell__pointed_at: the day fills Blue Soft while its multi-day event is
+ #   pointed at, and passes the state down to the bar, band and dots. Default false.
+ # - day_cell__expanded: grid only. Shows every event and reads "Show fewer". Default false.
+ # - day_cell__date: grid only, the spoken date for the button, e.g. "Tuesday, October 6".
+ # - day_cell__events: grid only, a list of Event item data: { title, url, time,
+ #   place, category, speaker, past, today }.
+ # - day_cell__bars: grid only, a list of Multi-day bar data: { title, date_range,
+ #   label_range, url, past }. Each takes one event slot.
+ # - day_cell__max_events: grid only, event slots shown, 1 to 4. Default 2.
+ # - day_cell__reserved_slots: grid only, slots left blank for a bar the parent
+ #   draws across several days. Default 0.
+ # - day_cell__empty_slots: grid only, extra blank rows that keep the parent's
+ #   bars in position without using an event slot. Default 0.
+ # - day_cell__show_place: grid only, show each event's place. Default true.
+ # - day_cell__min_height: grid only, height in rem, 6.875 to 13.75. Default 9.25 (148px).
+ # - day_cell__event_count: compact only, how many single-day events. Three dots
+ #   show at most; four or more add the Overflow mark.
+ # - day_cell__band: compact only, the Multi-day band segment: start, middle, end
+ #   or single. Empty for none.
+ # - day_cell__attributes: extra attributes for the compact day button, such as
+ #   the tabindex the Mini calendar sets.
+ #
+ # The parent sets outer margin and width; this part never does.
+ #}
+
+{% set day_cell__base_class = 'day-cell' %}
+{% set day_cell__variant = day_cell__variant == 'compact' ? 'compact' : 'grid' %}
+
+{% set day_cell__attributes_all = (day_cell__attributes|default({}))|merge({
+  'class': bem(day_cell__base_class),
+  'data-day-cell-variant': day_cell__variant,
+}) %}
+{% if day_cell__today %}
+  {% set day_cell__attributes_all = day_cell__attributes_all|merge({'data-day-cell-today': 'true'}) %}
+{% endif %}
+{% if day_cell__selected and day_cell__variant == 'compact' %}
+  {% set day_cell__attributes_all = day_cell__attributes_all|merge({'data-day-cell-selected': 'true'}) %}
+{% endif %}
+{% if day_cell__past %}
+  {% set day_cell__attributes_all = day_cell__attributes_all|merge({'data-day-cell-past': 'true'}) %}
+{% endif %}
+{% if day_cell__other_month %}
+  {% set day_cell__attributes_all = day_cell__attributes_all|merge({'data-day-cell-other-month': 'true'}) %}
+{% endif %}
+{% if day_cell__pointed_at %}
+  {% set day_cell__attributes_all = day_cell__attributes_all|merge({'data-day-cell-pointed-at': 'true'}) %}
+{% endif %}
+
+{% if day_cell__variant == 'compact' %}
+  {% set day_cell__event_count = day_cell__event_count|default(0) %}
+  {% set day_cell__dots = min(day_cell__event_count, 3) %}
+
+  <button type="button" {{ add_attributes(day_cell__attributes_all) }}>
+    {% include '@atoms/event-calendar/day-number/yds-day-number.twig' with {
+      day_number__number: day_cell__number,
+      day_number__label: day_cell__label,
+      day_number__size: '36',
+      day_number__has_events: day_cell__has_events,
+      day_number__today: day_cell__today,
+      day_number__selected: day_cell__selected,
+      day_number__past: day_cell__past,
+      day_number__other_month: day_cell__other_month,
+    } only %}
+    {% if day_cell__band %}
+      <span {{ bem('band', [], day_cell__base_class) }}>
+        {% include '@atoms/event-calendar/multi-day-band/yds-multi-day-band.twig' with {
+          multi_day_band__segment: day_cell__band,
+          multi_day_band__past: day_cell__past,
+          multi_day_band__pointed_at: day_cell__pointed_at,
+        } only %}
+      </span>
+    {% endif %}
+    {% if day_cell__event_count > 0 %}
+      <span {{ bem('markers', [], day_cell__base_class) }}>
+        {% for i in 1..day_cell__dots %}
+          {% include '@atoms/event-calendar/event-dot/yds-event-dot.twig' with {
+            event_dot__past: day_cell__past,
+            event_dot__pointed_at: day_cell__pointed_at,
+          } only %}
+        {% endfor %}
+        {% if day_cell__event_count > 3 %}
+          {% include '@atoms/event-calendar/overflow-mark/yds-overflow-mark.twig' with {
+            overflow_mark__past: day_cell__past,
+          } only %}
+        {% endif %}
+      </span>
+    {% endif %}
+  </button>
+{% else %}
+  {% set day_cell__max = max(1, min(day_cell__max_events|default(2), 4)) %}
+  {% set day_cell__bars_list = (day_cell__bars|default([]))|slice(0, day_cell__max) %}
+  {% set day_cell__events_list = day_cell__events|default([]) %}
+  {# A Multi-day bar takes one event slot, so that day shows one fewer single event. #}
+  {% set day_cell__reserved = day_cell__reserved_slots|default(0) %}
+  {% set day_cell__blank = day_cell__reserved + day_cell__empty_slots|default(0) %}
+  {% set day_cell__slots = max(0, day_cell__max - day_cell__bars_list|length - day_cell__reserved) %}
+  {% set day_cell__hidden_count = max(0, day_cell__events_list|length - day_cell__slots) %}
+  {% set day_cell__visible_events = day_cell__expanded ? day_cell__events_list : day_cell__events_list|slice(0, day_cell__slots) %}
+  {% if day_cell__expanded %}
+    {% set day_cell__attributes_all = day_cell__attributes_all|merge({'data-day-cell-expanded': 'true'}) %}
+  {% endif %}
+  {% set day_cell__attributes_all = day_cell__attributes_all|merge({
+    'style': '--day-cell-min-height: ' ~ day_cell__min_height|default(9.25) ~ 'rem',
+  }) %}
+
+  <div {{ add_attributes(day_cell__attributes_all) }}>
+    {% include '@atoms/event-calendar/day-number/yds-day-number.twig' with {
+      day_number__number: day_cell__number,
+      day_number__label: day_cell__label,
+      day_number__size: '32',
+      day_number__has_events: day_cell__has_events,
+      day_number__today: day_cell__today,
+      day_number__past: day_cell__past,
+      day_number__other_month: day_cell__other_month,
+    } only %}
+    {% if day_cell__bars_list|length > 0 or day_cell__visible_events|length > 0 or day_cell__blank > 0 %}
+      <ul {{ bem('events', [], day_cell__base_class) }}>
+        {% if day_cell__blank > 0 %}
+          {% for i in 1..day_cell__blank %}
+            <li {{ bem('item', ['reserved'], day_cell__base_class) }} aria-hidden="true"></li>
+          {% endfor %}
+        {% endif %}
+        {% for bar in day_cell__bars_list %}
+          <li {{ bem('item', [], day_cell__base_class) }}>
+            {% include '@atoms/event-calendar/multi-day-bar/yds-multi-day-bar.twig' with {
+              multi_day_bar__title: bar.title,
+              multi_day_bar__date_range: bar.date_range,
+              multi_day_bar__label_range: bar.label_range,
+              multi_day_bar__url: bar.url,
+              multi_day_bar__past: bar.past,
+              multi_day_bar__pointed_at: day_cell__pointed_at,
+            } only %}
+          </li>
+        {% endfor %}
+        {% for event in day_cell__visible_events %}
+          <li {{ bem('item', [], day_cell__base_class) }}>
+            {% include '@molecules/event-calendar/event-item/yds-event-item.twig' with {
+              event_item__variant: 'in-day',
+              event_item__title: event.title,
+              event_item__url: event.url,
+              event_item__time: event.time,
+              event_item__place: day_cell__show_place is same as(false) ? '' : event.place,
+              event_item__category: event.category,
+              event_item__speaker: event.speaker,
+              event_item__past: event.past,
+              event_item__today: event.today,
+            } only %}
+          </li>
+        {% endfor %}
+      </ul>
+    {% endif %}
+    {% if day_cell__hidden_count > 0 %}
+      {% if day_cell__expanded %}
+        <button type="button" {{ bem('more', [], day_cell__base_class) }} aria-expanded="true">Show fewer</button>
+      {% else %}
+        {% set day_cell__more_text = day_cell__hidden_count == 1 ? '1 more event' : day_cell__hidden_count ~ ' more events' %}
+        <button type="button" {{ bem('more', [], day_cell__base_class) }} aria-expanded="false"{% if day_cell__date %} aria-label="{{ day_cell__more_text }} on {{ day_cell__date }}"{% endif %}>{{ day_cell__more_text }}</button>
+      {% endif %}
+    {% endif %}
+  </div>
+{% endif %}

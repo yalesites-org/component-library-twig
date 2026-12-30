@@ -29,7 +29,6 @@ $global-text-copy-button-themes: map.deep-get(tokens.$tokens, 'global-themes');
       );
       --color-slot-four: var(--global-themes-#{$globalTheme}-colors-slot-four);
       --color-slot-five: var(--global-themes-#{$globalTheme}-colors-slot-five);
-      --color-link-hover: var(--color-slot-two);
     }
   }
 }

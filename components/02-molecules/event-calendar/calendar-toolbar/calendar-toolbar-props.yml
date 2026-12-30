@@ -1,0 +1,46 @@
+# calendar-toolbar-props.yml
+#
+# Calendar toolbar molecule property definitions: single source for Storybook controls and docs.
+
+count:
+  twigProp: calendar_toolbar__count
+  name: Event count
+  type: number
+  required: false
+  description: Number of events in the month. One reads "1 event".
+  default: 22
+  control: number
+
+month:
+  twigProp: calendar_toolbar__month
+  name: Month
+  type: string
+  required: false
+  description: Month name used in the count, for example October.
+  default: October
+  control: text
+
+past:
+  twigProp: calendar_toolbar__past
+  name: Past month
+  type: boolean
+  required: false
+  description: A month before this one. The count reads "N past events in September".
+  default: false
+
+today_month:
+  twigProp: calendar_toolbar__today_month
+  name: Today's month
+  type: boolean
+  required: false
+  description: The month shown is today's month. There is no Jump to today link.
+  default: false
+
+jump_url:
+  twigProp: calendar_toolbar__jump_url
+  name: Jump URL
+  type: string
+  required: false
+  description: Where the Jump to today link points. The template wires the action.
+  default: '#'
+  control: text

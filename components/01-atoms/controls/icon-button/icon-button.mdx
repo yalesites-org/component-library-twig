@@ -1,0 +1,72 @@
+import { Meta, Canvas, Controls } from '@storybook/blocks';
+import * as Stories from './icon-button.stories';
+import { twigPropsTable } from '../../../_storybook/twig-props-table.mdx';
+import componentProps from './icon-button-props.yml';
+
+<Meta of={Stories} name="Overview" />
+
+# Icon button
+
+A 44px square button that holds one icon and no text. Built for the Event Calendar Month header, which found no icon button in the library.
+
+## Playground
+
+<div className="sb-contained-canvas">
+  <Canvas of={Stories.Playground} />
+</div>
+<Controls of={Stories.Playground} />
+
+## States
+
+### Default
+
+<div className="sb-contained-canvas">
+  <Canvas of={Stories.Default} />
+</div>
+
+### Next
+
+<div className="sb-contained-canvas">
+  <Canvas of={Stories.Next} />
+</div>
+
+### Hover
+
+<div className="sb-contained-canvas">
+  <Canvas of={Stories.Hover} />
+</div>
+
+### Focus
+
+<div className="sb-contained-canvas">
+  <Canvas of={Stories.Focus} />
+</div>
+
+### Disabled
+
+<div className="sb-contained-canvas">
+  <Canvas of={Stories.Disabled} />
+</div>
+
+## Properties
+
+### Required Properties
+
+{twigPropsTable(componentProps, 'required')}
+
+### Optional Properties
+
+{twigPropsTable(componentProps, 'optional')}
+
+## Technical Specifications
+
+- **Atomic Level**: Atom
+- **Template**: `yds-icon-button.twig`
+- **Styles**: `_yds-icon-button.scss`
+- **Rules**: tokens only, no color props, states are props, the parent sets outer margin and width
+
+### Accessibility
+
+- The button is 44px square. Its border is Gray 500 (4.61:1 on white).
+- The icon is hidden from assistive tech; the label is the accessible name.
+- Focus shows a 2px Medium Blue ring with a 2px offset.

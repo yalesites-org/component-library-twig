@@ -1,0 +1,154 @@
+# day-cell-props.yml
+#
+# Day cell molecule property definitions: single source for Storybook controls and docs.
+# The event lists (events, bars) are objects, so the stories pass them directly.
+
+variant:
+  twigProp: day_cell__variant
+  name: Variant
+  type: select
+  required: false
+  description: Grid for the Full month display, compact for Compact month and phone.
+  default: grid
+  options:
+    - grid
+    - compact
+  control: select
+
+number:
+  twigProp: day_cell__number
+  name: Number
+  type: string
+  required: false
+  description: The date shown in the day.
+  default: '6'
+  control: text
+
+label:
+  twigProp: day_cell__label
+  name: Accessible label
+  type: string
+  required: false
+  description: Full date for screen readers, with the event count and any state words.
+  default: Tuesday, October 6, 3 events
+  control: text
+
+date:
+  twigProp: day_cell__date
+  name: Spoken date
+  type: string
+  required: false
+  description: Grid only. The date the "N more events" button adds to its name.
+  default: Tuesday, October 6
+  control: text
+
+hasEvents:
+  twigProp: day_cell__has_events
+  name: Has events
+  type: boolean
+  required: false
+  description: Bold day number.
+  default: true
+
+today:
+  twigProp: day_cell__today
+  name: Today
+  type: boolean
+  required: false
+  description: Passed to Day number and the markers.
+  default: false
+
+selected:
+  twigProp: day_cell__selected
+  name: Selected
+  type: boolean
+  required: false
+  description: Compact only. Blue Soft fill with a Medium Blue ring on the day number.
+  default: false
+
+past:
+  twigProp: day_cell__past
+  name: Past
+  type: boolean
+  required: false
+  description: Gray day number and gray markers.
+  default: false
+
+otherMonth:
+  twigProp: day_cell__other_month
+  name: Other month
+  type: boolean
+  required: false
+  description: Gray 100 fill, for days outside the shown month.
+  default: false
+
+pointedAt:
+  twigProp: day_cell__pointed_at
+  name: Pointed at
+  type: boolean
+  required: false
+  description: The day fills Blue Soft while its multi-day event is hovered or focused.
+  default: false
+
+expanded:
+  twigProp: day_cell__expanded
+  name: Expanded
+  type: boolean
+  required: false
+  description: Grid only. Shows every event in place, and the button reads "Show fewer".
+  default: false
+
+maxEvents:
+  twigProp: day_cell__max_events
+  name: Event slots
+  type: select
+  required: false
+  description: Grid only. Event slots shown before "N more events", 1 to 4. A Multi-day bar takes one.
+  default: 2
+  options:
+    - 1
+    - 2
+    - 3
+    - 4
+  control: select
+
+showPlace:
+  twigProp: day_cell__show_place
+  name: Show place
+  type: boolean
+  required: false
+  description: Grid only. Show each event's place.
+  default: true
+
+minHeight:
+  twigProp: day_cell__min_height
+  name: Minimum height (rem)
+  type: number
+  required: false
+  description: Grid only. 6.875 to 13.75 rem (110 to 220px). Default 9.25 rem (148px).
+  default: 9.25
+  control: number
+
+eventCount:
+  twigProp: day_cell__event_count
+  name: Event count
+  type: number
+  required: false
+  description: Compact only. Single-day events. Three dots at most; four or more add the Overflow mark.
+  default: 2
+  control: number
+
+band:
+  twigProp: day_cell__band
+  name: Multi-day band
+  type: select
+  required: false
+  description: Compact only. The band segment for a multi-day event; empty for none.
+  default: ''
+  options:
+    - ''
+    - start
+    - middle
+    - end
+    - single
+  control: select
