@@ -40,10 +40,8 @@ const KNOWN_ES_MODULES = [
   // dist/assets/ and leaves both entries importing it. Loaded by atomic's
   // `calendar` library, which declares type: module for exactly this reason.
   'components/03-organisms/calendar/yds-calendar.js',
-  // The other half of that shared micromodal chunk. atomic does not currently
-  // load this file at all, so it breaks nothing today -- it is listed so the set
-  // stays complete, and as the warning for whoever adds a modal library later:
-  // it needs type: module too.
+  // The other half of that shared micromodal chunk. Loaded by atomic's `modal`
+  // library (the modal SDC), which declares type: module for the same reason.
   'components/02-molecules/modal/yds-modal.js',
 ];
 
